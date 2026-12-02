@@ -480,10 +480,36 @@
       gap: 12px;
       margin-bottom: 14px;
     }
+    .graph-controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .segmented {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+    .fit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .fit-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+      border-color: var(--ocean);
     }
     .filter-btn {
       cursor: pointer;
@@ -690,67 +716,192 @@
       color: var(--text-body);
     }
 
-    /* Section 4: Pipeline & Technical Drawer */
+    /* Section 4: Pipeline & Engineering Architecture */
     .pipeline {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 20px;
     }
     @media (max-width: 960px) {
-      .pipeline { grid-template-columns: minmax(0, 1fr); }
+      .pipeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
     }
     .pipe-step {
       position: relative;
       background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pipe-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
     .pipe-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--ocean);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ocean);
+      background: var(--ocean-soft);
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .pipe-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
     .pipe-step h3 {
       font-size: 13.5px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .pipe-step p {
       font-size: 12.5px;
       color: var(--text-body);
       margin: 0;
+      line-height: 1.5;
+    }
+    .pipe-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate);
+      padding: 0 2px;
+    }
+    .pipe-arrow svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      .pipe-arrow {
+        padding: 2px 0;
+      }
+      .pipe-arrow svg {
+        transform: rotate(90deg);
+      }
     }
 
-    .finops-strip {
+    /* 4-Column Engineering Spec Grid */
+    .spec-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
       margin-bottom: 22px;
     }
-    @media (max-width: 900px) {
-      .finops-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .finops-item {
-      background: var(--bg-subtle);
+    @media (max-width: 560px) {
+      .spec-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .spec-card {
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;
     }
-    .finops-item .stat-label { font-size: 11.5px; }
-    .finops-val {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
+    .spec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ocean);
+      margin-bottom: 6px;
+    }
+    .spec-card.teal .spec-kicker { color: var(--teal-dark); }
+    .spec-card.amber .spec-kicker { color: var(--amber-dark); }
+    .spec-card.slate .spec-kicker { color: var(--slate); }
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--text-heading);
+      margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-desc {
+      font-size: 12.5px;
+      color: var(--text-body);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Collapsible Technical Deep-Dive */
+    .deep-dive {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+    .deep-dive-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .deep-dive-summary::-webkit-details-marker { display: none; }
+    .deep-dive-summary:hover {
+      background: var(--bg-subtle);
+    }
+    .deep-dive[open] .deep-dive-summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .deep-dive-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .deep-dive-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+    .deep-dive-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .deep-dive-chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ocean);
+      flex-shrink: 0;
+    }
+    .deep-dive-chevron svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+    .deep-dive[open] .deep-dive-chevron svg {
+      transform: rotate(180deg);
+    }
+    .deep-dive-body {
+      padding: 18px 20px 20px;
+    }
+    @media (max-width: 640px) {
+      .deep-dive-summary { padding: 14px 16px; }
+      .deep-dive-body { padding: 14px 16px 16px; }
     }
 
     .tabs-bar {
@@ -758,8 +909,8 @@
       flex-wrap: wrap;
       gap: 6px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
     .tab-btn {
       cursor: pointer;
@@ -777,38 +928,164 @@
       color: var(--text-heading);
     }
     .tab-btn.active {
-      background: var(--ocean-soft);
+      background: var(--bg-card);
       color: var(--ocean);
-      border-color: #BFDBFE;
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    pre {
-      margin: 0;
-      max-width: 100%;
+    /* Light Editorial Code Surface */
+    .code-surface {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+    .code-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .code-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .code-gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ocean);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+      background: var(--ocean-soft);
+      text-decoration: none;
+    }
+    .code-gh-link:hover {
+      background: #DBEAFE;
+      text-decoration: none;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+      border-color: var(--ocean);
+    }
+    .copy-btn.copied {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: #99F6E4;
+    }
+    .code-scroll {
+      background: #F8FAFC;
+      overflow-x: auto;
+      padding: 12px 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #0F172A;
+    }
+    .code-line {
+      display: flex;
+      padding: 0 16px 0 0;
+      white-space: pre;
+      min-width: max-content;
+    }
+    .code-line:hover {
       background: #F1F5F9;
+    }
+    .ln {
+      user-select: none;
+      width: 42px;
+      flex-shrink: 0;
+      text-align: right;
+      padding-right: 14px;
+      color: #94A3B8;
+      border-right: 1px solid var(--border);
+      margin-right: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lc {
+      flex: 1;
+    }
+    .tok-kw { color: #0F4C81; font-weight: 600; }
+    .tok-fn { color: #0D9488; font-weight: 600; }
+    .tok-str { color: #B45309; }
+    .tok-cmt { color: #64748B; font-style: italic; }
+    .tok-num { color: #B45309; font-weight: 500; }
+
+    /* Methodology & Data Scope 3-card Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .method-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .method-card {
+      background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 16px;
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #0F172A;
+      min-width: 0;
     }
-    .method-list {
-      margin: 0;
-      padding-left: 18px;
+    .method-card h3 {
       font-size: 13.5px;
-      color: var(--text-body);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--text-heading);
     }
-    .method-list strong { color: var(--text-heading); }
+    .method-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
 
     .tech-cta {
-      margin-top: 20px;
+      margin-top: 22px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -816,6 +1093,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .tech-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     footer {
@@ -906,10 +1188,16 @@
       </div>
 
       <div class="graph-toolbar">
-        <div class="segmented" role="tablist" aria-label="Graph filter">
-          <button type="button" class="filter-btn active" data-filter="shared" data-i18n="filter_shared">Shared Hubs</button>
-          <button type="button" class="filter-btn" data-filter="id_fac" data-i18n="filter_id_fac">Indonesia Data Centers</button>
-          <button type="button" class="filter-btn" data-filter="all" data-i18n="filter_all">All 108 Nodes</button>
+        <div class="graph-controls-left">
+          <div class="segmented" role="tablist" aria-label="Graph filter">
+            <button type="button" class="filter-btn active" data-filter="shared" data-i18n="filter_shared">Shared Hubs</button>
+            <button type="button" class="filter-btn" data-filter="id_fac" data-i18n="filter_id_fac">Indonesia Data Centers</button>
+            <button type="button" class="filter-btn" data-filter="all" data-i18n="filter_all">All 108 Nodes</button>
+          </div>
+          <button type="button" class="fit-btn" id="fit-graph-btn" title="Fit / Reset View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span data-i18n="fit_view">Fit / Reset View</span>
+          </button>
         </div>
         <div class="legend">
           <span class="legend-item"><span class="swatch" style="background:var(--ocean)"></span><span data-i18n="legend_op">Operator (ASN)</span></span>
@@ -984,74 +1272,69 @@
       </div>
 
       <div class="pipeline" id="pipeline-diagram"></div>
-      <div class="finops-strip" id="finops-strip"></div>
+      <div class="spec-grid" id="spec-grid"></div>
+      <div class="method-grid" id="methodology-grid"></div>
 
-      <div class="tabs-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="gql" data-i18n="tab_gql">BigQuery ISO GQL</button>
-        <button type="button" class="tab-btn" data-tab="airflow" data-i18n="tab_airflow">Airflow DAG</button>
-        <button type="button" class="tab-btn" data-tab="methodology" data-i18n="tab_methodology">Methodology &amp; Limitations</button>
-      </div>
+      <details class="deep-dive" id="technical-deep-dive">
+        <summary class="deep-dive-summary">
+          <div class="deep-dive-title-wrap">
+            <span class="deep-dive-title" data-i18n="s4_deep_dive_title">Inspect Pipeline Code — For Technical Reviewers</span>
+            <span class="deep-dive-sub" data-i18n="s4_deep_dive_sub">BigQuery Property Graph (ISO GQL) query and Apache Airflow DAG orchestration.</span>
+          </div>
+          <span class="deep-dive-chevron">
+            <span data-i18n="s4_deep_dive_toggle">View Code</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
 
-      <div class="tab-panel active" id="panel-gql">
-        <pre>-- Native BigQuery Property Graph over dbt marts (108 nodes, 127 edges)
-CREATE OR REPLACE PROPERTY GRAPH `data-eng-porto.telco_pulse_marts.telco_infra_graph`
-  NODE TABLES (
-    `data-eng-porto.telco_pulse_marts.dim_operator` AS operator_node KEY (asn) LABEL Operator,
-    `data-eng-porto.telco_pulse_marts.dim_ixp` AS ixp_node KEY (ix_id) LABEL IXP,
-    `data-eng-porto.telco_pulse_marts.dim_facility` AS facility_node KEY (fac_id) LABEL Facility
-  )
-  EDGE TABLES (
-    `data-eng-porto.telco_pulse_marts.edge_operator_ixp` AS peers_at_edge
-      KEY (asn, ix_id) SOURCE KEY (asn) REFERENCES operator_node (asn)
-      DESTINATION KEY (ix_id) REFERENCES ixp_node (ix_id) LABEL PEERS_AT,
-    `data-eng-porto.telco_pulse_marts.edge_operator_facility` AS colocated_edge
-      KEY (asn, fac_id) SOURCE KEY (asn) REFERENCES operator_node (asn)
-      DESTINATION KEY (fac_id) REFERENCES facility_node (fac_id) LABEL CO_LOCATED_AT
-  );
+        <div class="deep-dive-body">
+          <div class="tabs-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="gql" data-i18n="tab_gql">BigQuery ISO GQL</button>
+            <button type="button" class="tab-btn" data-tab="airflow" data-i18n="tab_airflow">Airflow DAG</button>
+          </div>
 
--- 2-Hop Co-Peering Query (2,635 bytes processed)
-SELECT asn_a, operator_a, asn_b, operator_b, ix_name,
-       ROUND(capacity_a_gbps + capacity_b_gbps, 2) AS combined_capacity_gbps
-FROM GRAPH_TABLE(
-  `data-eng-porto.telco_pulse_marts.telco_infra_graph`
-  MATCH (a:Operator)-[e1:PEERS_AT]->(ix:IXP)&lt;-[e2:PEERS_AT]-(b:Operator)
-  WHERE a.asn &lt; b.asn
-  RETURN a.asn AS asn_a, a.operator_name AS operator_a,
-         b.asn AS asn_b, b.operator_name AS operator_b,
-         ix.ix_name AS ix_name,
-         e1.total_speed_gbps AS capacity_a_gbps, e2.total_speed_gbps AS capacity_b_gbps
-)
-ORDER BY combined_capacity_gbps DESC;</pre>
-      </div>
+          <div class="tab-panel active" id="panel-gql">
+            <div class="code-surface">
+              <div class="code-header">
+                <div class="code-meta">
+                  <span class="code-filename">graph/queries.sql</span>
+                  <span class="code-desc" data-i18n="code_gql_desc">2-hop ISO GQL query identifying shared IXP co-peering capacity (2,635 bytes scanned).</span>
+                </div>
+                <div class="code-actions">
+                  <button type="button" class="copy-btn" data-copy-key="gql" data-i18n="copy_code">Copy</button>
+                  <a class="code-gh-link" href="https://github.com/daruoktab/nusantara-telco-pulse/blob/main/graph/queries.sql" target="_blank" rel="noopener" data-i18n="open_github">Open on GitHub</a>
+                </div>
+              </div>
+              <div class="code-scroll" id="code-gql"></div>
+            </div>
+          </div>
 
-      <div class="tab-panel" id="panel-airflow">
-        <pre># orchestration/dags/indonesia_telco_daily.py (Apache Airflow 2.10.5)
-@dag(
-    dag_id="indonesia_telco_daily",
-    schedule="@daily",
-    start_date=datetime(2026, 11, 25, tzinfo=timezone.utc),
-    catchup=False,
-    max_active_runs=1,
-    tags=["telco", "indonesia", "bigquery", "dbt", "real-data"],
-)
-def indonesia_telco_daily() -> None:
-    # 1. Parallel API ingestion (IODA signals/probes + PeeringDB/RIPEstat)
-    # 2. Sandbox-safe BigQuery $YYYYMMDD partition overwrite load
-    # 3. dbt run (17 models) -> dbt test (69 data quality tests)
-    # 4. BigQuery Property Graph rebuild -> run metadata log
-    [fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily
-    load_bigquery_daily >> dbt_run >> dbt_test >> build_bigquery_graph >> publish_run_log</pre>
-      </div>
-
-      <div class="tab-panel" id="panel-methodology">
-        <ul class="method-list" id="methodology-list"></ul>
-      </div>
+          <div class="tab-panel" id="panel-airflow">
+            <div class="code-surface">
+              <div class="code-header">
+                <div class="code-meta">
+                  <span class="code-filename">orchestration/dags/indonesia_telco_daily.py</span>
+                  <span class="code-desc" data-i18n="code_airflow_desc">Daily Apache Airflow 2.10.5 DAG orchestrating ingestion, dbt, and Property Graph rebuilds.</span>
+                </div>
+                <div class="code-actions">
+                  <button type="button" class="copy-btn" data-copy-key="airflow" data-i18n="copy_code">Copy</button>
+                  <a class="code-gh-link" href="https://github.com/daruoktab/nusantara-telco-pulse/blob/main/orchestration/dags/indonesia_telco_daily.py" target="_blank" rel="noopener" data-i18n="open_github">Open on GitHub</a>
+                </div>
+              </div>
+              <div class="code-scroll" id="code-airflow"></div>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <div class="tech-cta">
         <span style="font-size:13.5px; color:var(--text-body)" data-i18n="s4_dbt_note">
           Inspect column-level lineage, schema tests, and model SQL across all 17 dbt models.
         </span>
-        <a class="btn btn-primary" href="./dbt-docs/" data-i18n="cta_dbt">Explore Interactive dbt Lineage Docs</a>
+        <div class="tech-cta-actions">
+          <a class="btn btn-primary" href="./dbt-docs/" data-i18n="cta_dbt">Explore Interactive dbt Lineage Docs</a>
+          <a class="btn" href="https://github.com/daruoktab/nusantara-telco-pulse" target="_blank" rel="noopener" data-i18n="cta_github">View GitHub Repository</a>
+        </div>
       </div>
     </section>
 
@@ -1061,6 +1344,7 @@ def indonesia_telco_daily() -> None:
   <script>
     let snapshot = null;
     let network = null;
+    let stabilizeTimer = null;
     let currentLang = 'en';
     let currentFilter = 'shared';
     let selectedNodeId = null;
@@ -1124,6 +1408,7 @@ def indonesia_telco_daily() -> None:
         filter_shared: 'Shared Hubs',
         filter_id_fac: 'Indonesia Data Centers',
         filter_all: 'All 108 Nodes',
+        fit_view: 'Fit / Reset View',
         legend_op: 'Operator (ASN)',
         legend_ixp: 'Internet Exchange (IXP)',
         legend_fac: 'Data Center Facility',
@@ -1169,15 +1454,28 @@ def indonesia_telco_daily() -> None:
         s4_kicker: 'Section 04 · Engineering & Methodology',
         s4_title: 'Under the Hood',
         s4_desc: 'Built on a BigQuery Sandbox–safe, zero-DML architecture combining Python extractors, DuckDB spatial pushdown, dbt Core transformations, native BigQuery Property Graph (ISO GQL), and Apache Airflow orchestration.',
+        s4_deep_dive_title: 'Inspect Pipeline Code — For Technical Reviewers',
+        s4_deep_dive_sub: 'BigQuery Property Graph (ISO GQL) query and Apache Airflow DAG orchestration.',
+        s4_deep_dive_toggle: 'View Code',
+        code_gql_desc: '2-hop ISO GQL query identifying shared IXP co-peering capacity (2,635 bytes scanned).',
+        code_airflow_desc: 'Daily Apache Airflow 2.10.5 DAG orchestrating ingestion, dbt, and Property Graph rebuilds.',
+        open_github: 'Open on GitHub',
+        copy_code: 'Copy',
+        copied_code: 'Copied',
         tab_gql: 'BigQuery ISO GQL',
         tab_airflow: 'Airflow DAG',
-        tab_methodology: 'Methodology & Limitations',
         s4_dbt_note: 'Inspect column-level lineage, schema tests, and model SQL across all 17 dbt models.',
-        fin_total: 'Total Snapshot Export',
-        fin_bench: 'Operator Benchmark',
-        fin_ookla: 'Ookla Regional Mart',
-        fin_copeer: 'Co-Peering ISO GQL',
-        fin_coloc: 'Co-Location ISO GQL',
+        s4_spec_1_kicker: 'Zero-DML Partitioning',
+        s4_spec_1_val: '$YYYYMMDD Overwrite',
+        s4_spec_1_desc: 'Idempotent WRITE_TRUNCATE partition loads engineered for BigQuery Sandbox (zero MERGE/UPDATE).',
+        s4_spec_2_kicker: 'dbt Core Pipeline',
+        s4_spec_2_val: '17 Models · 69 Tests',
+        s4_spec_2_desc: 'Staging views, conformed dimensions, and regional/operator marts with schema & freshness checks.',
+        s4_spec_3_kicker: 'Native BigQuery Graph',
+        s4_spec_3_val: 'ISO GQL · 108 Nodes',
+        s4_spec_3_desc: '127 PEERS_AT & CO_LOCATED_AT edges supporting 2-hop co-peering (13) and co-location (23) paths.',
+        s4_spec_4_kicker: 'FinOps Bytes Scanned',
+        s4_spec_4_desc_tpl: '{bench} B benchmark · {ookla} B Ookla · {copeer} B / {coloc} B GQL',
         chart_fixed_dl: 'Fixed Download (Mbps)',
         chart_mobile_dl: 'Mobile Download (Mbps)',
         chart_fixed_lat: 'Fixed Latency (ms)',
@@ -1185,18 +1483,25 @@ def indonesia_telco_daily() -> None:
         chart_probe_rtt: '6d Median RTT (ms)',
         chart_probe_loss: '6d Probe Loss (%)',
         pipe_steps: [
-          { title: 'Public Sources', desc: 'CAIDA/IODA telemetry, PeeringDB, RIPEstat BGP, and Ookla S3 Open Data.' },
-          { title: 'Landing & Pushdown', desc: 'Python extractors and DuckDB HTTPFS filtering 443,501 Indonesia tiles.' },
-          { title: 'BigQuery Raw ($YYYYMMDD)', desc: 'Zero-DML partition overwrites engineered for BigQuery Sandbox limits.' },
-          { title: 'dbt Core (17 Models, 69 Tests)', desc: 'Staging views, conformed dimensions, regional and operator marts.' },
-          { title: 'Property Graph & Airflow', desc: 'ISO GQL graph (108 nodes, 127 edges) orchestrated via daily & quarterly DAGs.' }
+          { num: '01', tag: 'Extract', title: 'Public Sources', desc: 'IODA active telemetry, PeeringDB, RIPEstat BGP, and Ookla S3.' },
+          { num: '02', tag: 'Pushdown', title: 'Landing & DuckDB', desc: 'Python uv extractors + HTTPFS filtering 443,501 ID tiles.' },
+          { num: '03', tag: 'Warehouse', title: 'BigQuery Raw', desc: 'Zero-DML $YYYYMMDD partition overwrites for Sandbox limits.' },
+          { num: '04', tag: 'Transform', title: 'dbt Core', desc: '17 SQL models and 69 automated data quality tests.' },
+          { num: '05', tag: 'Graph & Ops', title: 'ISO GQL & Airflow', desc: 'Property Graph (108 nodes, 127 edges) & scheduled DAGs.' }
         ],
-        method_items: [
-          '<strong>BigQuery Sandbox Zero-DML Ingestion:</strong> BigQuery Sandbox disables DML (<code>MERGE</code>/<code>UPDATE</code>). Daily ingestion uses idempotent <code>WRITE_TRUNCATE</code> targeting explicit <code>$YYYYMMDD</code> date-partition decorators.',
-          '<strong>DuckDB HTTPFS Predicate Pushdown:</strong> Ookla Q3 2026 global Parquet files are filtered remotely via bounding-box and spatial checks before loading only Indonesian tiles into BigQuery.',
-          '<strong>PeeringDB Self-Reported Coverage:</strong> PeeringDB reflects operator-maintained disclosures. For example, Tri (AS45727) reports 0 IXPs and 0 facilities publicly while routing via upstream/sibling transit.',
-          '<strong>Global Probes vs. Domestic Speedtests:</strong> IODA measures ICMP RTT from global monitors (~236–243 ms); Ookla Speedtest measures TCP throughput and latency to domestic Indonesian servers (~11–92 ms).',
-          '<strong>Observation Window:</strong> Active probe and BGP series cover 6 observed UTC days (<code>2026-11-23</code> through <code>2026-12-01</code>) reflecting upstream availability during capture.'
+        method_cards: [
+          {
+            title: 'BigQuery Sandbox Zero-DML & DuckDB Pushdown',
+            desc: 'Daily ingestion targets explicit $YYYYMMDD partitions via idempotent WRITE_TRUNCATE (no MERGE/UPDATE), while DuckDB HTTPFS filters global Ookla Parquet files remotely before loading Indonesia tiles.'
+          },
+          {
+            title: 'Global Probes vs. Domestic Speedtests',
+            desc: 'IODA measures international ICMP RTT (~236–243 ms across 6 observed UTC days: 2026-11-23 to 2026-12-01), whereas Ookla Speedtest measures domestic TCP speed & latency (~11–92 ms) to local servers.'
+          },
+          {
+            title: 'Self-Reported PeeringDB Coverage',
+            desc: 'Interconnection links reflect public PeeringDB disclosures. For instance, Tri (AS45727) lists 0 public IXPs and facilities because it routes via parent/upstream transit.'
+          }
         ],
         lbl_asn: 'ASN',
         lbl_group: 'Corporate Group',
@@ -1255,6 +1560,7 @@ def indonesia_telco_daily() -> None:
         filter_shared: 'Hub Bersama',
         filter_id_fac: 'Pusat Data Indonesia',
         filter_all: 'Semua 108 Node',
+        fit_view: 'Reset / Paskan Tampilan',
         legend_op: 'Operator (ASN)',
         legend_ixp: 'Internet Exchange (IXP)',
         legend_fac: 'Fasilitas Pusat Data',
@@ -1300,15 +1606,28 @@ def indonesia_telco_daily() -> None:
         s4_kicker: 'Bagian 04 · Rekayasa & Metodologi',
         s4_title: 'Di Balik Layar Arsitektur Data',
         s4_desc: 'Dibangun dengan arsitektur aman BigQuery Sandbox tanpa DML, memadukan ekstraktor Python, pushdown spasial DuckDB, transformasi dbt Core, BigQuery Property Graph (ISO GQL), dan orkestrasi Apache Airflow.',
+        s4_deep_dive_title: 'Lihat Kode Pipeline — Untuk Reviewer Teknikal',
+        s4_deep_dive_sub: 'Kueri BigQuery Property Graph (ISO GQL) dan orkestrasi DAG Apache Airflow.',
+        s4_deep_dive_toggle: 'Lihat Kode',
+        code_gql_desc: 'Kueri ISO GQL 2-hop untuk memetakan kapasitas co-peering IXP bersama (2.635 byte dipindai).',
+        code_airflow_desc: 'DAG harian Apache Airflow 2.10.5 untuk ingesti, transformasi dbt, dan pembaruan Property Graph.',
+        open_github: 'Buka di GitHub',
+        copy_code: 'Salin',
+        copied_code: 'Tersalin',
         tab_gql: 'BigQuery ISO GQL',
         tab_airflow: 'Airflow DAG',
-        tab_methodology: 'Metodologi & Keterbatasan',
         s4_dbt_note: 'Telusuri lineage tingkat kolom, pengujian skema, dan SQL model pada seluruh 17 model dbt.',
-        fin_total: 'Total Ekspor Snapshot',
-        fin_bench: 'Mart Skor Operator',
-        fin_ookla: 'Mart Regional Ookla',
-        fin_copeer: 'ISO GQL Co-Peering',
-        fin_coloc: 'ISO GQL Ko-Lokasi',
+        s4_spec_1_kicker: 'Partisi Tanpa DML',
+        s4_spec_1_val: 'Overwrite $YYYYMMDD',
+        s4_spec_1_desc: 'Muat partisi WRITE_TRUNCATE idempoten yang dirancang untuk BigQuery Sandbox (tanpa MERGE/UPDATE).',
+        s4_spec_2_kicker: 'Pipeline dbt Core',
+        s4_spec_2_val: '17 Model · 69 Tes',
+        s4_spec_2_desc: 'View staging, dimensi terpadu, serta mart regional & operator dengan uji skema dan kesegaran.',
+        s4_spec_3_kicker: 'BigQuery Property Graph',
+        s4_spec_3_val: 'ISO GQL · 108 Node',
+        s4_spec_3_desc: '127 edge PEERS_AT & CO_LOCATED_AT untuk jalur co-peering (13) dan ko-lokasi (23).',
+        s4_spec_4_kicker: 'FinOps Byte Dipindai',
+        s4_spec_4_desc_tpl: '{bench} B skor · {ookla} B Ookla · {copeer} B / {coloc} B GQL',
         chart_fixed_dl: 'Unduh Tetap (Mbps)',
         chart_mobile_dl: 'Unduh Seluler (Mbps)',
         chart_fixed_lat: 'Latensi Tetap (ms)',
@@ -1316,18 +1635,25 @@ def indonesia_telco_daily() -> None:
         chart_probe_rtt: 'Median RTT 6h (ms)',
         chart_probe_loss: 'Probe Loss 6h (%)',
         pipe_steps: [
-          { title: 'Sumber Data Publik', desc: 'Telemetri CAIDA/IODA, PeeringDB, RIPEstat BGP, dan Ookla S3 Open Data.' },
-          { title: 'Ekstraksi & Pushdown', desc: 'Skrip Python & DuckDB HTTPFS menyaring 443.501 tile wilayah Indonesia.' },
-          { title: 'BigQuery Raw ($YYYYMMDD)', desc: 'Overwrite partisi tanggal tanpa DML agar sesuai batas BigQuery Sandbox.' },
-          { title: 'dbt Core (17 Model, 69 Tes)', desc: 'View staging, tabel dimensi, serta mart regional dan operator.' },
-          { title: 'Property Graph & Airflow', desc: 'Graf ISO GQL (108 node, 127 edge) dengan DAG harian & kuartalan.' }
+          { num: '01', tag: 'Ekstrak', title: 'Sumber Publik', desc: 'Telemetri aktif IODA, PeeringDB, BGP RIPEstat, dan S3 Ookla.' },
+          { num: '02', tag: 'Pushdown', title: 'Landing & DuckDB', desc: 'Ekstraktor Python uv + HTTPFS menyaring 443.501 tile Indonesia.' },
+          { num: '03', tag: 'Gudang', title: 'BigQuery Raw', desc: 'Overwrite partisi $YYYYMMDD tanpa DML sesuai batas Sandbox.' },
+          { num: '04', tag: 'Transformasi', title: 'dbt Core', desc: '17 model SQL dan 69 pengujian kualitas data otomatis.' },
+          { num: '05', tag: 'Graf & Ops', title: 'ISO GQL & Airflow', desc: 'Property Graph (108 node, 127 edge) & DAG terjadwal.' }
         ],
-        method_items: [
-          '<strong>Ingesti Tanpa DML untuk BigQuery Sandbox:</strong> BigQuery Sandbox menonaktifkan DML (<code>MERGE</code>/<code>UPDATE</code>). Pipeline harian memakai <code>WRITE_TRUNCATE</code> idempoten langsung ke dekorator partisi <code>$YYYYMMDD</code>.',
-          '<strong>DuckDB HTTPFS Predicate Pushdown:</strong> File Parquet global Ookla Q3 2026 disaring secara jarak jauh dengan batas geografis sebelum hanya memuat tile Indonesia ke BigQuery.',
-          '<strong>Cakupan Swadaya PeeringDB:</strong> Data PeeringDB bergantung pada pelaporan operator. Misalnya, Tri (AS45727) melaporkan 0 IXP dan 0 fasilitas secara publik karena merutekan trafik via transit induk/hulu.',
-          '<strong>Probe Global vs. Speedtest Domestik:</strong> IODA mengukur RTT ICMP dari monitor global (~236–243 ms); Speedtest Ookla mengukur throughput TCP dan latensi ke server domestik Indonesia (~11–92 ms).',
-          '<strong>Jendela Observasi:</strong> Deret waktu probe aktif dan BGP mencakup 6 hari UTC teramati (<code>2026-11-23</code> hingga <code>2026-12-01</code>) sesuai ketersediaan sumber hulu.'
+        method_cards: [
+          {
+            title: 'BigQuery Sandbox Tanpa DML & DuckDB Pushdown',
+            desc: 'Ingesti harian menargetkan partisi $YYYYMMDD dengan WRITE_TRUNCATE idempoten (tanpa MERGE/UPDATE), sementara DuckDB HTTPFS menyaring file Parquet global Ookla sebelum memuat tile Indonesia.'
+          },
+          {
+            title: 'Probe Global vs. Speedtest Domestik',
+            desc: 'IODA mengukur RTT ICMP internasional (~236–243 ms selama 6 hari UTC: 2026-11-23 hingga 2026-12-01), sedangkan Speedtest Ookla mengukur kecepatan & latensi TCP domestik (~11–92 ms) ke server lokal.'
+          },
+          {
+            title: 'Cakupan Swadaya PeeringDB',
+            desc: 'Jalur interkoneksi mencerminkan pelaporan publik PeeringDB. Misalnya, Tri (AS45727) melaporkan 0 IXP dan fasilitas karena merutekan trafik melalui transit induk/hulu.'
+          }
         ],
         lbl_asn: 'ASN',
         lbl_group: 'Grup Korporasi',
@@ -1697,6 +2023,16 @@ def indonesia_telco_daily() -> None:
       `;
     }
 
+    function lockGraphPhysics() {
+      if (stabilizeTimer) {
+        clearTimeout(stabilizeTimer);
+        stabilizeTimer = null;
+      }
+      if (!network) return;
+      network.setOptions({ physics: false });
+      network.fit({ animation: false });
+    }
+
     function renderGraph(filterMode) {
       currentFilter = filterMode;
       const { nodes, edges } = buildGraphSubgraph(filterMode);
@@ -1708,26 +2044,44 @@ def indonesia_telco_daily() -> None:
 
       const options = {
         physics: {
-          stabilization: { iterations: 220 },
+          enabled: true,
+          stabilization: {
+            enabled: true,
+            iterations: 250,
+            updateInterval: 25,
+            fit: true
+          },
           barnesHut: {
-            gravitationalConstant: filterMode === 'shared' ? -6200 : -4600,
-            springLength: filterMode === 'shared' ? 155 : 135,
+            gravitationalConstant: -4500,
+            centralGravity: 0.25,
+            springLength: 140,
             springConstant: 0.04,
-            avoidOverlap: 0.65
-          }
+            damping: 0.45,
+            avoidOverlap: 0.45
+          },
+          minVelocity: 0.75
         },
         interaction: {
+          dragNodes: true,
+          dragView: true,
           hover: true,
           tooltipDelay: 150,
           zoomView: true
         }
       };
 
+      if (stabilizeTimer) {
+        clearTimeout(stabilizeTimer);
+        stabilizeTimer = null;
+      }
       if (network) network.destroy();
       network = new vis.Network(container, netData, options);
       network.once('stabilizationIterationsDone', () => {
-        network.fit({ animation: { duration: 200 } });
+        lockGraphPhysics();
       });
+      stabilizeTimer = setTimeout(() => {
+        lockGraphPhysics();
+      }, 1500);
 
       if (selectedNodeId && netData.nodes.get(selectedNodeId)) {
         const node = netData.nodes.get(selectedNodeId);
@@ -2059,32 +2413,134 @@ def indonesia_telco_daily() -> None:
       });
     }
 
+    const CODE_SNIPPETS = {
+      gql: {
+        raw: [
+          '-- 2-Hop Co-Peering Analysis (graph/queries.sql · 2,635 bytes scanned)',
+          'SELECT',
+          '  asn_a, operator_a, asn_b, operator_b, ix_name,',
+          '  ROUND(capacity_a_gbps + capacity_b_gbps, 2) AS combined_capacity_gbps',
+          'FROM GRAPH_TABLE(',
+          '  `data-eng-porto.telco_pulse_marts.telco_infra_graph`',
+          '  MATCH (a:Operator)-[e1:PEERS_AT]->(ix:IXP)<-[e2:PEERS_AT]-(b:Operator)',
+          '  WHERE a.asn < b.asn',
+          '  RETURN',
+          '    a.asn AS asn_a, a.operator_name AS operator_a,',
+          '    b.asn AS asn_b, b.operator_name AS operator_b,',
+          '    ix.ix_name AS ix_name,',
+          '    e1.total_speed_gbps AS capacity_a_gbps, e2.total_speed_gbps AS capacity_b_gbps',
+          ')',
+          'ORDER BY combined_capacity_gbps DESC;'
+        ].join('\n'),
+        lines: [
+          '<span class="tok-cmt">-- 2-Hop Co-Peering Analysis (graph/queries.sql · 2,635 bytes scanned)</span>',
+          '<span class="tok-kw">SELECT</span>',
+          '  asn_a, operator_a, asn_b, operator_b, ix_name,',
+          '  <span class="tok-fn">ROUND</span>(capacity_a_gbps + capacity_b_gbps, <span class="tok-num">2</span>) <span class="tok-kw">AS</span> combined_capacity_gbps',
+          '<span class="tok-kw">FROM</span> <span class="tok-fn">GRAPH_TABLE</span>(',
+          '  <span class="tok-str">`data-eng-porto.telco_pulse_marts.telco_infra_graph`</span>',
+          '  <span class="tok-kw">MATCH</span> (a:<span class="tok-fn">Operator</span>)-[e1:<span class="tok-fn">PEERS_AT</span>]-&gt;(ix:<span class="tok-fn">IXP</span>)&lt;-[e2:<span class="tok-fn">PEERS_AT</span>]-(b:<span class="tok-fn">Operator</span>)',
+          '  <span class="tok-kw">WHERE</span> a.asn &lt; b.asn',
+          '  <span class="tok-kw">RETURN</span>',
+          '    a.asn <span class="tok-kw">AS</span> asn_a, a.operator_name <span class="tok-kw">AS</span> operator_a,',
+          '    b.asn <span class="tok-kw">AS</span> asn_b, b.operator_name <span class="tok-kw">AS</span> operator_b,',
+          '    ix.ix_name <span class="tok-kw">AS</span> ix_name,',
+          '    e1.total_speed_gbps <span class="tok-kw">AS</span> capacity_a_gbps, e2.total_speed_gbps <span class="tok-kw">AS</span> capacity_b_gbps',
+          ')',
+          '<span class="tok-kw">ORDER BY</span> combined_capacity_gbps <span class="tok-kw">DESC</span>;'
+        ]
+      },
+      airflow: {
+        raw: [
+          '# Daily orchestration DAG (Apache Airflow 2.10.5)',
+          '@dag(',
+          '    dag_id="indonesia_telco_daily",',
+          '    schedule="@daily",',
+          '    start_date=datetime(2026, 11, 25, tzinfo=timezone.utc),',
+          '    catchup=False,',
+          '    max_active_runs=1,',
+          '    tags=["telco", "indonesia", "bigquery", "dbt", "real-data"],',
+          ')',
+          'def indonesia_telco_daily() -> None:',
+          '    [fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily',
+          '    (',
+          '        load_bigquery_daily',
+          '        >> dbt_run >> dbt_test',
+          '        >> build_bigquery_graph >> publish_run_log',
+          '    )'
+        ].join('\n'),
+        lines: [
+          '<span class="tok-cmt"># Daily orchestration DAG (Apache Airflow 2.10.5)</span>',
+          '<span class="tok-fn">@dag</span>(',
+          '    dag_id=<span class="tok-str">"indonesia_telco_daily"</span>,',
+          '    schedule=<span class="tok-str">"@daily"</span>,',
+          '    start_date=<span class="tok-fn">datetime</span>(<span class="tok-num">2026</span>, <span class="tok-num">11</span>, <span class="tok-num">25</span>, tzinfo=timezone.utc),',
+          '    catchup=<span class="tok-kw">False</span>,',
+          '    max_active_runs=<span class="tok-num">1</span>,',
+          '    tags=[<span class="tok-str">"telco"</span>, <span class="tok-str">"indonesia"</span>, <span class="tok-str">"bigquery"</span>, <span class="tok-str">"dbt"</span>, <span class="tok-str">"real-data"</span>],',
+          ')',
+          '<span class="tok-kw">def</span> <span class="tok-fn">indonesia_telco_daily</span>() -&gt; <span class="tok-kw">None</span>:',
+          '    [fetch_ioda_daily, fetch_peering_ripestat] &gt;&gt; load_bigquery_daily',
+          '    (',
+          '        load_bigquery_daily',
+          '        &gt;&gt; dbt_run &gt;&gt; dbt_test',
+          '        &gt;&gt; build_bigquery_graph &gt;&gt; publish_run_log',
+          '    )'
+        ]
+      }
+    };
+
+    function renderCodeBlock(elId, key) {
+      const spec = CODE_SNIPPETS[key];
+      document.getElementById(elId).innerHTML = spec.lines.map((html, idx) => `
+        <div class="code-line"><span class="ln">${idx + 1}</span><span class="lc">${html}</span></div>
+      `).join('');
+    }
+
     function renderArchitecture() {
       const steps = t('pipe_steps');
+      const arrowSvg = '<div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>';
       document.getElementById('pipeline-diagram').innerHTML = steps.map((s, idx) => `
         <div class="pipe-step">
-          <div class="pipe-num">${idx + 1}</div>
+          <div class="pipe-head">
+            <span class="pipe-num">${escapeHtml(s.num)}</span>
+            <span class="pipe-tag">${escapeHtml(s.tag)}</span>
+          </div>
           <h3>${escapeHtml(s.title)}</h3>
           <p>${escapeHtml(s.desc)}</p>
-        </div>
+        </div>${idx < steps.length - 1 ? arrowSvg : ''}
       `).join('');
 
       const f = snapshot.finops;
-      const finItems = [
-        [t('fin_total'), `${fmtNum(f.total_export_bytes_processed)} B`],
-        [t('fin_bench'), `${fmtNum(f.benchmark_query_bytes)} B`],
-        [t('fin_ookla'), `${fmtNum(f.ookla_regional_query_bytes)} B`],
-        [t('fin_copeer'), `${fmtNum(f.co_peering_gql_bytes)} B`],
-        [t('fin_coloc'), `${fmtNum(f.colocation_gql_bytes)} B`]
+      const finDesc = t('s4_spec_4_desc_tpl')
+        .replace('{bench}', fmtNum(f.benchmark_query_bytes))
+        .replace('{ookla}', fmtNum(f.ookla_regional_query_bytes))
+        .replace('{copeer}', fmtNum(f.co_peering_gql_bytes))
+        .replace('{coloc}', fmtNum(f.colocation_gql_bytes));
+
+      const specs = [
+        { cls: '', kicker: t('s4_spec_1_kicker'), val: t('s4_spec_1_val'), desc: t('s4_spec_1_desc') },
+        { cls: 'teal', kicker: t('s4_spec_2_kicker'), val: t('s4_spec_2_val'), desc: t('s4_spec_2_desc') },
+        { cls: 'amber', kicker: t('s4_spec_3_kicker'), val: t('s4_spec_3_val'), desc: t('s4_spec_3_desc') },
+        { cls: 'slate', kicker: t('s4_spec_4_kicker'), val: `${fmtNum(f.total_export_bytes_processed)} B`, desc: finDesc }
       ];
-      document.getElementById('finops-strip').innerHTML = finItems.map(([label, val]) => `
-        <div class="finops-item">
-          <div class="stat-label">${escapeHtml(label)}</div>
-          <div class="finops-val">${escapeHtml(val)}</div>
+      document.getElementById('spec-grid').innerHTML = specs.map(sp => `
+        <div class="spec-card ${sp.cls}">
+          <div class="spec-kicker">${escapeHtml(sp.kicker)}</div>
+          <div class="spec-val">${escapeHtml(sp.val)}</div>
+          <p class="spec-desc">${escapeHtml(sp.desc)}</p>
         </div>
       `).join('');
 
-      document.getElementById('methodology-list').innerHTML = t('method_items').map(item => `<li>${item}</li>`).join('');
+      document.getElementById('methodology-grid').innerHTML = t('method_cards').map(mc => `
+        <div class="method-card">
+          <h3>${escapeHtml(mc.title)}</h3>
+          <p>${escapeHtml(mc.desc)}</p>
+        </div>
+      `).join('');
+
+      renderCodeBlock('code-gql', 'gql');
+      renderCodeBlock('code-airflow', 'airflow');
     }
 
     function applyStaticTranslations() {
@@ -2136,6 +2592,43 @@ def indonesia_telco_daily() -> None:
           btn.classList.add('active');
           selectedNodeId = null;
           renderGraph(btn.dataset.filter);
+        });
+      });
+
+      // Fit / Reset graph view button
+      document.getElementById('fit-graph-btn').addEventListener('click', () => {
+        if (network) {
+          network.fit({ animation: { duration: 250, easingFunction: 'easeInOutQuad' } });
+        }
+      });
+
+      // Copy code buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const key = btn.dataset.copyKey;
+          const text = CODE_SNIPPETS[key] ? CODE_SNIPPETS[key].raw : '';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            btn.classList.add('copied');
+            btn.textContent = t('copied_code');
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              btn.textContent = t('copy_code');
+            }, 1600);
+          } catch (_) {
+            // Clipboard blocked; ignore silently
+          }
         });
       });
 
