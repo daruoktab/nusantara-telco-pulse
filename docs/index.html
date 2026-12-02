@@ -3,284 +3,1479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nusantara Telco Pulse — Real Indonesia Telco Data & BigQuery Property Graph</title>
+  <title>Nusantara Telco Pulse — Indonesia Internet &amp; Telecom Observatory</title>
+  <meta name="description" content="Independent public observatory tracking Indonesia's regional broadband speeds, network interconnection hubs, and operator routing reliability." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F4C81'/%3E%3Cpath d='M8 22V10h3.2l5.6 7.4V10H20v12h-3.2l-5.6-7.4V22H8z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --panel-2: #172033;
-      --border: #263248;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --ioh: #10b981;
-      --peer: #3b82f6;
-      --ixp: #a855f7;
-      --fac: #f59e0b;
-      --accent: #38bdf8;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-heading: #0F172A;
+      --text-body: #475569;
+      --text-muted: #64748B;
+      --ocean: #0F4C81;
+      --ocean-dark: #0A3860;
+      --ocean-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --slate: #64748B;
+      --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(56,189,248,0.08));
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-heading);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: var(--ocean);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-heading);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--ocean);
+      box-shadow: 0 0 0 3px var(--ocean-soft);
+      flex-shrink: 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-body);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+      text-decoration: none;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
+      border-radius: 8px;
+      padding: 2px;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .badge {
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .badge.ioh { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
-    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); max-width: 820px; margin: 0 0 18px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang-btn.active {
+      background: var(--bg-card);
+      color: var(--text-heading);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ocean);
+      margin-bottom: 12px;
+    }
+    .eyebrow-line {
+      width: 22px;
+      height: 2px;
+      background: var(--ocean);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--text-body);
+      max-width: 780px;
+      margin: 0 0 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 15px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-heading);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
     }
-    .btn.primary { background: var(--ioh); color: #052e16; border-color: var(--ioh); }
-    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn:hover {
+      background: var(--bg-subtle);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--ocean);
+      border-color: var(--ocean);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--ocean-dark);
+      border-color: var(--ocean-dark);
+      color: #FFFFFF;
+    }
 
-    .kpi-grid {
+    /* 3 Key Insights Grid */
+    .insights-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
-    .kpi {
-      background: var(--panel);
+    @media (max-width: 900px) {
+      .insights-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .insight-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-top: 3px solid var(--ocean);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .kpi-value { font-size: 26px; font-weight: 700; margin: 4px 0; }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .insight-card.teal { border-top-color: var(--teal); }
+    .insight-card.amber { border-top-color: var(--amber); }
+    .insight-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .insight-headline {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .insight-body {
+      font-size: 13.5px;
+      color: var(--text-body);
+      margin: 0;
+    }
 
-    section.card {
-      background: var(--panel);
+    /* Section Cards */
+    .section-block {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 24px;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
     }
-    section.card h2 { margin: 0 0 6px; font-size: 1.25rem; }
-    .section-desc { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    @media (max-width: 640px) {
+      .container { padding: 24px 16px 56px; }
+      .topbar-inner { padding: 12px 16px; }
+      .section-block { padding: 20px 16px; }
+    }
+    .section-header {
+      margin-bottom: 20px;
+    }
+    .section-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ocean);
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-lead {
+      font-size: 15px;
+      color: var(--text-body);
+      max-width: 820px;
+      margin: 0;
+    }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
-    .filter-btn {
-      cursor: pointer; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    /* Stat Strip inside Section 1 */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .filter-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-left: auto; font-size: 12px; color: var(--muted); }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    @media (max-width: 800px) {
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-    .graph-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-    @media (max-width: 900px) { .graph-layout { grid-template-columns: 1fr; } }
-    #graph-canvas {
-      height: 460px;
-      background: #070c17;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    /* Charts Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
-    .inspector {
-      background: var(--panel-2);
+    .two-col > *,
+    .graph-layout > *,
+    .pipeline > *,
+    .insights-grid > *,
+    .stat-strip > *,
+    .finops-strip > * {
+      min-width: 0;
+    }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: minmax(0, 1fr); }
+    }
+    .chart-card {
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 16px;
-      font-size: 13px;
-      overflow-y: auto;
-      max-height: 460px;
     }
-    .inspector h3 { margin: 0 0 8px; font-size: 15px; }
-    .kv { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 6px 0; gap: 8px; }
-    .kv span:first-child { color: var(--muted); }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .chart-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 300px;
+    }
+    @media (max-width: 640px) {
+      .chart-wrap { height: 260px; }
+    }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
-    .chart-box { position: relative; height: 320px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    /* Tables */
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover {
+      background: var(--bg-page);
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: normal;
+      line-height: 1.3;
+    }
+    .op-cell {
+      white-space: normal;
+      min-width: 148px;
+    }
+    .op-cell .op-name {
+      display: block;
+      line-height: 1.3;
+    }
+    .op-cell .asn-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      padding: 1px 5px;
+    }
+    .group-cell {
+      white-space: normal;
+      min-width: 120px;
+    }
+    .num {
+      text-align: right;
+    }
+    .op-name {
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+    .asn-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-fixed { background: var(--ocean-soft); color: var(--ocean); border-color: #BFDBFE; }
+    .pill-mobile { background: var(--teal-soft); color: var(--teal-dark); border-color: #99F6E4; }
+    .pill-group { background: var(--bg-subtle); color: var(--text-body); border-color: var(--border); }
+    .pill-open { background: var(--teal-soft); color: var(--teal-dark); border-color: #99F6E4; }
+    .pill-selective { background: var(--ocean-soft); color: var(--ocean); border-color: #BFDBFE; }
+    .pill-restrictive { background: var(--amber-soft); color: var(--amber-dark); border-color: #FDE68A; }
 
-    .table-wrap { overflow-x: auto; margin-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-    tr.ioh-row { background: rgba(16, 185, 129, 0.08); }
-    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .pill.ioh { background: rgba(16,185,129,0.2); color: #6ee7b7; }
-    .pill.peer { background: rgba(59,130,246,0.2); color: #93c5fd; }
+    /* Graph Section */
+    .graph-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-page);
+      color: var(--text-body);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+    }
+    .filter-btn.active {
+      background: var(--ocean);
+      color: #FFFFFF;
+      border-color: var(--ocean);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .swatch.diamond {
+      border-radius: 2px;
+      transform: rotate(45deg);
+      width: 9px;
+      height: 9px;
+    }
+    .swatch.square {
+      border-radius: 2px;
+    }
+
+    .graph-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .graph-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    #graph-canvas {
+      height: 470px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    @media (max-width: 640px) {
+      #graph-canvas { height: 350px; }
+    }
+
+    .inspector {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 13.5px;
+      overflow-y: auto;
+      max-height: 470px;
+    }
+    .inspector-empty {
+      color: var(--text-body);
+    }
+    .inspector-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .inspector-kind {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kind-operator { background: var(--ocean-soft); color: var(--ocean); }
+    .kind-ixp { background: var(--teal-soft); color: var(--teal-dark); }
+    .kind-facility { background: var(--amber-soft); color: var(--amber-dark); }
+    .inspector h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .inspector-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      font-size: 13px;
+    }
+    .kv:last-child { border-bottom: none; }
+    .kv-label { color: var(--text-muted); }
+    .kv-val {
+      color: var(--text-heading);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .neighbors-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .neighbors-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .neighbor-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .neighbor-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      gap: 8px;
+    }
+    .sub-table-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-table-head h3 {
+      font-size: 15px;
+    }
+    .text-btn {
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ocean);
+      cursor: pointer;
+    }
+    .text-btn:hover { background: var(--bg-subtle); }
+
+    /* Callout */
+    .callout {
+      background: var(--ocean-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--ocean);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .callout-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    /* Section 4: Pipeline & Technical Drawer */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 960px) {
+      .pipeline { grid-template-columns: minmax(0, 1fr); }
+    }
+    .pipe-step {
+      position: relative;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .pipe-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--ocean);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pipe-step h3 {
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .pipe-step p {
+      font-size: 12.5px;
+      color: var(--text-body);
+      margin: 0;
+    }
+
+    .finops-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px) {
+      .finops-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .finops-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .finops-item .stat-label { font-size: 11.5px; }
+    .finops-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-heading);
+    }
+    .tab-btn.active {
+      background: var(--ocean-soft);
+      color: var(--ocean);
+      border-color: #BFDBFE;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     pre {
-      background: #070c17;
+      margin: 0;
+      max-width: 100%;
+      background: #F1F5F9;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 16px;
       overflow-x: auto;
       font-size: 12.5px;
-      color: #cbd5e1;
+      line-height: 1.55;
+      color: #0F172A;
     }
-    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 28px; }
+    .method-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .method-list strong { color: var(--text-heading); }
+
+    .tech-cta {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badges">
-        <span class="badge ioh">100% Real Public Data</span>
-        <span class="badge">Google BigQuery Sandbox</span>
-        <span class="badge">BigQuery Property Graph (ISO GQL)</span>
-        <span class="badge">dbt Core + 69 Tests</span>
-        <span class="badge">Apache Airflow 2.10.5</span>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Nusantara Telco Pulse</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="nav-link" href="#broadband" data-i18n="nav_broadband">Broadband</a>
+        <a class="nav-link" href="#interconnection" data-i18n="nav_interconnection">Interconnection</a>
+        <a class="nav-link" href="#operators" data-i18n="nav_operators">Operators</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav_architecture">Under the Hood</a>
+        <a class="nav-link" href="./dbt-docs/" data-i18n="nav_dbt">dbt Docs</a>
+        <a class="nav-link" href="https://github.com/daruoktab/nusantara-telco-pulse" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span data-i18n="hero_eyebrow">Indonesia Internet &amp; Telecom Observatory</span>
       </div>
       <h1>Nusantara Telco Pulse</h1>
-      <p class="subtitle">
-        End-to-end Indonesian telecommunications network intelligence ELT &amp; Infrastructure Knowledge Graph.
-        Built on live CAIDA/IODA active telemetry, PeeringDB IXPs &amp; physical data centers, RIPEstat BGP routing,
-        and 443,501 real Ookla Q3 2026 Speedtest tiles across Indonesia.
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        An independent public data observatory tracking Indonesia's fixed and mobile broadband speeds, network interconnection hubs, and international routing reliability across six major telecom operators.
       </p>
-      <div class="cta-row">
-        <a class="btn primary" href="./dbt-docs/">Open Interactive dbt Lineage &amp; Docs</a>
-        <a class="btn" href="https://github.com/daruoktab/nusantara-telco-pulse" target="_blank" rel="noopener">View GitHub Repository</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./dbt-docs/" data-i18n="cta_dbt">Explore Interactive dbt Lineage Docs</a>
+        <a class="btn" href="https://github.com/daruoktab/nusantara-telco-pulse" target="_blank" rel="noopener" data-i18n="cta_github">View GitHub Repository</a>
       </div>
+      <div class="insights-grid" id="insights-grid"></div>
     </header>
 
-    <div class="kpi-grid" id="kpi-grid"></div>
-
-    <section class="card">
-      <h2>1. Indonesian Telco Infrastructure Knowledge Graph (BigQuery Property Graph / GQL)</h2>
-      <p class="section-desc">
-        Native <code>CREATE PROPERTY GRAPH</code> over dbt mart tables connecting 6 Telco ASNs, 43 IXPs (<code>PEERS_AT</code>),
-        and 59 physical data center facilities (<code>CO_LOCATED_AT</code>). Click any node to inspect real BigQuery attributes.
-      </p>
-      <div class="controls">
-        <button class="filter-btn active" data-filter="all">All Graph (108 Nodes)</button>
-        <button class="filter-btn" data-filter="ioh">IOH Focus (AS4761 &amp; AS45727)</button>
-        <button class="filter-btn" data-filter="shared">Shared Hubs Only (2+ Operators)</button>
-        <button class="filter-btn" data-filter="id_fac">Indonesia Facilities Only</button>
-        <div class="legend">
-          <span><span class="dot" style="background:var(--ioh)"></span>IOH Operator</span>
-          <span><span class="dot" style="background:var(--peer)"></span>Peer Operator</span>
-          <span><span class="dot" style="background:var(--ixp)"></span>IXP</span>
-          <span><span class="dot" style="background:var(--fac)"></span>Data Center</span>
-        </div>
-      </div>
-      <div class="graph-layout">
-        <div id="graph-canvas"></div>
-        <div class="inspector" id="node-inspector">
-          <h3>Node Inspector</h3>
-          <p style="color:var(--muted)">Click any Operator, IXP, or Data Center node in the graph to inspect its BigQuery attributes and connected neighbors.</p>
-        </div>
+    <!-- Section 1: Regional Broadband -->
+    <section class="section-block" id="broadband">
+      <div class="section-header">
+        <div class="section-num" data-i18n="s1_kicker">Section 01 · Regional Performance</div>
+        <h2 data-i18n="s1_title">Indonesia Regional Broadband Speeds</h2>
+        <p class="section-lead" data-i18n="s1_desc">
+          How fast is everyday internet across Indonesia's island groups? Aggregated from 443,501 Ookla Open Data Q3 2026 map tiles (2026-07-01), weighted by test count across fixed and mobile connections.
+        </p>
       </div>
 
-      <div class="two-col" style="margin-top:18px">
-        <div>
-          <h3 style="margin:0 0 6px;font-size:15px">2-Hop GQL: Shared IXP Co-Peering (<code>mart_graph_co_peering</code>)</h3>
-          <div class="table-wrap"><table id="co-peering-table"></table></div>
-        </div>
-        <div>
-          <h3 style="margin:0 0 6px;font-size:15px">2-Hop GQL: Shared Physical Data Centers (<code>mart_graph_colocation</code>)</h3>
-          <div class="table-wrap"><table id="colocation-table"></table></div>
-        </div>
-      </div>
-    </section>
+      <div class="stat-strip" id="ookla-stats"></div>
 
-    <section class="card">
-      <h2>2. Operator Telemetry &amp; Peering Benchmark (IODA + PeeringDB + RIPEstat)</h2>
-      <p class="section-desc">
-        Comparing Indosat Ooredoo Hutchison (<code>AS4761</code>, <code>AS45727</code>) against Indonesian telco peers across
-        6 observed UTC days (<code>2026-11-23</code> – <code>2026-12-01</code>).
-      </p>
       <div class="two-col">
-        <div class="chart-box"><canvas id="chart-operator-latency"></canvas></div>
-        <div class="chart-box"><canvas id="chart-daily-trend"></canvas></div>
+        <div class="chart-card">
+          <div class="chart-title" data-i18n="s1_chart1_title">Weighted Download Speed by Region (Mbps)</div>
+          <p class="chart-sub" data-i18n="s1_chart1_sub">Higher is faster. Compares fixed broadband vs. mobile cellular networks.</p>
+          <div class="chart-wrap"><canvas id="chart-ookla-speed"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title" data-i18n="s1_chart2_title">Weighted Network Latency by Region (ms)</div>
+          <p class="chart-sub" data-i18n="s1_chart2_sub">Lower is more responsive. Domestic Speedtest servers reflect local path delay.</p>
+          <div class="chart-wrap"><canvas id="chart-ookla-latency"></canvas></div>
+        </div>
       </div>
-      <div class="table-wrap"><table id="benchmark-table"></table></div>
-    </section>
 
-    <section class="card">
-      <h2>3. Indonesia Q3 2026 Regional Broadband (443,501 Real Ookla Tiles)</h2>
-      <p class="section-desc">
-        Extracted via DuckDB HTTPFS predicate pushdown on Ookla Open Data AWS S3 (<code>2026-07-01</code>), aggregated into test-weighted Mbps &amp; latency.
-      </p>
-      <div class="two-col">
-        <div class="chart-box"><canvas id="chart-ookla-speed"></canvas></div>
-        <div class="chart-box"><canvas id="chart-ookla-latency"></canvas></div>
-      </div>
       <div class="table-wrap"><table id="ookla-table"></table></div>
     </section>
 
-    <section class="card">
-      <h2>4. BigQuery Property Graph ISO GQL Query Sample</h2>
-      <p class="section-desc">Executed directly in BigQuery Sandbox (<code>2,635</code> bytes processed for co-peering, <code>4,325</code> bytes for co-location).</p>
-      <pre>SELECT asn_a, operator_a, asn_b, operator_b, ix_name, ROUND(capacity_a_gbps + capacity_b_gbps, 2) AS combined_gbps
-FROM GRAPH_TABLE(
-  `data-eng-porto.telco_pulse_marts.telco_infra_graph`
-  MATCH (a:Operator)-[e1:PEERS_AT]-&gt;(ix:IXP)&lt;-[e2:PEERS_AT]-(b:Operator)
-  WHERE a.asn &lt; b.asn
-  RETURN a.asn AS asn_a, a.operator_name AS operator_a, b.asn AS asn_b, b.operator_name AS operator_b,
-         ix.ix_name AS ix_name, e1.total_speed_gbps AS capacity_a_gbps, e2.total_speed_gbps AS capacity_b_gbps
-)
-ORDER BY combined_gbps DESC;</pre>
+    <!-- Section 2: Infrastructure Graph -->
+    <section class="section-block" id="interconnection">
+      <div class="section-header">
+        <div class="section-num" data-i18n="s2_kicker">Section 02 · Physical &amp; Peering Topology</div>
+        <h2 data-i18n="s2_title">How Indonesia's Telecom Networks Interconnect</h2>
+        <p class="section-lead" data-i18n="s2_desc">
+          Explore where Indonesia's six major telecom networks exchange traffic at Internet Exchange Points (IXPs) and share physical space inside data centers. Defaults to shared hubs where 2+ operators meet for readability.
+        </p>
+      </div>
+
+      <div class="graph-toolbar">
+        <div class="segmented" role="tablist" aria-label="Graph filter">
+          <button type="button" class="filter-btn active" data-filter="shared" data-i18n="filter_shared">Shared Hubs</button>
+          <button type="button" class="filter-btn" data-filter="id_fac" data-i18n="filter_id_fac">Indonesia Data Centers</button>
+          <button type="button" class="filter-btn" data-filter="all" data-i18n="filter_all">All 108 Nodes</button>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--ocean)"></span><span data-i18n="legend_op">Operator (ASN)</span></span>
+          <span class="legend-item"><span class="swatch diamond" style="background:var(--teal)"></span><span data-i18n="legend_ixp">Internet Exchange (IXP)</span></span>
+          <span class="legend-item"><span class="swatch square" style="background:var(--amber)"></span><span data-i18n="legend_fac">Data Center Facility</span></span>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <div id="graph-canvas"></div>
+        <aside class="inspector" id="node-inspector"></aside>
+      </div>
+
+      <div style="margin-top:22px">
+        <div>
+          <div class="sub-table-head">
+            <h3 data-i18n="s2_table1_title">Shared IXP Co-Peering Paths</h3>
+          </div>
+          <div class="table-wrap" style="margin-top:0"><table id="co-peering-table"></table></div>
+        </div>
+        <div style="margin-top:20px">
+          <div class="sub-table-head">
+            <h3 data-i18n="s2_table2_title">Shared Data Center Co-Location Paths</h3>
+            <button type="button" class="text-btn" id="toggle-coloc-btn"></button>
+          </div>
+          <div class="table-wrap" style="margin-top:0"><table id="colocation-table"></table></div>
+        </div>
+      </div>
     </section>
 
-    <footer id="footer-meta">Loading real BigQuery snapshot...</footer>
-  </div>
+    <!-- Section 3: Operator Reachability & Peering Footprint -->
+    <section class="section-block" id="operators">
+      <div class="section-header">
+        <div class="section-num" data-i18n="s3_kicker">Section 03 · Operator Scorecard</div>
+        <h2 data-i18n="s3_title">National Operator Reachability &amp; Peering Footprint</h2>
+        <p class="section-lead" data-i18n="s3_desc">
+          Objective benchmark across all six Indonesian telecom networks grouped by corporate parent, combining IODA active /24 probes (6 observed UTC days: 2026-11-23 to 2026-12-01), PeeringDB interconnection footprint, and RIPEstat BGP routing visibility.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title" data-i18n="s3_callout_title">How to read these metrics</div>
+        <p data-i18n="s3_callout_body">
+          Global active probes measure ~236–243 ms round-trip time (RTT) because IODA pings Indonesian /24 networks from international vantage points across submarine cables, whereas domestic Ookla Speedtests measure ~11–92 ms to servers inside Indonesia. Probe packet-loss percentages reflect active ICMP responsiveness (including carrier firewall filtering or CGNAT rate-limiting), not user call-drop rates.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="chart-card">
+          <div class="chart-title" data-i18n="s3_chart1_title">Global Probe Latency (ms) &amp; Probe Loss (%)</div>
+          <p class="chart-sub" data-i18n="s3_chart1_sub">6-day average median RTT from global vantage points (left) vs. ICMP probe loss (right).</p>
+          <div class="chart-wrap"><canvas id="chart-operator-latency"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title" data-i18n="s3_chart2_title">Daily Median Global RTT Trend (UTC)</div>
+          <p class="chart-sub" data-i18n="s3_chart2_sub">Daily average median probe latency across six observed UTC days.</p>
+          <div class="chart-wrap"><canvas id="chart-daily-trend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table id="benchmark-table"></table></div>
+    </section>
+
+    <!-- Section 4: Under the Hood -->
+    <section class="section-block" id="architecture">
+      <div class="section-header">
+        <div class="section-num" data-i18n="s4_kicker">Section 04 · Engineering &amp; Methodology</div>
+        <h2 data-i18n="s4_title">Under the Hood</h2>
+        <p class="section-lead" data-i18n="s4_desc">
+          Built on a BigQuery Sandbox–safe, zero-DML architecture combining Python extractors, DuckDB spatial pushdown, dbt Core transformations, native BigQuery Property Graph (ISO GQL), and Apache Airflow orchestration.
+        </p>
+      </div>
+
+      <div class="pipeline" id="pipeline-diagram"></div>
+      <div class="finops-strip" id="finops-strip"></div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="gql" data-i18n="tab_gql">BigQuery ISO GQL</button>
+        <button type="button" class="tab-btn" data-tab="airflow" data-i18n="tab_airflow">Airflow DAG</button>
+        <button type="button" class="tab-btn" data-tab="methodology" data-i18n="tab_methodology">Methodology &amp; Limitations</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-gql">
+        <pre>-- Native BigQuery Property Graph over dbt marts (108 nodes, 127 edges)
+CREATE OR REPLACE PROPERTY GRAPH `data-eng-porto.telco_pulse_marts.telco_infra_graph`
+  NODE TABLES (
+    `data-eng-porto.telco_pulse_marts.dim_operator` AS operator_node KEY (asn) LABEL Operator,
+    `data-eng-porto.telco_pulse_marts.dim_ixp` AS ixp_node KEY (ix_id) LABEL IXP,
+    `data-eng-porto.telco_pulse_marts.dim_facility` AS facility_node KEY (fac_id) LABEL Facility
+  )
+  EDGE TABLES (
+    `data-eng-porto.telco_pulse_marts.edge_operator_ixp` AS peers_at_edge
+      KEY (asn, ix_id) SOURCE KEY (asn) REFERENCES operator_node (asn)
+      DESTINATION KEY (ix_id) REFERENCES ixp_node (ix_id) LABEL PEERS_AT,
+    `data-eng-porto.telco_pulse_marts.edge_operator_facility` AS colocated_edge
+      KEY (asn, fac_id) SOURCE KEY (asn) REFERENCES operator_node (asn)
+      DESTINATION KEY (fac_id) REFERENCES facility_node (fac_id) LABEL CO_LOCATED_AT
+  );
+
+-- 2-Hop Co-Peering Query (2,635 bytes processed)
+SELECT asn_a, operator_a, asn_b, operator_b, ix_name,
+       ROUND(capacity_a_gbps + capacity_b_gbps, 2) AS combined_capacity_gbps
+FROM GRAPH_TABLE(
+  `data-eng-porto.telco_pulse_marts.telco_infra_graph`
+  MATCH (a:Operator)-[e1:PEERS_AT]->(ix:IXP)&lt;-[e2:PEERS_AT]-(b:Operator)
+  WHERE a.asn &lt; b.asn
+  RETURN a.asn AS asn_a, a.operator_name AS operator_a,
+         b.asn AS asn_b, b.operator_name AS operator_b,
+         ix.ix_name AS ix_name,
+         e1.total_speed_gbps AS capacity_a_gbps, e2.total_speed_gbps AS capacity_b_gbps
+)
+ORDER BY combined_capacity_gbps DESC;</pre>
+      </div>
+
+      <div class="tab-panel" id="panel-airflow">
+        <pre># orchestration/dags/indonesia_telco_daily.py (Apache Airflow 2.10.5)
+@dag(
+    dag_id="indonesia_telco_daily",
+    schedule="@daily",
+    start_date=datetime(2026, 11, 25, tzinfo=timezone.utc),
+    catchup=False,
+    max_active_runs=1,
+    tags=["telco", "indonesia", "bigquery", "dbt", "real-data"],
+)
+def indonesia_telco_daily() -> None:
+    # 1. Parallel API ingestion (IODA signals/probes + PeeringDB/RIPEstat)
+    # 2. Sandbox-safe BigQuery $YYYYMMDD partition overwrite load
+    # 3. dbt run (17 models) -> dbt test (69 data quality tests)
+    # 4. BigQuery Property Graph rebuild -> run metadata log
+    [fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily
+    load_bigquery_daily >> dbt_run >> dbt_test >> build_bigquery_graph >> publish_run_log</pre>
+      </div>
+
+      <div class="tab-panel" id="panel-methodology">
+        <ul class="method-list" id="methodology-list"></ul>
+      </div>
+
+      <div class="tech-cta">
+        <span style="font-size:13.5px; color:var(--text-body)" data-i18n="s4_dbt_note">
+          Inspect column-level lineage, schema tests, and model SQL across all 17 dbt models.
+        </span>
+        <a class="btn btn-primary" href="./dbt-docs/" data-i18n="cta_dbt">Explore Interactive dbt Lineage Docs</a>
+      </div>
+    </section>
+
+    <footer id="footer-meta">Loading snapshot metadata...</footer>
+  </main>
 
   <script>
     let snapshot = null;
     let network = null;
+    let currentLang = 'en';
+    let currentFilter = 'shared';
+    let selectedNodeId = null;
+    let showAllColoc = false;
+    const charts = {};
 
-    function fmtNum(n) {
-      return n == null ? '-' : Number(n).toLocaleString('en-US');
+    const REGIONS_ORDER = [
+      'Java',
+      'Bali & Nusa Tenggara',
+      'Sumatra',
+      'Kalimantan',
+      'Sulawesi',
+      'Maluku & Papua'
+    ];
+
+    const GROUP_ORDER = {
+      'Telkom Group': 1,
+      'Indosat Ooredoo Hutchison': 2,
+      'XLSmart Group': 3
+    };
+
+    const I18N = {
+      en: {
+        nav_broadband: 'Broadband',
+        nav_interconnection: 'Interconnection',
+        nav_operators: 'Operators',
+        nav_architecture: 'Under the Hood',
+        nav_dbt: 'dbt Docs',
+        hero_eyebrow: 'Indonesia Internet & Telecom Observatory',
+        hero_subtitle: 'An independent public data observatory tracking Indonesia\'s fixed and mobile broadband speeds, network interconnection hubs, and international routing reliability across six major telecom operators.',
+        cta_dbt: 'Explore Interactive dbt Lineage Docs',
+        cta_github: 'View GitHub Repository',
+        insight1_kicker: 'Regional Broadband Divide',
+        insight2_kicker: 'Shared Interconnection Hubs',
+        insight3_kicker: 'Global Reachability & Peering',
+        s1_kicker: 'Section 01 · Regional Performance',
+        s1_title: 'Indonesia Regional Broadband Speeds',
+        s1_desc: 'How fast is everyday internet across Indonesia\'s island groups? Aggregated from 443,501 Ookla Open Data Q3 2026 map tiles (2026-07-01), weighted by test count across fixed and mobile connections.',
+        s1_stat_tiles: 'Ookla Map Tiles',
+        s1_stat_tests: 'Speedtest Runs',
+        s1_stat_fastest: 'Fastest Fixed Region',
+        s1_stat_gap: 'East-West Latency Gap',
+        s1_chart1_title: 'Weighted Download Speed by Region (Mbps)',
+        s1_chart1_sub: 'Higher is faster. Compares fixed broadband vs. mobile cellular networks.',
+        s1_chart2_title: 'Weighted Network Latency by Region (ms)',
+        s1_chart2_sub: 'Lower is more responsive. Domestic Speedtest servers reflect local path delay.',
+        s1_th_type: 'Network',
+        s1_th_region: 'Region Group',
+        s1_th_tiles: 'Tiles',
+        s1_th_tests: 'Tests',
+        s1_th_devices: 'Devices',
+        s1_th_dl: 'Weighted DL (Mbps)',
+        s1_th_ul: 'Weighted UL (Mbps)',
+        s1_th_lat: 'Latency (ms)',
+        s1_th_p90: 'p90 DL (Mbps)',
+        type_fixed: 'Fixed',
+        type_mobile: 'Mobile',
+        s2_kicker: 'Section 02 · Physical & Peering Topology',
+        s2_title: 'How Indonesia\'s Telecom Networks Interconnect',
+        s2_desc: 'Explore where Indonesia\'s six major telecom networks exchange traffic at Internet Exchange Points (IXPs) and share physical space inside data centers. Defaults to shared hubs where 2+ operators meet for readability.',
+        filter_shared: 'Shared Hubs',
+        filter_id_fac: 'Indonesia Data Centers',
+        filter_all: 'All 108 Nodes',
+        legend_op: 'Operator (ASN)',
+        legend_ixp: 'Internet Exchange (IXP)',
+        legend_fac: 'Data Center Facility',
+        insp_title: 'Node Inspector',
+        insp_hint: 'Click any Operator, IXP, or Data Center node in the graph to inspect its attributes and direct connections.',
+        insp_showing: 'Current view',
+        insp_nodes: 'nodes',
+        insp_edges: 'connections',
+        insp_neighbors: 'Direct Connections',
+        insp_none: 'No direct links recorded in this view.',
+        kind_operator: 'Telecom Operator',
+        kind_ixp: 'Internet Exchange (IXP)',
+        kind_facility: 'Data Center Facility',
+        s2_table1_title: 'Shared IXP Co-Peering Paths',
+        s2_table2_title: 'Shared Data Center Co-Location Paths',
+        show_all_coloc: 'Show all 23 paths',
+        show_top_coloc: 'Show top 10',
+        th_op_a: 'Operator A',
+        th_op_b: 'Operator B',
+        th_shared_ixp: 'Shared IXP',
+        th_combined_cap: 'Combined Cap (Gbps)',
+        th_facility: 'Data Center Facility',
+        th_location: 'City / Country',
+        s3_kicker: 'Section 03 · Operator Scorecard',
+        s3_title: 'National Operator Reachability & Peering Footprint',
+        s3_desc: 'Objective benchmark across all six Indonesian telecom networks grouped by corporate parent, combining IODA active /24 probes (6 observed UTC days: 2026-11-23 to 2026-12-01), PeeringDB interconnection footprint, and RIPEstat BGP routing visibility.',
+        s3_callout_title: 'How to read these metrics',
+        s3_callout_body: 'Global active probes measure ~236–243 ms round-trip time (RTT) because IODA pings Indonesian /24 networks from international vantage points across submarine cables, whereas domestic Ookla Speedtests measure ~11–92 ms to servers inside Indonesia. Probe packet-loss percentages reflect active ICMP responsiveness (including carrier firewall filtering or CGNAT rate-limiting), not user call-drop rates.',
+        s3_chart1_title: 'Global Probe Latency (ms) & Probe Loss (%)',
+        s3_chart1_sub: '6-day average median RTT from global vantage points (left) vs. ICMP probe loss (right).',
+        s3_chart2_title: 'Daily Median Global RTT Trend (UTC)',
+        s3_chart2_sub: 'Daily average median probe latency across six observed UTC days.',
+        s3_th_op: 'Operator',
+        s3_th_group: 'Corporate Group',
+        s3_th_policy: 'Peering Policy',
+        s3_th_ixps: 'IXPs',
+        s3_th_cap: 'IX Cap (Gbps)',
+        s3_th_v4_pfx: 'IPv4 Prefixes',
+        s3_th_v4_ips: 'IPv4 IPs',
+        s3_th_rtt: '6d RTT (ms)',
+        s3_th_loss: '6d Probe Loss',
+        s3_th_bgp: 'Avg BGP Prefixes',
+        s4_kicker: 'Section 04 · Engineering & Methodology',
+        s4_title: 'Under the Hood',
+        s4_desc: 'Built on a BigQuery Sandbox–safe, zero-DML architecture combining Python extractors, DuckDB spatial pushdown, dbt Core transformations, native BigQuery Property Graph (ISO GQL), and Apache Airflow orchestration.',
+        tab_gql: 'BigQuery ISO GQL',
+        tab_airflow: 'Airflow DAG',
+        tab_methodology: 'Methodology & Limitations',
+        s4_dbt_note: 'Inspect column-level lineage, schema tests, and model SQL across all 17 dbt models.',
+        fin_total: 'Total Snapshot Export',
+        fin_bench: 'Operator Benchmark',
+        fin_ookla: 'Ookla Regional Mart',
+        fin_copeer: 'Co-Peering ISO GQL',
+        fin_coloc: 'Co-Location ISO GQL',
+        chart_fixed_dl: 'Fixed Download (Mbps)',
+        chart_mobile_dl: 'Mobile Download (Mbps)',
+        chart_fixed_lat: 'Fixed Latency (ms)',
+        chart_mobile_lat: 'Mobile Latency (ms)',
+        chart_probe_rtt: '6d Median RTT (ms)',
+        chart_probe_loss: '6d Probe Loss (%)',
+        pipe_steps: [
+          { title: 'Public Sources', desc: 'CAIDA/IODA telemetry, PeeringDB, RIPEstat BGP, and Ookla S3 Open Data.' },
+          { title: 'Landing & Pushdown', desc: 'Python extractors and DuckDB HTTPFS filtering 443,501 Indonesia tiles.' },
+          { title: 'BigQuery Raw ($YYYYMMDD)', desc: 'Zero-DML partition overwrites engineered for BigQuery Sandbox limits.' },
+          { title: 'dbt Core (17 Models, 69 Tests)', desc: 'Staging views, conformed dimensions, regional and operator marts.' },
+          { title: 'Property Graph & Airflow', desc: 'ISO GQL graph (108 nodes, 127 edges) orchestrated via daily & quarterly DAGs.' }
+        ],
+        method_items: [
+          '<strong>BigQuery Sandbox Zero-DML Ingestion:</strong> BigQuery Sandbox disables DML (<code>MERGE</code>/<code>UPDATE</code>). Daily ingestion uses idempotent <code>WRITE_TRUNCATE</code> targeting explicit <code>$YYYYMMDD</code> date-partition decorators.',
+          '<strong>DuckDB HTTPFS Predicate Pushdown:</strong> Ookla Q3 2026 global Parquet files are filtered remotely via bounding-box and spatial checks before loading only Indonesian tiles into BigQuery.',
+          '<strong>PeeringDB Self-Reported Coverage:</strong> PeeringDB reflects operator-maintained disclosures. For example, Tri (AS45727) reports 0 IXPs and 0 facilities publicly while routing via upstream/sibling transit.',
+          '<strong>Global Probes vs. Domestic Speedtests:</strong> IODA measures ICMP RTT from global monitors (~236–243 ms); Ookla Speedtest measures TCP throughput and latency to domestic Indonesian servers (~11–92 ms).',
+          '<strong>Observation Window:</strong> Active probe and BGP series cover 6 observed UTC days (<code>2026-11-23</code> through <code>2026-12-01</code>) reflecting upstream availability during capture.'
+        ],
+        lbl_asn: 'ASN',
+        lbl_group: 'Corporate Group',
+        lbl_type: 'Operator Role',
+        lbl_policy: 'Peering Policy',
+        lbl_traffic: 'Declared Traffic',
+        lbl_ixps: 'PeeringDB IXPs',
+        lbl_facs: 'Data Centers',
+        lbl_cap: 'Total IX Capacity',
+        lbl_v4: 'Observed IPv4 Prefixes / IPs',
+        lbl_v6: 'Observed IPv6 Prefixes',
+        lbl_connected_ops: 'Connected Operators',
+        lbl_city: 'City / Country',
+        lbl_in_id: 'Located in Indonesia',
+        yes: 'Yes',
+        no: 'No'
+      },
+      id: {
+        nav_broadband: 'Broadband',
+        nav_interconnection: 'Interkoneksi',
+        nav_operators: 'Operator',
+        nav_architecture: 'Arsitektur',
+        nav_dbt: 'Dokumentasi dbt',
+        hero_eyebrow: 'Observatorium Internet & Telekomunikasi Indonesia',
+        hero_subtitle: 'Observatorium data publik independen yang memantau kecepatan broadband tetap dan seluler di Indonesia, titik interkoneksi jaringan, serta keandalan perutean internasional pada enam operator telekomunikasi utama.',
+        cta_dbt: 'Buka Lineage & Dokumentasi dbt',
+        cta_github: 'Lihat Repositori GitHub',
+        insight1_kicker: 'Kesenjangan Broadband Regional',
+        insight2_kicker: 'Titik Interkoneksi Bersama',
+        insight3_kicker: 'Jangkauan & Peering Global',
+        s1_kicker: 'Bagian 01 · Kinerja Regional',
+        s1_title: 'Kecepatan Broadband Regional Indonesia',
+        s1_desc: 'Seberapa cepat internet sehari-hari di berbagai kepulauan Indonesia? Diagregasi dari 443.501 tile Ookla Open Data Q3 2026 (2026-07-01), dibobot berdasarkan jumlah pengujian jaringan tetap (fixed) dan seluler (mobile).',
+        s1_stat_tiles: 'Tile Peta Ookla',
+        s1_stat_tests: 'Pengujian Speedtest',
+        s1_stat_fastest: 'Wilayah Fixed Tercepat',
+        s1_stat_gap: 'Selisih Latensi Barat–Timur',
+        s1_chart1_title: 'Kecepatan Unduh Tertimbang per Wilayah (Mbps)',
+        s1_chart1_sub: 'Semakin tinggi semakin cepat. Membandingkan jaringan broadband tetap vs. seluler.',
+        s1_chart2_title: 'Latensi Jaringan Tertimbang per Wilayah (ms)',
+        s1_chart2_sub: 'Semakin rendah semakin responsif. Server Speedtest domestik mengukur jeda jalur lokal.',
+        s1_th_type: 'Jaringan',
+        s1_th_region: 'Wilayah',
+        s1_th_tiles: 'Tile',
+        s1_th_tests: 'Pengujian',
+        s1_th_devices: 'Perangkat',
+        s1_th_dl: 'Unduh Tertimbang (Mbps)',
+        s1_th_ul: 'Unggah Tertimbang (Mbps)',
+        s1_th_lat: 'Latensi (ms)',
+        s1_th_p90: 'p90 Unduh (Mbps)',
+        type_fixed: 'Tetap (Fixed)',
+        type_mobile: 'Seluler (Mobile)',
+        s2_kicker: 'Bagian 02 · Topologi Fisik & Peering',
+        s2_title: 'Bagaimana Jaringan Telekomunikasi Indonesia Saling Terhubung',
+        s2_desc: 'Jelajahi titik pertukaran trafik antar enam operator telekomunikasi utama di Internet Exchange Point (IXP) dan fasilitas pusat data bersama. Tampilan awal difilter ke hub bersama (2+ operator) agar mudah dibaca.',
+        filter_shared: 'Hub Bersama',
+        filter_id_fac: 'Pusat Data Indonesia',
+        filter_all: 'Semua 108 Node',
+        legend_op: 'Operator (ASN)',
+        legend_ixp: 'Internet Exchange (IXP)',
+        legend_fac: 'Fasilitas Pusat Data',
+        insp_title: 'Inspektur Node',
+        insp_hint: 'Klik node Operator, IXP, atau Pusat Data pada grafik untuk melihat atribut lengkap dan koneksi langsungnya.',
+        insp_showing: 'Tampilan aktif',
+        insp_nodes: 'node',
+        insp_edges: 'koneksi',
+        insp_neighbors: 'Koneksi Langsung',
+        insp_none: 'Tidak ada tautan langsung pada tampilan ini.',
+        kind_operator: 'Operator Telekomunikasi',
+        kind_ixp: 'Internet Exchange (IXP)',
+        kind_facility: 'Fasilitas Pusat Data',
+        s2_table1_title: 'Jalur Co-Peering IXP Bersama',
+        s2_table2_title: 'Jalur Ko-Lokasi Pusat Data Bersama',
+        show_all_coloc: 'Tampilkan semua 23 jalur',
+        show_top_coloc: 'Tampilkan 10 teratas',
+        th_op_a: 'Operator A',
+        th_op_b: 'Operator B',
+        th_shared_ixp: 'IXP Bersama',
+        th_combined_cap: 'Kapasitas Gabungan (Gbps)',
+        th_facility: 'Fasilitas Pusat Data',
+        th_location: 'Kota / Negara',
+        s3_kicker: 'Bagian 03 · Kartu Skor Operator',
+        s3_title: 'Jangkauan Operator Nasional & Jejak Peering',
+        s3_desc: 'Tolok ukur objektif enam jaringan telekomunikasi Indonesia dikelompokkan berdasarkan grup korporasi, memadukan probe aktif /24 IODA (6 hari UTC: 2026-11-23 hingga 2026-12-01), data PeeringDB, dan visibilitas BGP RIPEstat.',
+        s3_callout_title: 'Cara membaca metrik ini',
+        s3_callout_body: 'Probe aktif global mencatat round-trip time (RTT) ~236–243 ms karena IODA mengirim ping ke jaringan /24 Indonesia dari titik pantau internasional melintasi kabel laut, sedangkan Speedtest Ookla domestik mengukur ~11–92 ms ke server di dalam Indonesia. Persentase probe loss mencerminkan responsivitas ICMP aktif (termasuk penyaringan firewall atau pembatasan CGNAT), bukan tingkat putusnya panggilan pengguna.',
+        s3_chart1_title: 'Latensi Probe Global (ms) & Probe Loss (%)',
+        s3_chart1_sub: 'Rata-rata median RTT 6 hari dari titik global (kiri) vs. kehilangan paket probe ICMP (kanan).',
+        s3_chart2_title: 'Tren Harian Median RTT Global (UTC)',
+        s3_chart2_sub: 'Rata-rata latensi median probe harian selama enam hari UTC teramati.',
+        s3_th_op: 'Operator',
+        s3_th_group: 'Grup Korporasi',
+        s3_th_policy: 'Kebijakan Peering',
+        s3_th_ixps: 'IXP',
+        s3_th_cap: 'Kapasitas IX (Gbps)',
+        s3_th_v4_pfx: 'Prefiks IPv4',
+        s3_th_v4_ips: 'Alamat IPv4',
+        s3_th_rtt: 'RTT 6h (ms)',
+        s3_th_loss: 'Probe Loss 6h',
+        s3_th_bgp: 'Rata-rata Prefiks BGP',
+        s4_kicker: 'Bagian 04 · Rekayasa & Metodologi',
+        s4_title: 'Di Balik Layar Arsitektur Data',
+        s4_desc: 'Dibangun dengan arsitektur aman BigQuery Sandbox tanpa DML, memadukan ekstraktor Python, pushdown spasial DuckDB, transformasi dbt Core, BigQuery Property Graph (ISO GQL), dan orkestrasi Apache Airflow.',
+        tab_gql: 'BigQuery ISO GQL',
+        tab_airflow: 'Airflow DAG',
+        tab_methodology: 'Metodologi & Keterbatasan',
+        s4_dbt_note: 'Telusuri lineage tingkat kolom, pengujian skema, dan SQL model pada seluruh 17 model dbt.',
+        fin_total: 'Total Ekspor Snapshot',
+        fin_bench: 'Mart Skor Operator',
+        fin_ookla: 'Mart Regional Ookla',
+        fin_copeer: 'ISO GQL Co-Peering',
+        fin_coloc: 'ISO GQL Ko-Lokasi',
+        chart_fixed_dl: 'Unduh Tetap (Mbps)',
+        chart_mobile_dl: 'Unduh Seluler (Mbps)',
+        chart_fixed_lat: 'Latensi Tetap (ms)',
+        chart_mobile_lat: 'Latensi Seluler (ms)',
+        chart_probe_rtt: 'Median RTT 6h (ms)',
+        chart_probe_loss: 'Probe Loss 6h (%)',
+        pipe_steps: [
+          { title: 'Sumber Data Publik', desc: 'Telemetri CAIDA/IODA, PeeringDB, RIPEstat BGP, dan Ookla S3 Open Data.' },
+          { title: 'Ekstraksi & Pushdown', desc: 'Skrip Python & DuckDB HTTPFS menyaring 443.501 tile wilayah Indonesia.' },
+          { title: 'BigQuery Raw ($YYYYMMDD)', desc: 'Overwrite partisi tanggal tanpa DML agar sesuai batas BigQuery Sandbox.' },
+          { title: 'dbt Core (17 Model, 69 Tes)', desc: 'View staging, tabel dimensi, serta mart regional dan operator.' },
+          { title: 'Property Graph & Airflow', desc: 'Graf ISO GQL (108 node, 127 edge) dengan DAG harian & kuartalan.' }
+        ],
+        method_items: [
+          '<strong>Ingesti Tanpa DML untuk BigQuery Sandbox:</strong> BigQuery Sandbox menonaktifkan DML (<code>MERGE</code>/<code>UPDATE</code>). Pipeline harian memakai <code>WRITE_TRUNCATE</code> idempoten langsung ke dekorator partisi <code>$YYYYMMDD</code>.',
+          '<strong>DuckDB HTTPFS Predicate Pushdown:</strong> File Parquet global Ookla Q3 2026 disaring secara jarak jauh dengan batas geografis sebelum hanya memuat tile Indonesia ke BigQuery.',
+          '<strong>Cakupan Swadaya PeeringDB:</strong> Data PeeringDB bergantung pada pelaporan operator. Misalnya, Tri (AS45727) melaporkan 0 IXP dan 0 fasilitas secara publik karena merutekan trafik via transit induk/hulu.',
+          '<strong>Probe Global vs. Speedtest Domestik:</strong> IODA mengukur RTT ICMP dari monitor global (~236–243 ms); Speedtest Ookla mengukur throughput TCP dan latensi ke server domestik Indonesia (~11–92 ms).',
+          '<strong>Jendela Observasi:</strong> Deret waktu probe aktif dan BGP mencakup 6 hari UTC teramati (<code>2026-11-23</code> hingga <code>2026-12-01</code>) sesuai ketersediaan sumber hulu.'
+        ],
+        lbl_asn: 'ASN',
+        lbl_group: 'Grup Korporasi',
+        lbl_type: 'Peran Jaringan',
+        lbl_policy: 'Kebijakan Peering',
+        lbl_traffic: 'Trafik Terlapor',
+        lbl_ixps: 'IXP di PeeringDB',
+        lbl_facs: 'Pusat Data',
+        lbl_cap: 'Total Kapasitas IX',
+        lbl_v4: 'Prefiks / IP IPv4 Teramati',
+        lbl_v6: 'Prefiks IPv6 Teramati',
+        lbl_connected_ops: 'Operator Terhubung',
+        lbl_city: 'Kota / Negara',
+        lbl_in_id: 'Berlokasi di Indonesia',
+        yes: 'Ya',
+        no: 'Tidak'
+      }
+    };
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.en[key] ?? key;
     }
 
-    function renderKpis(data) {
-      const gd = data.graph_data;
-      const totalTests = data.ookla_regional.reduce((acc, r) => acc + r.total_tests, 0);
-      const totalTiles = data.ookla_regional.reduce((acc, r) => acc + r.tile_count, 0);
-      const cards = [
-        { label: 'Ookla Indonesia Tiles', value: fmtNum(totalTiles), sub: `${fmtNum(totalTests)} Speedtest runs (Q3 2026)` },
-        { label: 'Property Graph Nodes', value: fmtNum(gd.operators.length + gd.ixps.length + gd.facilities.length), sub: `${gd.operators.length} ASNs • ${gd.ixps.length} IXPs • ${gd.facilities.length} Data Centers` },
-        { label: '2-Hop GQL Paths', value: fmtNum(gd.co_peering_paths.length + gd.colocation_paths.length), sub: `${gd.co_peering_paths.length} shared IXPs • ${gd.colocation_paths.length} shared Data Centers` },
-        { label: 'BigQuery FinOps', value: `${(data.finops.benchmark_query_bytes + data.finops.ookla_regional_query_bytes).toLocaleString()} B`, sub: 'Combined bytes scanned for both exec marts' },
+    function fmtNum(n, dec = 0) {
+      if (n == null || Number.isNaN(Number(n))) return '—';
+      return Number(n).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function formatRole(role) {
+      const map = {
+        en: { mobile: 'Mobile', mobile_and_isp: 'Mobile & ISP', fixed_and_transit: 'Fixed & Transit' },
+        id: { mobile: 'Seluler', mobile_and_isp: 'Seluler & ISP', fixed_and_transit: 'Tetap & Transit' }
+      };
+      return map[currentLang][role] || role || '—';
+    }
+
+    function renderInsights() {
+      const ookla = snapshot.ookla_regional;
+      const gd = snapshot.graph_data;
+      const bench = snapshot.benchmark;
+
+      const fixedRows = ookla.filter(r => r.network_type === 'fixed');
+      const mobileRows = ookla.filter(r => r.network_type === 'mobile');
+      const fastestFixed = [...fixedRows].sort((a, b) => b.weighted_download_mbps - a.weighted_download_mbps)[0];
+      const javaFixed = fixedRows.find(r => r.region_group === 'Java');
+      const papuaMobile = mobileRows.find(r => r.region_group === 'Maluku & Papua');
+
+      const sharedIxps = gd.ixps.filter(x => x.connected_operators >= 2);
+      const sharedFacs = gd.facilities.filter(f => f.connected_operators >= 2);
+      const topIxp = [...sharedIxps].sort((a, b) => b.total_capacity_gbps - a.total_capacity_gbps)[0];
+      const topFac = [...sharedFacs].sort((a, b) => b.connected_operators - a.connected_operators)[0];
+
+      const minRtt = [...bench].sort((a, b) => a.avg_7d_median_latency_ms - b.avg_7d_median_latency_ms)[0];
+      const maxRtt = [...bench].sort((a, b) => b.avg_7d_median_latency_ms - a.avg_7d_median_latency_ms)[0];
+      const topTelco = [...bench].sort((a, b) => b.peeringdb_ix_count - a.peeringdb_ix_count)[0];
+
+      const cards = currentLang === 'en' ? [
+        {
+          cls: '',
+          kicker: t('insight1_kicker'),
+          headline: `${fastestFixed.weighted_download_mbps} Mbps peak vs. ${papuaMobile.weighted_latency_ms} ms`,
+          body: `${fastestFixed.region_group} leads fixed downloads (${fastestFixed.weighted_download_mbps} Mbps) and Java records the lowest fixed latency (${javaFixed.weighted_latency_ms} ms), while Maluku & Papua mobile averages ${papuaMobile.weighted_download_mbps} Mbps at ${papuaMobile.weighted_latency_ms} ms.`
+        },
+        {
+          cls: 'teal',
+          kicker: t('insight2_kicker'),
+          headline: `${sharedIxps.length} Shared IXPs · ${sharedFacs.length} Shared Data Centers`,
+          body: `Out of ${gd.ixps.length} IXPs and ${gd.facilities.length} facilities, ${topIxp.ix_name} carries the largest shared peering (${fmtNum(topIxp.total_capacity_gbps)} Gbps across ${topIxp.connected_operators} operators) and ${topFac.fac_name} hosts ${topFac.connected_operators} operators.`
+        },
+        {
+          cls: 'amber',
+          kicker: t('insight3_kicker'),
+          headline: `${minRtt.avg_7d_median_latency_ms}–${maxRtt.avg_7d_median_latency_ms} ms Global RTT`,
+          body: `Across 6 observed days, all 6 operators sit within a tight ${minRtt.avg_7d_median_latency_ms}–${maxRtt.avg_7d_median_latency_ms} ms global probe band (${minRtt.operator_name} lowest), while ${topTelco.operator_name} maintains the widest peering (${topTelco.peeringdb_ix_count} IXPs, ${fmtNum(topTelco.total_ix_capacity_gbps)} Gbps).`
+        }
+      ] : [
+        {
+          cls: '',
+          kicker: t('insight1_kicker'),
+          headline: `Puncak ${fastestFixed.weighted_download_mbps} Mbps vs. ${papuaMobile.weighted_latency_ms} ms`,
+          body: `${fastestFixed.region_group} mencatat unduhan fixed tertinggi (${fastestFixed.weighted_download_mbps} Mbps) dan Jawa memiliki latensi terendah (${javaFixed.weighted_latency_ms} ms), sementara seluler Maluku & Papua rata-rata ${papuaMobile.weighted_download_mbps} Mbps dengan ${papuaMobile.weighted_latency_ms} ms.`
+        },
+        {
+          cls: 'teal',
+          kicker: t('insight2_kicker'),
+          headline: `${sharedIxps.length} IXP Bersama · ${sharedFacs.length} Pusat Data Bersama`,
+          body: `Dari ${gd.ixps.length} IXP dan ${gd.facilities.length} fasilitas, ${topIxp.ix_name} menampung kapasitas peering bersama terbesar (${fmtNum(topIxp.total_capacity_gbps)} Gbps lintas ${topIxp.connected_operators} operator) dan ${topFac.fac_name} menghubungkan ${topFac.connected_operators} operator.`
+        },
+        {
+          cls: 'amber',
+          kicker: t('insight3_kicker'),
+          headline: `RTT Global ${minRtt.avg_7d_median_latency_ms}–${maxRtt.avg_7d_median_latency_ms} ms`,
+          body: `Selama 6 hari teramati, keenam operator berada pada rentang RTT probe global ${minRtt.avg_7d_median_latency_ms}–${maxRtt.avg_7d_median_latency_ms} ms (terendah ${minRtt.operator_name}), sementara ${topTelco.operator_name} memiliki jejak peering terluas (${topTelco.peeringdb_ix_count} IXP, ${fmtNum(topTelco.total_ix_capacity_gbps)} Gbps).`
+        }
       ];
-      document.getElementById('kpi-grid').innerHTML = cards.map(c => `
-        <div class="kpi">
-          <div class="kpi-label">${c.label}</div>
-          <div class="kpi-value">${c.value}</div>
-          <div class="kpi-sub">${c.sub}</div>
+
+      document.getElementById('insights-grid').innerHTML = cards.map(c => `
+        <article class="insight-card ${c.cls}">
+          <div class="insight-kicker">${escapeHtml(c.kicker)}</div>
+          <div class="insight-headline">${escapeHtml(c.headline)}</div>
+          <p class="insight-body">${escapeHtml(c.body)}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderOoklaStats() {
+      const ookla = snapshot.ookla_regional;
+      const totalTiles = ookla.reduce((s, r) => s + r.tile_count, 0);
+      const totalTests = ookla.reduce((s, r) => s + r.total_tests, 0);
+      const fixedRows = ookla.filter(r => r.network_type === 'fixed');
+      const fastestFixed = [...fixedRows].sort((a, b) => b.weighted_download_mbps - a.weighted_download_mbps)[0];
+      const javaFixed = fixedRows.find(r => r.region_group === 'Java');
+      const papuaMobile = ookla.find(r => r.region_group === 'Maluku & Papua' && r.network_type === 'mobile');
+      const gapRatio = (papuaMobile.weighted_latency_ms / javaFixed.weighted_latency_ms).toFixed(1);
+
+      const items = [
+        { label: t('s1_stat_tiles'), value: fmtNum(totalTiles), sub: 'Q3 2026 (2026-07-01)' },
+        { label: t('s1_stat_tests'), value: fmtNum(totalTests), sub: currentLang === 'en' ? 'Fixed + Mobile combined' : 'Gabungan Fixed + Seluler' },
+        { label: t('s1_stat_fastest'), value: `${fastestFixed.weighted_download_mbps} Mbps`, sub: fastestFixed.region_group },
+        { label: t('s1_stat_gap'), value: `${gapRatio}x`, sub: `${javaFixed.weighted_latency_ms} ms vs ${papuaMobile.weighted_latency_ms} ms` }
+      ];
+      document.getElementById('ookla-stats').innerHTML = items.map(it => `
+        <div class="stat-box">
+          <div class="stat-label">${escapeHtml(it.label)}</div>
+          <div class="stat-value">${escapeHtml(it.value)}</div>
+          <div class="stat-sub">${escapeHtml(it.sub)}</div>
         </div>
       `).join('');
     }
 
-    function renderGraph(filterMode) {
+    function buildGraphSubgraph(filterMode) {
       const gd = snapshot.graph_data;
-      const nodes = [];
-      const edges = [];
-      const seenNodes = new Set();
-
       const opMap = new Map(gd.operators.map(o => [o.asn, o]));
       const ixpMap = new Map(gd.ixps.map(x => [x.ix_id, x]));
       const facMap = new Map(gd.facilities.map(f => [f.fac_id, f]));
+
+      const nodes = [];
+      const edges = [];
+      const seenNodes = new Set();
 
       function addOp(asn) {
         const key = `op:${asn}`;
@@ -288,14 +1483,21 @@ ORDER BY combined_gbps DESC;</pre>
         const o = opMap.get(asn);
         if (!o) return;
         seenNodes.add(key);
+        const shortLabel = o.operator_name.replace(' (Hutchison 3)', '').replace(' (TELIN)', '').replace(' (XL Axiata)', '');
         nodes.push({
           id: key,
-          label: `${o.operator_name}\n(AS${o.asn})`,
+          label: `${shortLabel}\nAS${o.asn}`,
           shape: 'dot',
-          size: o.is_ioh_group ? 26 : 22,
-          color: { background: o.is_ioh_group ? '#10b981' : '#3b82f6', border: '#ffffff' },
-          font: { color: '#f8fafc', size: 12, bold: true },
-          meta: { kind: 'Operator', ...o },
+          size: 22,
+          borderWidth: 2.5,
+          color: {
+            background: '#0F4C81',
+            border: '#FFFFFF',
+            highlight: { background: '#0A3860', border: '#0F172A' },
+            hover: { background: '#0A3860', border: '#0F172A' }
+          },
+          font: { color: '#0F172A', size: 12, face: 'Inter', bold: true, strokeWidth: 3, strokeColor: '#F8FAFC' },
+          meta: { kind: 'Operator', ...o }
         });
       }
 
@@ -309,10 +1511,16 @@ ORDER BY combined_gbps DESC;</pre>
           id: key,
           label: x.ix_name,
           shape: 'diamond',
-          size: 12 + Math.min(x.connected_operators * 4, 12),
-          color: { background: '#a855f7', border: '#e9d5ff' },
-          font: { color: '#cbd5e1', size: 10 },
-          meta: { kind: 'IXP', ...x },
+          size: 13 + Math.min(x.connected_operators * 3, 10),
+          borderWidth: 2,
+          color: {
+            background: '#0D9488',
+            border: '#FFFFFF',
+            highlight: { background: '#0F766E', border: '#0F172A' },
+            hover: { background: '#0F766E', border: '#0F172A' }
+          },
+          font: { color: '#0F172A', size: 11, face: 'Inter', strokeWidth: 3, strokeColor: '#F8FAFC' },
+          meta: { kind: 'IXP', ...x }
         });
       }
 
@@ -324,12 +1532,18 @@ ORDER BY combined_gbps DESC;</pre>
         seenNodes.add(key);
         nodes.push({
           id: key,
-          label: `${f.fac_name}\n(${f.city || ''}, ${f.country || ''})`,
+          label: f.fac_name,
           shape: 'square',
-          size: 11 + Math.min(f.connected_operators * 4, 12),
-          color: { background: '#f59e0b', border: '#fef3c7' },
-          font: { color: '#cbd5e1', size: 10 },
-          meta: { kind: 'Facility', ...f },
+          size: 11 + Math.min(f.connected_operators * 3, 10),
+          borderWidth: 2,
+          color: {
+            background: '#D97706',
+            border: '#FFFFFF',
+            highlight: { background: '#B45309', border: '#0F172A' },
+            hover: { background: '#B45309', border: '#0F172A' }
+          },
+          font: { color: '#0F172A', size: 10.5, face: 'Inter', strokeWidth: 3, strokeColor: '#F8FAFC' },
+          meta: { kind: 'Facility', ...f }
         });
       }
 
@@ -337,7 +1551,6 @@ ORDER BY combined_gbps DESC;</pre>
         const op = opMap.get(e.asn);
         const ixp = ixpMap.get(e.ix_id);
         if (!op || !ixp) return;
-        if (filterMode === 'ioh' && !op.is_ioh_group) return;
         if (filterMode === 'shared' && ixp.connected_operators < 2) return;
         if (filterMode === 'id_fac') return;
         addOp(e.asn);
@@ -346,9 +1559,9 @@ ORDER BY combined_gbps DESC;</pre>
           from: `op:${e.asn}`,
           to: `ixp:${e.ix_id}`,
           label: `${e.total_speed_gbps}G`,
-          color: { color: 'rgba(168,85,247,0.55)' },
-          font: { color: '#d8b4fe', size: 9, strokeWidth: 0 },
-          width: Math.max(1, Math.min(e.total_speed_gbps / 150, 5)),
+          color: { color: 'rgba(13, 148, 136, 0.52)', highlight: '#0F766E', hover: '#0F766E' },
+          font: { color: '#0F766E', size: 9.5, face: 'JetBrains Mono', strokeWidth: 3, strokeColor: '#F8FAFC' },
+          width: Math.max(1.2, Math.min(e.total_speed_gbps / 150, 4.5))
         });
       });
 
@@ -356,7 +1569,6 @@ ORDER BY combined_gbps DESC;</pre>
         const op = opMap.get(e.asn);
         const fac = facMap.get(e.fac_id);
         if (!op || !fac) return;
-        if (filterMode === 'ioh' && !op.is_ioh_group) return;
         if (filterMode === 'shared' && fac.connected_operators < 2) return;
         if (filterMode === 'id_fac' && !fac.is_indonesia) return;
         addOp(e.asn);
@@ -364,214 +1576,584 @@ ORDER BY combined_gbps DESC;</pre>
         edges.push({
           from: `op:${e.asn}`,
           to: `fac:${e.fac_id}`,
-          color: { color: 'rgba(245,158,11,0.45)' },
-          dashes: true,
-          width: 1.4,
+          color: { color: 'rgba(217, 119, 6, 0.45)', highlight: '#B45309', hover: '#B45309' },
+          dashes: [4, 4],
+          width: 1.4
         });
       });
 
-      // Ensure all operators remain visible in IOH/All views even if 0 links (e.g. AS45727 Tri)
-      if (filterMode === 'all' || filterMode === 'ioh') {
-        gd.operators.forEach(o => {
-          if (filterMode === 'ioh' && !o.is_ioh_group) return;
-          addOp(o.asn);
+      if (filterMode === 'all') {
+        gd.operators.forEach(o => addOp(o.asn));
+      }
+
+      return { nodes, edges };
+    }
+
+    function renderInspectorEmpty(nodeCount, edgeCount) {
+      document.getElementById('node-inspector').innerHTML = `
+        <div class="inspector-empty">
+          <h3 style="margin-bottom:8px">${escapeHtml(t('insp_title'))}</h3>
+          <p style="margin:0 0 14px; font-size:13.5px">${escapeHtml(t('insp_hint'))}</p>
+          <div class="kv">
+            <span class="kv-label">${escapeHtml(t('insp_showing'))}</span>
+            <span class="kv-val">${nodeCount} ${escapeHtml(t('insp_nodes'))} · ${edgeCount} ${escapeHtml(t('insp_edges'))}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInspectorNode(nodeMeta) {
+      const gd = snapshot.graph_data;
+      const opMap = new Map(gd.operators.map(o => [o.asn, o]));
+      const ixpMap = new Map(gd.ixps.map(x => [x.ix_id, x]));
+      const facMap = new Map(gd.facilities.map(f => [f.fac_id, f]));
+
+      let kindClass = 'kind-operator';
+      let kindLabel = t('kind_operator');
+      let title = '';
+      let sub = '';
+      let rows = [];
+      let neighbors = [];
+
+      if (nodeMeta.kind === 'Operator') {
+        kindClass = 'kind-operator';
+        kindLabel = t('kind_operator');
+        title = nodeMeta.operator_name;
+        sub = `${nodeMeta.operator_group} · AS${nodeMeta.asn}`;
+        rows = [
+          [t('lbl_type'), formatRole(nodeMeta.operator_type)],
+          [t('lbl_policy'), nodeMeta.peering_policy || '—'],
+          [t('lbl_traffic'), nodeMeta.info_traffic || '—'],
+          [t('lbl_ixps'), fmtNum(nodeMeta.peeringdb_ix_count)],
+          [t('lbl_facs'), fmtNum(nodeMeta.peeringdb_fac_count)],
+          [t('lbl_cap'), `${fmtNum(nodeMeta.total_ix_capacity_gbps)} Gbps`],
+          [t('lbl_v4'), `${fmtNum(nodeMeta.observed_v4_prefixes)} / ${fmtNum(nodeMeta.observed_v4_ips)}`],
+          [t('lbl_v6'), fmtNum(nodeMeta.observed_v6_prefixes)]
+        ];
+        gd.edges_operator_ixp.filter(e => e.asn === nodeMeta.asn).forEach(e => {
+          const x = ixpMap.get(e.ix_id);
+          if (x) neighbors.push({ name: x.ix_name, detail: `${e.total_speed_gbps} Gbps (IXP)` });
+        });
+        gd.edges_operator_facility.filter(e => e.asn === nodeMeta.asn).slice(0, 8).forEach(e => {
+          const f = facMap.get(e.fac_id);
+          if (f) neighbors.push({ name: f.fac_name, detail: `${f.city || ''}, ${f.country || ''}` });
+        });
+      } else if (nodeMeta.kind === 'IXP') {
+        kindClass = 'kind-ixp';
+        kindLabel = t('kind_ixp');
+        title = nodeMeta.ix_name;
+        sub = `PeeringDB IX #${nodeMeta.ix_id}`;
+        rows = [
+          [t('lbl_connected_ops'), fmtNum(nodeMeta.connected_operators)],
+          [t('lbl_cap'), `${fmtNum(nodeMeta.total_capacity_gbps)} Gbps`]
+        ];
+        gd.edges_operator_ixp.filter(e => e.ix_id === nodeMeta.ix_id).forEach(e => {
+          const o = opMap.get(e.asn);
+          if (o) neighbors.push({ name: o.operator_name, detail: `AS${o.asn} · ${e.total_speed_gbps} Gbps` });
+        });
+      } else {
+        kindClass = 'kind-facility';
+        kindLabel = t('kind_facility');
+        title = nodeMeta.fac_name;
+        sub = `${nodeMeta.city || '—'}, ${nodeMeta.country || '—'}`;
+        rows = [
+          [t('lbl_city'), `${nodeMeta.city || '—'}, ${nodeMeta.country || '—'}`],
+          [t('lbl_in_id'), nodeMeta.is_indonesia ? t('yes') : t('no')],
+          [t('lbl_connected_ops'), fmtNum(nodeMeta.connected_operators)]
+        ];
+        gd.edges_operator_facility.filter(e => e.fac_id === nodeMeta.fac_id).forEach(e => {
+          const o = opMap.get(e.asn);
+          if (o) neighbors.push({ name: o.operator_name, detail: `AS${o.asn}` });
         });
       }
 
+      document.getElementById('node-inspector').innerHTML = `
+        <div class="inspector-head">
+          <span class="inspector-kind ${kindClass}">${escapeHtml(kindLabel)}</span>
+          <h3>${escapeHtml(title)}</h3>
+          <div class="inspector-sub">${escapeHtml(sub)}</div>
+        </div>
+        <div class="kv-list">
+          ${rows.map(([k, v]) => `
+            <div class="kv">
+              <span class="kv-label">${escapeHtml(k)}</span>
+              <span class="kv-val">${escapeHtml(v)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="neighbors-box">
+          <div class="neighbors-title">${escapeHtml(t('insp_neighbors'))} (${neighbors.length})</div>
+          ${neighbors.length ? `
+            <ul class="neighbor-list">
+              ${neighbors.map(n => `
+                <li class="neighbor-item">
+                  <span>${escapeHtml(n.name)}</span>
+                  <span style="color:var(--text-muted); font-family:var(--font-mono); font-size:11.5px">${escapeHtml(n.detail)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          ` : `<p style="margin:0; font-size:12.5px; color:var(--text-muted)">${escapeHtml(t('insp_none'))}</p>`}
+        </div>
+      `;
+    }
+
+    function renderGraph(filterMode) {
+      currentFilter = filterMode;
+      const { nodes, edges } = buildGraphSubgraph(filterMode);
       const container = document.getElementById('graph-canvas');
-      const netData = { nodes: new vis.DataSet(nodes), edges: new vis.DataSet(edges) };
-      const options = {
-        physics: { stabilization: { iterations: 180 }, barnesHut: { gravitationalConstant: -4500, springLength: 135 } },
-        interaction: { hover: true, navigationButtons: false },
+      const netData = {
+        nodes: new vis.DataSet(nodes),
+        edges: new vis.DataSet(edges)
       };
+
+      const options = {
+        physics: {
+          stabilization: { iterations: 220 },
+          barnesHut: {
+            gravitationalConstant: filterMode === 'shared' ? -6200 : -4600,
+            springLength: filterMode === 'shared' ? 155 : 135,
+            springConstant: 0.04,
+            avoidOverlap: 0.65
+          }
+        },
+        interaction: {
+          hover: true,
+          tooltipDelay: 150,
+          zoomView: true
+        }
+      };
+
       if (network) network.destroy();
       network = new vis.Network(container, netData, options);
+      network.once('stabilizationIterationsDone', () => {
+        network.fit({ animation: { duration: 200 } });
+      });
+
+      if (selectedNodeId && netData.nodes.get(selectedNodeId)) {
+        const node = netData.nodes.get(selectedNodeId);
+        renderInspectorNode(node.meta);
+      } else {
+        selectedNodeId = null;
+        renderInspectorEmpty(nodes.length, edges.length);
+      }
+
       network.on('click', params => {
         if (!params.nodes.length) return;
-        const node = netData.nodes.get(params.nodes[0]);
+        const id = params.nodes[0];
+        const node = netData.nodes.get(id);
         if (!node || !node.meta) return;
-        const entries = Object.entries(node.meta).map(([k, v]) => `
-          <div class="kv"><span>${k}</span><span>${v === null ? '-' : v}</span></div>
-        `).join('');
-        document.getElementById('node-inspector').innerHTML = `<h3>${node.label.replace(/\n/g, ' ')}</h3>${entries}`;
+        selectedNodeId = id;
+        renderInspectorNode(node.meta);
       });
+    }
+
+    function policyPill(policy) {
+      if (!policy) return '—';
+      const cls = policy === 'Open' ? 'pill-open' : (policy === 'Selective' ? 'pill-selective' : 'pill-restrictive');
+      return `<span class="pill ${cls}">${escapeHtml(policy)}</span>`;
     }
 
     function renderTables() {
       const gd = snapshot.graph_data;
-      document.getElementById('co-peering-table').innerHTML = `
-        <thead><tr><th>Operator A</th><th>Operator B</th><th>Shared IXP</th><th>Combined Gbps</th></tr></thead>
-        <tbody>
-          ${gd.co_peering_paths.map(r => `
-            <tr class="${r.is_ioh_involved ? 'ioh-row' : ''}">
-              <td>${r.operator_a}</td><td>${r.operator_b}</td><td>${r.ix_name}</td><td>${r.combined_capacity_gbps}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      `;
 
-      document.getElementById('colocation-table').innerHTML = `
-        <thead><tr><th>Operator A</th><th>Operator B</th><th>Facility</th><th>City / Country</th></tr></thead>
-        <tbody>
-          ${gd.colocation_paths.slice(0, 15).map(r => `
-            <tr class="${r.is_ioh_involved ? 'ioh-row' : ''}">
-              <td>${r.operator_a}</td><td>${r.operator_b}</td><td>${r.fac_name}</td><td>${r.city || '-'}, ${r.country || '-'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      `;
-
-      document.getElementById('benchmark-table').innerHTML = `
-        <thead><tr>
-          <th>ASN</th><th>Operator</th><th>Group</th><th>IXs</th><th>IX Cap (Gbps)</th>
-          <th>IPv4 Prefixes</th><th>IPv4 IPs</th><th>6d Latency (ms)</th><th>6d Loss (%)</th><th>Avg BGP Prefixes</th>
-        </tr></thead>
-        <tbody>
-          ${snapshot.benchmark.map(r => `
-            <tr class="${r.is_ioh_group ? 'ioh-row' : ''}">
-              <td><code>AS${r.asn}</code></td>
-              <td>${r.operator_name} <span class="pill ${r.is_ioh_group ? 'ioh' : 'peer'}">${r.is_ioh_group ? 'IOH' : 'Peer'}</span></td>
-              <td>${r.operator_group}</td>
-              <td>${r.peeringdb_ix_count}</td>
-              <td>${r.total_ix_capacity_gbps}</td>
-              <td>${fmtNum(r.observed_v4_prefixes)}</td>
-              <td>${fmtNum(r.observed_v4_ips)}</td>
-              <td>${r.avg_7d_median_latency_ms}</td>
-              <td>${r.avg_7d_loss_pct}%</td>
-              <td>${fmtNum(r.avg_7d_bgp_prefixes)}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      `;
-
+      // Section 1: Ookla Regional Table
+      const sortedOokla = [...snapshot.ookla_regional].sort((a, b) => {
+        if (a.network_type !== b.network_type) return a.network_type === 'fixed' ? -1 : 1;
+        return REGIONS_ORDER.indexOf(a.region_group) - REGIONS_ORDER.indexOf(b.region_group);
+      });
       document.getElementById('ookla-table').innerHTML = `
         <thead><tr>
-          <th>Type</th><th>Region Group</th><th>Tiles</th><th>Tests</th><th>Devices</th>
-          <th>Weighted DL (Mbps)</th><th>Weighted UL (Mbps)</th><th>Weighted Latency (ms)</th><th>p90 DL (Mbps)</th>
+          <th>${escapeHtml(t('s1_th_type'))}</th>
+          <th>${escapeHtml(t('s1_th_region'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_tiles'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_tests'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_devices'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_dl'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_ul'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_lat'))}</th>
+          <th class="num">${escapeHtml(t('s1_th_p90'))}</th>
         </tr></thead>
         <tbody>
-          ${snapshot.ookla_regional.map(r => `
+          ${sortedOokla.map(r => `
             <tr>
-              <td><code>${r.network_type}</code></td>
-              <td>${r.region_group}</td>
-              <td>${fmtNum(r.tile_count)}</td>
-              <td>${fmtNum(r.total_tests)}</td>
-              <td>${fmtNum(r.total_devices)}</td>
-              <td>${r.weighted_download_mbps}</td>
-              <td>${r.weighted_upload_mbps}</td>
-              <td>${r.weighted_latency_ms}</td>
-              <td>${r.p90_download_mbps}</td>
+              <td><span class="pill ${r.network_type === 'fixed' ? 'pill-fixed' : 'pill-mobile'}">${escapeHtml(r.network_type === 'fixed' ? t('type_fixed') : t('type_mobile'))}</span></td>
+              <td class="op-name">${escapeHtml(r.region_group)}</td>
+              <td class="num">${fmtNum(r.tile_count)}</td>
+              <td class="num">${fmtNum(r.total_tests)}</td>
+              <td class="num">${fmtNum(r.total_devices)}</td>
+              <td class="num"><strong>${fmtNum(r.weighted_download_mbps, 2)}</strong></td>
+              <td class="num">${fmtNum(r.weighted_upload_mbps, 2)}</td>
+              <td class="num">${fmtNum(r.weighted_latency_ms, 2)}</td>
+              <td class="num">${fmtNum(r.p90_download_mbps, 2)}</td>
             </tr>
           `).join('')}
+        </tbody>
+      `;
+
+      // Section 2: Shared IXP Co-Peering Table
+      document.getElementById('co-peering-table').innerHTML = `
+        <thead><tr>
+          <th>${escapeHtml(t('th_op_a'))}</th>
+          <th>${escapeHtml(t('th_op_b'))}</th>
+          <th>${escapeHtml(t('th_shared_ixp'))}</th>
+          <th class="num">${escapeHtml(t('th_combined_cap'))}</th>
+        </tr></thead>
+        <tbody>
+          ${gd.co_peering_paths.map(r => `
+            <tr>
+              <td class="op-name">${escapeHtml(r.operator_a)}</td>
+              <td class="op-name">${escapeHtml(r.operator_b)}</td>
+              <td>${escapeHtml(r.ix_name)}</td>
+              <td class="num">${fmtNum(r.combined_capacity_gbps)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Section 2: Shared Data Center Table
+      const colocRows = showAllColoc ? gd.colocation_paths : gd.colocation_paths.slice(0, 10);
+      document.getElementById('toggle-coloc-btn').textContent = showAllColoc ? t('show_top_coloc') : t('show_all_coloc');
+      document.getElementById('colocation-table').innerHTML = `
+        <thead><tr>
+          <th>${escapeHtml(t('th_op_a'))}</th>
+          <th>${escapeHtml(t('th_op_b'))}</th>
+          <th>${escapeHtml(t('th_facility'))}</th>
+          <th>${escapeHtml(t('th_location'))}</th>
+        </tr></thead>
+        <tbody>
+          ${colocRows.map(r => `
+            <tr>
+              <td class="op-name">${escapeHtml(r.operator_a)}</td>
+              <td class="op-name">${escapeHtml(r.operator_b)}</td>
+              <td>${escapeHtml(r.fac_name)}</td>
+              <td>${escapeHtml(r.city || '—')}, ${escapeHtml(r.country || '—')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Section 3: Neutral Operator Scorecard grouped by corporate group
+      const opMetaMap = new Map(gd.operators.map(o => [o.asn, o]));
+      const groupedBench = [...snapshot.benchmark].sort((a, b) => {
+        const ga = GROUP_ORDER[a.operator_group] || 99;
+        const gb = GROUP_ORDER[b.operator_group] || 99;
+        if (ga !== gb) return ga - gb;
+        return b.peeringdb_ix_count - a.peeringdb_ix_count;
+      });
+      document.getElementById('benchmark-table').innerHTML = `
+        <thead><tr>
+          <th>${escapeHtml(t('s3_th_op'))}</th>
+          <th>${escapeHtml(t('s3_th_group'))}</th>
+          <th>${escapeHtml(t('s3_th_policy'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_ixps'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_cap'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_v4_pfx'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_v4_ips'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_rtt'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_loss'))}</th>
+          <th class="num">${escapeHtml(t('s3_th_bgp'))}</th>
+        </tr></thead>
+        <tbody>
+          ${groupedBench.map(r => {
+            const meta = opMetaMap.get(r.asn) || {};
+            return `
+              <tr>
+                <td class="op-cell">
+                  <span class="op-name">${escapeHtml(r.operator_name)}</span>
+                  <span class="asn-tag">AS${r.asn}</span>
+                </td>
+                <td class="group-cell"><span class="pill pill-group">${escapeHtml(r.operator_group)}</span></td>
+                <td>${policyPill(meta.peering_policy)}</td>
+                <td class="num">${fmtNum(r.peeringdb_ix_count)}</td>
+                <td class="num">${fmtNum(r.total_ix_capacity_gbps)}</td>
+                <td class="num">${fmtNum(r.observed_v4_prefixes)}</td>
+                <td class="num">${fmtNum(r.observed_v4_ips)}</td>
+                <td class="num"><strong>${fmtNum(r.avg_7d_median_latency_ms, 2)}</strong></td>
+                <td class="num">${fmtNum(r.avg_7d_loss_pct, 2)}%</td>
+                <td class="num">${fmtNum(r.avg_7d_bgp_prefixes, 0)}</td>
+              </tr>
+            `;
+          }).join('')}
         </tbody>
       `;
     }
 
+    function destroyCharts() {
+      Object.values(charts).forEach(c => { if (c) c.destroy(); });
+    }
+
     function renderCharts() {
-      const bench = snapshot.benchmark;
-      new Chart(document.getElementById('chart-operator-latency'), {
-        type: 'bar',
-        data: {
-          labels: bench.map(b => `${b.operator_name} (AS${b.asn})`),
-          datasets: [
-            {
-              label: '6d Median Latency (ms)',
-              data: bench.map(b => b.avg_7d_median_latency_ms),
-              backgroundColor: bench.map(b => b.is_ioh_group ? '#10b981' : '#3b82f6'),
-            },
-            {
-              label: '6d Avg Loss (%)',
-              data: bench.map(b => b.avg_7d_loss_pct),
-              backgroundColor: '#f59e0b',
-            }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1' } }, title: { display: true, text: 'IODA Active /24 Latency & Loss by Operator', color: '#e2e8f0' } },
-          scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } } }
-        }
-      });
+      destroyCharts();
+      const gridColor = '#E2E8F0';
+      const tickColor = '#475569';
+      const fontSpec = { family: 'Inter, sans-serif', size: 11.5 };
 
-      const dates = [...new Set(snapshot.daily_kpi.map(d => d.signal_date))].sort();
-      const palette = ['#10b981', '#34d399', '#3b82f6', '#60a5fa', '#a855f7', '#f59e0b'];
-      const ops = snapshot.graph_data.operators;
-      new Chart(document.getElementById('chart-daily-trend'), {
-        type: 'line',
-        data: {
-          labels: dates,
-          datasets: ops.map((op, i) => ({
-            label: op.operator_name,
-            data: dates.map(dt => {
-              const row = snapshot.daily_kpi.find(k => k.signal_date === dt && k.asn === op.asn);
-              return row ? row.avg_median_latency_ms : null;
-            }),
-            borderColor: palette[i % palette.length],
-            tension: 0.25,
-            spanGaps: true,
-          }))
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } }, title: { display: true, text: 'Daily Median RTT Trend (UTC)', color: '#e2e8f0' } },
-          scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } } }
-        }
-      });
-
-      const regions = ['Java', 'Bali & Nusa Tenggara', 'Sumatra', 'Kalimantan', 'Sulawesi', 'Maluku & Papua'];
       const getOokla = (reg, type, field) => {
         const row = snapshot.ookla_regional.find(r => r.region_group === reg && r.network_type === type);
         return row ? row[field] : 0;
       };
-      new Chart(document.getElementById('chart-ookla-speed'), {
+
+      // Chart 1: Ookla Download Speed
+      charts.speed = new Chart(document.getElementById('chart-ookla-speed'), {
         type: 'bar',
         data: {
-          labels: regions,
+          labels: REGIONS_ORDER,
           datasets: [
-            { label: 'Fixed Download (Mbps)', data: regions.map(r => getOokla(r, 'fixed', 'weighted_download_mbps')), backgroundColor: '#38bdf8' },
-            { label: 'Mobile Download (Mbps)', data: regions.map(r => getOokla(r, 'mobile', 'weighted_download_mbps')), backgroundColor: '#10b981' },
+            {
+              label: t('chart_fixed_dl'),
+              data: REGIONS_ORDER.map(r => getOokla(r, 'fixed', 'weighted_download_mbps')),
+              backgroundColor: '#0F4C81',
+              borderRadius: 4
+            },
+            {
+              label: t('chart_mobile_dl'),
+              data: REGIONS_ORDER.map(r => getOokla(r, 'mobile', 'weighted_download_mbps')),
+              backgroundColor: '#0D9488',
+              borderRadius: 4
+            }
           ]
         },
         options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1' } }, title: { display: true, text: 'Ookla Q3 2026 Weighted Download Speed (Mbps)', color: '#e2e8f0' } },
-          scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } } }
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#0F172A', font: fontSpec, boxWidth: 12 } }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, font: fontSpec }, grid: { display: false } },
+            y: {
+              beginAtZero: true,
+              ticks: { color: tickColor, font: fontSpec },
+              grid: { color: gridColor }
+            }
+          }
         }
       });
 
-      new Chart(document.getElementById('chart-ookla-latency'), {
+      // Chart 2: Ookla Latency
+      charts.ooklaLat = new Chart(document.getElementById('chart-ookla-latency'), {
         type: 'bar',
         data: {
-          labels: regions,
+          labels: REGIONS_ORDER,
           datasets: [
-            { label: 'Fixed Latency (ms)', data: regions.map(r => getOokla(r, 'fixed', 'weighted_latency_ms')), backgroundColor: '#a855f7' },
-            { label: 'Mobile Latency (ms)', data: regions.map(r => getOokla(r, 'mobile', 'weighted_latency_ms')), backgroundColor: '#f59e0b' },
+            {
+              label: t('chart_fixed_lat'),
+              data: REGIONS_ORDER.map(r => getOokla(r, 'fixed', 'weighted_latency_ms')),
+              backgroundColor: '#64748B',
+              borderRadius: 4
+            },
+            {
+              label: t('chart_mobile_lat'),
+              data: REGIONS_ORDER.map(r => getOokla(r, 'mobile', 'weighted_latency_ms')),
+              backgroundColor: '#D97706',
+              borderRadius: 4
+            }
           ]
         },
         options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1' } }, title: { display: true, text: 'Ookla Q3 2026 Weighted Latency (ms)', color: '#e2e8f0' } },
-          scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } } }
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#0F172A', font: fontSpec, boxWidth: 12 } }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, font: fontSpec }, grid: { display: false } },
+            y: {
+              beginAtZero: true,
+              ticks: { color: tickColor, font: fontSpec },
+              grid: { color: gridColor }
+            }
+          }
+        }
+      });
+
+      // Chart 3: Operator Global RTT & Probe Loss (dual axis)
+      const benchSorted = [...snapshot.benchmark].sort((a, b) => a.avg_7d_median_latency_ms - b.avg_7d_median_latency_ms);
+      charts.opLat = new Chart(document.getElementById('chart-operator-latency'), {
+        type: 'bar',
+        data: {
+          labels: benchSorted.map(b => `${b.operator_name.replace(' (Hutchison 3)', '').replace(' (TELIN)', '').replace(' (XL Axiata)', '')}`),
+          datasets: [
+            {
+              label: t('chart_probe_rtt'),
+              data: benchSorted.map(b => b.avg_7d_median_latency_ms),
+              backgroundColor: '#0F4C81',
+              borderRadius: 4,
+              yAxisID: 'y'
+            },
+            {
+              label: t('chart_probe_loss'),
+              data: benchSorted.map(b => b.avg_7d_loss_pct),
+              backgroundColor: '#D97706',
+              borderRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#0F172A', font: fontSpec, boxWidth: 12 } }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, font: fontSpec }, grid: { display: false } },
+            y: {
+              type: 'linear',
+              position: 'left',
+              suggestedMin: 200,
+              suggestedMax: 260,
+              ticks: { color: '#0F4C81', font: fontSpec },
+              grid: { color: gridColor }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#B45309', font: fontSpec, callback: v => `${v}%` },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+
+      // Chart 4: Daily RTT Trend (zero purple palette!)
+      const dates = [...new Set(snapshot.daily_kpi.map(d => d.signal_date))].sort();
+      const linePalette = ['#0F4C81', '#0D9488', '#D97706', '#64748B', '#0284C7', '#B45309'];
+      const opsGrouped = [...snapshot.graph_data.operators].sort((a, b) => {
+        const ga = GROUP_ORDER[a.operator_group] || 99;
+        const gb = GROUP_ORDER[b.operator_group] || 99;
+        return ga - gb;
+      });
+
+      charts.daily = new Chart(document.getElementById('chart-daily-trend'), {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: opsGrouped.map((op, i) => ({
+            label: op.operator_name.replace(' (Hutchison 3)', '').replace(' (TELIN)', '').replace(' (XL Axiata)', ''),
+            data: dates.map(dt => {
+              const row = snapshot.daily_kpi.find(k => k.signal_date === dt && k.asn === op.asn);
+              return row ? row.avg_median_latency_ms : null;
+            }),
+            borderColor: linePalette[i % linePalette.length],
+            backgroundColor: linePalette[i % linePalette.length],
+            borderWidth: 2.2,
+            pointRadius: 3,
+            tension: 0.25,
+            spanGaps: true
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: '#0F172A', font: fontSpec, boxWidth: 12 } }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, font: fontSpec }, grid: { display: false } },
+            y: { ticks: { color: tickColor, font: fontSpec }, grid: { color: gridColor } }
+          }
         }
       });
     }
 
-    async function init() {
-      const res = await fetch('./data/pulse_snapshot.json');
-      snapshot = await res.json();
-      renderKpis(snapshot);
-      renderGraph('all');
+    function renderArchitecture() {
+      const steps = t('pipe_steps');
+      document.getElementById('pipeline-diagram').innerHTML = steps.map((s, idx) => `
+        <div class="pipe-step">
+          <div class="pipe-num">${idx + 1}</div>
+          <h3>${escapeHtml(s.title)}</h3>
+          <p>${escapeHtml(s.desc)}</p>
+        </div>
+      `).join('');
+
+      const f = snapshot.finops;
+      const finItems = [
+        [t('fin_total'), `${fmtNum(f.total_export_bytes_processed)} B`],
+        [t('fin_bench'), `${fmtNum(f.benchmark_query_bytes)} B`],
+        [t('fin_ookla'), `${fmtNum(f.ookla_regional_query_bytes)} B`],
+        [t('fin_copeer'), `${fmtNum(f.co_peering_gql_bytes)} B`],
+        [t('fin_coloc'), `${fmtNum(f.colocation_gql_bytes)} B`]
+      ];
+      document.getElementById('finops-strip').innerHTML = finItems.map(([label, val]) => `
+        <div class="finops-item">
+          <div class="stat-label">${escapeHtml(label)}</div>
+          <div class="finops-val">${escapeHtml(val)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('methodology-list').innerHTML = t('method_items').map(item => `<li>${item}</li>`).join('');
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderInsights();
+      renderOoklaStats();
       renderTables();
       renderCharts();
-      document.getElementById('footer-meta').textContent =
-        `Snapshot exported from BigQuery ${snapshot.project} (${snapshot.location}) at ${snapshot.generated_at_utc} • ` +
-        `Total export bytes scanned: ${fmtNum(snapshot.finops.total_export_bytes_processed)} bytes`;
+      renderArchitecture();
+      renderGraph(currentFilter);
 
+      const dt = snapshot.generated_at_utc.replace('T', ' ').slice(0, 19) + ' UTC';
+      document.getElementById('footer-meta').textContent = currentLang === 'en'
+        ? `Nusantara Telco Pulse · Exported from BigQuery (${snapshot.project}, ${snapshot.location}) on ${dt} · Total export bytes scanned: ${fmtNum(snapshot.finops.total_export_bytes_processed)} B`
+        : `Nusantara Telco Pulse · Diekspor dari BigQuery (${snapshot.project}, ${snapshot.location}) pada ${dt} · Total byte dipindai saat ekspor: ${fmtNum(snapshot.finops.total_export_bytes_processed)} B`;
+    }
+
+    async function init() {
+      const res = await fetch('./data/pulse_snapshot.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      snapshot = await res.json();
+      renderAll();
+
+      // Language toggle
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextLang = btn.dataset.lang;
+          if (nextLang === currentLang) return;
+          currentLang = nextLang;
+          document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+          renderAll();
+        });
+      });
+
+      // Graph filter buttons
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
+          selectedNodeId = null;
           renderGraph(btn.dataset.filter);
+        });
+      });
+
+      // Co-location toggle
+      document.getElementById('toggle-coloc-btn').addEventListener('click', () => {
+        showAllColoc = !showAllColoc;
+        renderTables();
+      });
+
+      // Technical drawer tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => {
+            p.classList.toggle('active', p.id === `panel-${target}`);
+          });
         });
       });
     }
