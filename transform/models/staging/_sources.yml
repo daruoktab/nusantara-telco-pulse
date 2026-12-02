@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('GCP_PROJECT_ID', 'data-eng-porto') }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'telco_pulse_raw') }}"
+    tables:
+      - name: raw_operator_catalog
+      - name: raw_ioda_signals
+      - name: raw_ioda_probes
+      - name: raw_peeringdb_networks
+      - name: raw_peeringdb_ix_links
+      - name: raw_ripestat_routing
+      - name: raw_ookla_tiles

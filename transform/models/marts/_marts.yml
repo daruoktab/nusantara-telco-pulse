@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: dim_operator
+    description: "One row per Indonesian Telco ASN enriched with PeeringDB capacity and RIPEstat routing footprint."
+    columns:
+      - name: asn
+        tests: [not_null, unique]
+      - name: operator_name
+        tests: [not_null]
+      - name: operator_group
+        tests: [not_null]
+      - name: is_ioh_group
+        tests: [not_null]
+
+  - name: fct_network_probes
+    description: "Partitioned 10-minute active probing loss & latency joined against Indonesia national baseline."
+    columns:
+      - name: asn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn
+      - name: signal_date
+        tests: [not_null]
+      - name: signal_ts
+        tests: [not_null]
+
+  - name: fct_bgp_signals
+    description: "Partitioned 5-minute/10-minute BGP prefix counts and active /24 reachability signals."
+    columns:
+      - name: asn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn
+      - name: signal_date
+        tests: [not_null]
+      - name: datasource
+        tests: [not_null]
+
+  - name: fct_ookla_indonesia
+    description: "Ookla Open Data Zoom-16 tiles filtered to Indonesia with download/upload Mbps and latency."
+    columns:
+      - name: quarter_date
+        tests: [not_null]
+      - name: network_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["mobile", "fixed"]
+      - name: quadkey
+        tests: [not_null]
+      - name: region_group
+        tests: [not_null]
+
+  - name: agg_operator_daily_kpi
+    description: "Daily Indonesian Telco operator scorecard combining latency, packet loss, and BGP prefixes."
+    columns:
+      - name: signal_date
+        tests: [not_null]
+      - name: asn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn
+
+  - name: agg_indonesia_broadband_regional
+    description: "Regional Indonesia broadband benchmark (test-weighted Mbps, p50/p90, latency) per macro-region."
+    columns:
+      - name: region_group
+        tests: [not_null]
+      - name: network_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["mobile", "fixed"]
+
+  - name: mart_ioh_competitive_benchmark
+    description: "Executive benchmark table comparing IOH (Indosat + Tri) against Indonesian telco peers."
+    columns:
+      - name: asn
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn

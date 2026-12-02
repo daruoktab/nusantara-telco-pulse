@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ntp-airflow-db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ntp-airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: standalone
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/orchestration/dags
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/adc/application_default_credentials.json
+      GCP_PROJECT_ID: data-eng-porto
+      BQ_LOCATION: asia-southeast2
+      BQ_RAW_DATASET: telco_pulse_raw
+      DBT_TARGET_DATASET: telco_pulse_staging
+      UV_PROJECT_ENVIRONMENT: /opt/airflow/venv
+      UV_CACHE_DIR: /opt/airflow/.uv-cache
+      UV_LINK_MODE: copy
+    volumes:
+      - ../../:/opt/airflow/project
+      - ${APPDATA}/gcloud:/opt/airflow/adc:ro
+      - airflow-home:/opt/airflow
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  airflow-pg:
+  airflow-home:

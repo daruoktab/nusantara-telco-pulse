@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_operators
+    description: "Indonesian telco ASN catalog enriched with latest PeeringDB and RIPEstat metadata."
+    columns:
+      - name: asn
+        tests: [not_null, unique]
+      - name: operator_name
+        tests: [not_null]
+      - name: operator_group
+        tests: [not_null]
+
+  - name: stg_ix_links
+    description: "Latest PeeringDB public IXP port links for Indonesian telco ASNs."
+    columns:
+      - name: asn
+        tests: [not_null]
+      - name: ix_id
+        tests: [not_null]
+      - name: speed_gbps
+        tests: [not_null]
+
+  - name: stg_ioda_signals
+    description: "Deduplicated IODA scalar time-series signals (BGP prefixes, active /24s, Merit-NT)."
+    columns:
+      - name: entity_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["asn", "country"]
+      - name: entity_code
+        tests: [not_null]
+      - name: datasource
+        tests: [not_null]
+      - name: signal_ts
+        tests: [not_null]
+
+  - name: stg_ioda_probes
+    description: "Deduplicated IODA active /24 packet loss and latency percentiles."
+    columns:
+      - name: entity_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["asn", "country"]
+      - name: entity_code
+        tests: [not_null]
+      - name: signal_ts
+        tests: [not_null]
+
+  - name: stg_ookla_tiles
+    description: "Deduplicated Ookla Open Data Zoom-16 tiles filtered to Indonesia."
+    columns:
+      - name: quarter_date
+        tests: [not_null]
+      - name: network_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["mobile", "fixed"]
+      - name: quadkey
+        tests: [not_null]
+      - name: region_group
+        tests: [not_null]
