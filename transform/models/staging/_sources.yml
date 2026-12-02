@@ -10,5 +10,6 @@ sources:
       - name: raw_ioda_probes
       - name: raw_peeringdb_networks
       - name: raw_peeringdb_ix_links
+      - name: raw_peeringdb_facilities
       - name: raw_ripestat_routing
       - name: raw_ookla_tiles

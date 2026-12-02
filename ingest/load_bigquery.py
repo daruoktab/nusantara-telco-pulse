@@ -82,6 +82,15 @@ PEERING_IX_LINKS_SCHEMA = [
     bigquery.SchemaField("snapshot_date", "DATE", mode="REQUIRED"),
 ]
 
+PEERING_FACILITIES_SCHEMA = [
+    bigquery.SchemaField("asn", "INTEGER", mode="REQUIRED"),
+    bigquery.SchemaField("fac_id", "INTEGER", mode="REQUIRED"),
+    bigquery.SchemaField("fac_name", "STRING"),
+    bigquery.SchemaField("city", "STRING"),
+    bigquery.SchemaField("country", "STRING"),
+    bigquery.SchemaField("snapshot_date", "DATE", mode="REQUIRED"),
+]
+
 RIPESTAT_ROUTING_SCHEMA = [
     bigquery.SchemaField("asn", "INTEGER", mode="REQUIRED"),
     bigquery.SchemaField("holder", "STRING"),
@@ -268,11 +277,12 @@ def load_peering_date(
 ) -> dict[str, int]:
     day_dir = peering_root / day.strftime("%Y/%m/%d")
     if not day_dir.exists():
-        return {"networks": 0, "ix_links": 0, "ripestat": 0}
+        return {"networks": 0, "ix_links": 0, "facilities": 0, "ripestat": 0}
 
     specs = [
         ("raw_peeringdb_networks", PEERING_NETWORKS_SCHEMA, "networks.jsonl", "networks"),
         ("raw_peeringdb_ix_links", PEERING_IX_LINKS_SCHEMA, "ix_links.jsonl", "ix_links"),
+        ("raw_peeringdb_facilities", PEERING_FACILITIES_SCHEMA, "facilities.jsonl", "facilities"),
         ("raw_ripestat_routing", RIPESTAT_ROUTING_SCHEMA, "ripestat_routing.jsonl", "ripestat"),
     ]
     counts: dict[str, int] = {}
@@ -358,7 +368,8 @@ def main(argv: list[str] | None = None) -> int:
             res = load_peering_date(client, args.project, args.raw_dataset, peering_root, day)
             print(
                 f"[BQ] Peering/RIPEstat {day}: {res['networks']} nets, "
-                f"{res['ix_links']} IX links, {res['ripestat']} routing"
+                f"{res['ix_links']} IX links, {res['facilities']} facilities, "
+                f"{res['ripestat']} routing"
             )
 
     if args.mode in {"ookla", "all"}:

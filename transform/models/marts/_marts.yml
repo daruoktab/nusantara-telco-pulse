@@ -95,3 +95,55 @@ models:
               arguments:
                 to: ref('dim_operator')
                 field: asn
+
+  - name: dim_ixp
+    description: "Graph node table: operational Internet Exchange Points (IXPs) connected to Indonesian telcos."
+    columns:
+      - name: ix_id
+        tests: [not_null, unique]
+      - name: ix_name
+        tests: [not_null]
+
+  - name: dim_facility
+    description: "Graph node table: physical Data Center facilities hosting Indonesian telco routers."
+    columns:
+      - name: fac_id
+        tests: [not_null, unique]
+      - name: fac_name
+        tests: [not_null]
+
+  - name: edge_operator_ixp
+    description: "Graph edge table (PEERS_AT): Operator -> IXP peering capacity."
+    columns:
+      - name: asn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn
+      - name: ix_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ixp')
+                field: ix_id
+
+  - name: edge_operator_facility
+    description: "Graph edge table (CO_LOCATED_AT): Operator -> Physical Facility presence."
+    columns:
+      - name: asn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_operator')
+                field: asn
+      - name: fac_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_facility')
+                field: fac_id

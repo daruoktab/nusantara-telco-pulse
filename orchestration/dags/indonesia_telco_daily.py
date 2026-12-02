@@ -59,6 +59,11 @@ def indonesia_telco_daily() -> None:
         bash_command=f"{UV} dbt test --project-dir transform --profiles-dir transform",
     )
 
+    build_bigquery_graph = BashOperator(
+        task_id="build_bigquery_graph",
+        bash_command=f"{UV} python -m graph.build_graph --project {GCP_PROJECT}",
+    )
+
     publish_run_log = BashOperator(
         task_id="publish_run_log",
         bash_command=(
@@ -67,7 +72,7 @@ def indonesia_telco_daily() -> None:
     )
 
     [fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily
-    load_bigquery_daily >> dbt_run >> dbt_test >> publish_run_log
+    load_bigquery_daily >> dbt_run >> dbt_test >> build_bigquery_graph >> publish_run_log
 
 
 indonesia_telco_daily()

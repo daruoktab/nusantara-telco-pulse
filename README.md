@@ -1,9 +1,14 @@
 # Nusantara Telco Pulse
 
-**100% Real-Data Indonesian Telecommunications Network Intelligence Pipeline**  
-Public Telco APIs & Open Data → Local Landing Zone → Google BigQuery Sandbox → dbt → Apache Airflow (Docker)
+[![CI](https://github.com/daruoktab/nusantara-telco-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/daruoktab/nusantara-telco-pulse/actions/workflows/ci.yml)
 
-Zero synthetic generators. Every row in this warehouse comes directly from live public internet telemetry, BGP routing registries, peering directories, and open Speedtest spatial tiles covering Indonesia's major telco operators — including **Indosat Ooredoo Hutchison (`AS4761` Indosat, `AS45727` Tri)** alongside **Telkom (`AS7713`)**, **Telkomsel (`AS23693`)**, **XLSmart (`AS24203`)**, and **Smartfren (`AS18004`)**.
+**100% Real-Data Indonesian Telecommunications Network Intelligence Pipeline + Native BigQuery Property Graph (ISO GQL)**  
+Public Telco APIs & Open Data → Local Landing Zone → Google BigQuery Sandbox → dbt (17 models, 69 tests) → BigQuery Property Graph (GQL) → Apache Airflow (Docker)
+
+- **Live Interactive Dashboard & Infrastructure Graph:** https://daruoktab.github.io/nusantara-telco-pulse/
+- **Live Interactive dbt Lineage & Docs:** https://daruoktab.github.io/nusantara-telco-pulse/dbt-docs/
+
+Zero synthetic generators. Every row in this warehouse comes directly from live public internet telemetry, BGP routing registries, peering & physical facility directories, and open Speedtest spatial tiles covering Indonesia's major telco operators — including **Indosat Ooredoo Hutchison (`AS4761` Indosat, `AS45727` Tri)** alongside **Telkom (`AS7713`)**, **Telkomsel (`AS23693`)**, **XLSmart (`AS24203`)**, and **Smartfren (`AS18004`)**.
 
 ---
 
@@ -13,7 +18,7 @@ Zero synthetic generators. Every row in this warehouse comes directly from live 
 flowchart LR
   subgraph sources[Real Public Data Sources - No Auth Required]
     IODA[CAIDA / Georgia Tech IODA API v2<br/>5m/10m BGP, /24 Loss & Latency]
-    PDB[PeeringDB API<br/>IXP Ports, Facilities, Traffic Tier]
+    PDB[PeeringDB API<br/>IXP Ports & 74 Physical Facilities]
     RIPE[RIPEstat Data API<br/>Announced IPv4/IPv6 Prefixes & Space]
     OOKLA[Ookla Open Data AWS S3<br/>Q3 2026 Mobile & Fixed Parquet]
   end
@@ -26,8 +31,9 @@ flowchart LR
 
   subgraph bq[Google BigQuery Sandbox - asia-southeast2]
     RAW[telco_pulse_raw<br/>Partitioned + Clustered Load Jobs]
-    STG[telco_pulse_staging<br/>5 dbt Views - Deduplicated & Typed]
-    MRT[telco_pulse_marts<br/>7 dbt Tables - Star Schema & Benchmarks]
+    STG[telco_pulse_staging<br/>6 dbt Views - Deduplicated & Typed]
+    MRT[telco_pulse_marts<br/>11 dbt Tables - Star Schema & Graph]
+    GRAPH[telco_infra_graph<br/>Native Property Graph / ISO GQL]
   end
 
   subgraph orch[Apache Airflow 2.10.5 Docker]
@@ -36,8 +42,9 @@ flowchart LR
     LOG[logs/run_logs/YYYY-MM-DD.json]
   end
 
-  subgraph serve[BI & Governance]
-    LS[Looker Studio / dbt Docs Lineage]
+  subgraph serve[Online Showcase & BI]
+    PAGES[GitHub Pages Dashboard + dbt Docs]
+    LS[Looker Studio]
   end
 
   IODA --> L1
@@ -45,8 +52,9 @@ flowchart LR
   RIPE --> L2
   OOKLA -->|DuckDB HTTPFS Predicate Pushdown| L3
   L1 & L2 & L3 -->|WRITE_TRUNCATE $YYYYMMDD| RAW
-  RAW --> STG --> MRT --> LS
-  DAG1 -.-> L1 & L2 & RAW & STG & MRT & LOG
+  RAW --> STG --> MRT --> GRAPH --> PAGES
+  MRT --> LS
+  DAG1 -.-> L1 & L2 & RAW & STG & MRT & GRAPH & LOG
   DAG2 -.-> L3 & RAW & STG & MRT & LOG
 ```
 
@@ -57,7 +65,7 @@ flowchart LR
 | Source | Granularity / Scope | Real Volume Loaded | How Ingested |
 |---|---|---|---|
 | **CAIDA / Georgia Tech IODA API v2** | 5–10 min intervals across 6 Indonesian Telco ASNs + `country/ID` baseline (`2026-11-23` to `2026-12-01` UTC) | **21,633** scalar signals + **6,048** active `/24` probe rows | `ingest/fetch_ioda.py` |
-| **PeeringDB API** | Public IXP port links & facility footprints for the 6 ASNs (`2026-12-01`) | **6** network profiles + **58** IXP port links | `ingest/fetch_peering_ripestat.py` |
+| **PeeringDB API** | Public IXP port links & physical data center co-location footprints (`2026-12-01`) | **6** network profiles, **58** IXP port links, **74** facility links | `ingest/fetch_peering_ripestat.py` |
 | **RIPEstat Data API** | Globally announced IPv4/IPv6 prefixes & IP space per ASN (`2026-12-01`) | **6** routing snapshots | `ingest/fetch_peering_ripestat.py` |
 | **Ookla Open Data (AWS S3)** | Q3 2026 (`2026-07-01`) Zoom-16 (~610m) Speedtest tiles filtered to Indonesia | **443,501** Indonesia tiles (`184,824` mobile + `258,677` fixed) | `ingest/fetch_ookla.py` (DuckDB `httpfs`) |
 
@@ -97,6 +105,33 @@ Query cost: **1,104 bytes processed** across **443,501** Zoom-16 tiles (`2026-07
 
 ---
 
+## Native BigQuery Property Graph (ISO GQL)
+
+Bridging **Knowledge Graph modeling** with **GCP Data Engineering**, `graph/build_graph.py` creates a native BigQuery Property Graph (`telco_pulse_marts.telco_infra_graph`) directly on top of dbt node & edge tables — with zero external graph database required:
+
+- **Nodes (`108`):** `Operator` (`dim_operator`, 6 ASNs), `IXP` (`dim_ixp`, 43 Internet Exchange Points), `Facility` (`dim_facility`, 59 physical data centers).
+- **Edges (`127`):** `PEERS_AT` (`edge_operator_ixp`, 53 weighted IXP edges) and `CO_LOCATED_AT` (`edge_operator_facility`, 74 data center co-location edges).
+- **2-Hop ISO GQL Traversals (`GRAPH_TABLE`):**
+  - `mart_graph_co_peering`: **13** shared IXP co-peering paths (`2,635` bytes processed) — e.g., Indosat (`AS4761`) peers alongside Telkom (`AS7713`, 700 Gbps combined) and XLSmart (`AS24203`, 500 Gbps combined) at **Equinix Singapore** and **BBIX Singapore**.
+  - `mart_graph_colocation`: **23** shared physical data center paths (`4,325` bytes processed) — e.g., Indosat (`AS4761`) is physically co-located with Telkom and Smartfren inside **BDx CGK3 (Jakarta TBS)** and **BDx CGK1**.
+
+```sql
+SELECT asn_a, operator_a, asn_b, operator_b, ix_name,
+       ROUND(capacity_a_gbps + capacity_b_gbps, 2) AS combined_capacity_gbps
+FROM GRAPH_TABLE(
+  `data-eng-porto.telco_pulse_marts.telco_infra_graph`
+  MATCH (a:Operator)-[e1:PEERS_AT]->(ix:IXP)<-[e2:PEERS_AT]-(b:Operator)
+  WHERE a.asn < b.asn
+  RETURN a.asn AS asn_a, a.operator_name AS operator_a,
+         b.asn AS asn_b, b.operator_name AS operator_b,
+         ix.ix_name AS ix_name,
+         e1.total_speed_gbps AS capacity_a_gbps,
+         e2.total_speed_gbps AS capacity_b_gbps
+);
+```
+
+---
+
 ## Engineering Decisions & BigQuery Sandbox Constraints
 
 1. **Zero-DML Idempotency (BigQuery Sandbox):** BigQuery Sandbox disables `INSERT`/`UPDATE`/`DELETE`/`MERGE`. All loads use `load_table_from_file` with partition decorators (`table$YYYYMMDD`) and `WRITE_TRUNCATE`, while dbt models use `view` (staging) and `table` (marts) materializations exclusively — zero `incremental` or `snapshot` models. Re-running `2026-12-01` preserves exact row counts (`4,269` signals, `1,008` probes).
@@ -131,11 +166,12 @@ uv run python -m ingest.fetch_ookla --quarter-date 2026-07-01
 uv run python -m ingest.load_bigquery --mode all --quarter-date 2026-07-01
 ```
 
-### 3. Build & Test dbt Models + Lineage Docs
+### 3. Build & Test dbt Models + Property Graph + Static Docs
 ```powershell
 uv run dbt debug --project-dir transform --profiles-dir transform
 uv run dbt build --project-dir transform --profiles-dir transform
-uv run dbt docs generate --project-dir transform --profiles-dir transform
+uv run python -m graph.build_graph --export-json docs/data/pulse_snapshot.json
+uv run dbt docs generate --static --project-dir transform --profiles-dir transform
 ```
 
 ### 4. Run Local Apache Airflow (Docker)
@@ -144,8 +180,8 @@ docker compose -f infra/airflow/docker-compose.yml up -d --build
 docker exec ntp-airflow airflow dags list
 docker exec ntp-airflow airflow dags test indonesia_telco_daily 2026-12-01
 ```
-- Airflow UI runs at `http://localhost:8080` (check generated standalone admin password via `docker logs ntp-airflow | Select-String "Password for user"`).
-- `indonesia_telco_daily` runs `[fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily >> dbt_run >> dbt_test >> publish_run_log`.
+- Airflow UI runs at `http://localhost:8080` (`admin`, password via `docker exec ntp-airflow cat /opt/airflow/standalone_admin_password.txt`).
+- `indonesia_telco_daily` runs `[fetch_ioda_daily, fetch_peering_ripestat] >> load_bigquery_daily >> dbt_run >> dbt_test >> build_bigquery_graph >> publish_run_log`.
 - `ookla_indonesia_quarterly` runs `fetch_ookla_indonesia >> load_bigquery_ookla >> dbt_run >> dbt_test >> publish_run_log`.
 
 ### 5. Connect Looker Studio (Optional BI)
@@ -158,5 +194,5 @@ docker exec ntp-airflow airflow dags test indonesia_telco_daily 2026-12-01
 
 - **Ookla Geography:** Uses quadkey-to-centroid conversion + regional Indonesian bounding boxes (with neighbor exclusions for Singapore, Malaysia, Brunei, Timor-Leste) rather than official BPS administrative boundary Shapefiles.
 - **IODA Active Probing Perspective:** IODA `/24` probes measure reachability and RTT from CAIDA's global probing vantage points (~236–243 ms RTT to Indonesia), which captures international transit & backbone health rather than local domestic tower-to-handset RAN latency (which Ookla Speedtest measures at ~10–91 ms).
-- **BigQuery Sandbox 60-Day Expiry:** Sandbox tables expire automatically 60 days after creation; the entire pipeline is reproducible from scratch via the commands above.
-- **Roadmap:** GitHub Actions CI (`pytest` + `ruff` + `sqlfluff`), PySpark local/Dataproc job for Ookla WKT spatial joins, Cloud Composer / GCS deployment when billing is enabled, and Pub/Sub + Dataflow streaming extension.
+- **BigQuery Sandbox 60-Day Expiry:** Sandbox tables expire automatically 60 days after creation; the entire pipeline is reproducible from scratch via the commands above, while the live GitHub Pages showcase uses the exported `docs/data/pulse_snapshot.json` artifact so the demo stays permanently online.
+- **Roadmap:** PySpark local/Dataproc job for Ookla WKT spatial joins, Cloud Composer / GCS deployment when billing is enabled, and Pub/Sub + Dataflow streaming extension.

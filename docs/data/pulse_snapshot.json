@@ -1,0 +1,3087 @@
+{
+  "generated_at_utc": "2026-12-02T13:12:05.043425+00:00",
+  "project": "data-eng-porto",
+  "location": "asia-southeast2",
+  "graph_name": "data-eng-porto.telco_pulse_marts.telco_infra_graph",
+  "finops": {
+    "total_export_bytes_processed": 21759,
+    "benchmark_query_bytes": 1072,
+    "ookla_regional_query_bytes": 1104,
+    "co_peering_gql_bytes": 2635,
+    "colocation_gql_bytes": 4325
+  },
+  "graph_data": {
+    "operators": [
+      {
+        "asn": 4761,
+        "operator_name": "Indosat",
+        "operator_group": "Indosat Ooredoo Hutchison",
+        "is_ioh_group": true,
+        "operator_type": "mobile_and_isp",
+        "peeringdb_id": 2599,
+        "peeringdb_name": "Indosat Ooredoo",
+        "website": "https://ioh.co.id/",
+        "info_traffic": "300-500Gbps",
+        "peering_policy": "Open",
+        "peeringdb_ix_count": 5,
+        "peeringdb_fac_count": 7,
+        "active_ix_links": 6,
+        "distinct_ix_count": 5,
+        "total_ix_capacity_gbps": 330.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 890,
+        "observed_v4_ips": 543744,
+        "observed_v6_prefixes": 162,
+        "observed_v6_48s": 67483,
+        "v4_ris_visibility_pct": null,
+        "v6_ris_visibility_pct": null,
+        "observed_neighbours": 0,
+        "snapshot_date": "2026-12-01"
+      },
+      {
+        "asn": 45727,
+        "operator_name": "Tri (Hutchison 3)",
+        "operator_group": "Indosat Ooredoo Hutchison",
+        "is_ioh_group": true,
+        "operator_type": "mobile",
+        "peeringdb_id": 6803,
+        "peeringdb_name": "Hutchison 3 Indonesia",
+        "website": "http://www.tri.co.id",
+        "info_traffic": null,
+        "peering_policy": "Restrictive",
+        "peeringdb_ix_count": 0,
+        "peeringdb_fac_count": 0,
+        "active_ix_links": 0,
+        "distinct_ix_count": 0,
+        "total_ix_capacity_gbps": 0.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 11,
+        "observed_v4_ips": 2816,
+        "observed_v6_prefixes": 5,
+        "observed_v6_48s": 80,
+        "v4_ris_visibility_pct": 100.0,
+        "v6_ris_visibility_pct": 99.68,
+        "observed_neighbours": 2,
+        "snapshot_date": "2026-12-01"
+      },
+      {
+        "asn": 7713,
+        "operator_name": "Telkom / IndiHome (TELIN)",
+        "operator_group": "Telkom Group",
+        "is_ioh_group": false,
+        "operator_type": "fixed_and_transit",
+        "peeringdb_id": 2803,
+        "peeringdb_name": "Telekomunikasi Indonesia Int (TELIN)",
+        "website": "http://www.telin.net",
+        "info_traffic": "10-20Tbps",
+        "peering_policy": "Restrictive",
+        "peeringdb_ix_count": 39,
+        "peeringdb_fac_count": 45,
+        "active_ix_links": 43,
+        "distinct_ix_count": 39,
+        "total_ix_capacity_gbps": 2695.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 3573,
+        "observed_v4_ips": 7965696,
+        "observed_v6_prefixes": 407,
+        "observed_v6_48s": 197492,
+        "v4_ris_visibility_pct": null,
+        "v6_ris_visibility_pct": null,
+        "observed_neighbours": 0,
+        "snapshot_date": "2026-12-01"
+      },
+      {
+        "asn": 18004,
+        "operator_name": "Smartfren",
+        "operator_group": "XLSmart Group",
+        "is_ioh_group": false,
+        "operator_type": "mobile",
+        "peeringdb_id": 10037,
+        "peeringdb_name": "SMARTFREN TELECOM Tbk",
+        "website": "http://www.smartfren.com",
+        "info_traffic": "1-5Tbps",
+        "peering_policy": "Open",
+        "peeringdb_ix_count": 3,
+        "peeringdb_fac_count": 3,
+        "active_ix_links": 3,
+        "distinct_ix_count": 3,
+        "total_ix_capacity_gbps": 151.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 164,
+        "observed_v4_ips": 43520,
+        "observed_v6_prefixes": 35,
+        "observed_v6_48s": 24617,
+        "v4_ris_visibility_pct": null,
+        "v6_ris_visibility_pct": null,
+        "observed_neighbours": 0,
+        "snapshot_date": "2026-12-01"
+      },
+      {
+        "asn": 23693,
+        "operator_name": "Telkomsel",
+        "operator_group": "Telkom Group",
+        "is_ioh_group": false,
+        "operator_type": "mobile",
+        "peeringdb_id": 11759,
+        "peeringdb_name": "Telekomunikasi Selular",
+        "website": "http://www.telkomsel.com",
+        "info_traffic": "10-20Tbps",
+        "peering_policy": "Open",
+        "peeringdb_ix_count": 4,
+        "peeringdb_fac_count": 5,
+        "active_ix_links": 4,
+        "distinct_ix_count": 4,
+        "total_ix_capacity_gbps": 280.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 489,
+        "observed_v4_ips": 2526976,
+        "observed_v6_prefixes": 239,
+        "observed_v6_48s": 164862,
+        "v4_ris_visibility_pct": null,
+        "v6_ris_visibility_pct": null,
+        "observed_neighbours": 0,
+        "snapshot_date": "2026-12-01"
+      },
+      {
+        "asn": 24203,
+        "operator_name": "XLSmart (XL Axiata)",
+        "operator_group": "XLSmart Group",
+        "is_ioh_group": false,
+        "operator_type": "mobile_and_isp",
+        "peeringdb_id": 1850,
+        "peeringdb_name": "XLSmart AS24203",
+        "website": "https://www.xlsmart.co.id",
+        "info_traffic": "1-5Tbps",
+        "peering_policy": "Selective",
+        "peeringdb_ix_count": 2,
+        "peeringdb_fac_count": 14,
+        "active_ix_links": 2,
+        "distinct_ix_count": 2,
+        "total_ix_capacity_gbps": 500.0,
+        "is_bgp_announced": true,
+        "observed_v4_prefixes": 342,
+        "observed_v4_ips": 231424,
+        "observed_v6_prefixes": 293,
+        "observed_v6_48s": 69348,
+        "v4_ris_visibility_pct": null,
+        "v6_ris_visibility_pct": null,
+        "observed_neighbours": 0,
+        "snapshot_date": "2026-12-01"
+      }
+    ],
+    "ixps": [
+      {
+        "ix_id": 158,
+        "ix_name": "Equinix Singapore",
+        "connected_operators": 3,
+        "total_capacity_gbps": 1100.0
+      },
+      {
+        "ix_id": 2476,
+        "ix_name": "JKT-IX: Main",
+        "connected_operators": 3,
+        "total_capacity_gbps": 400.0
+      },
+      {
+        "ix_id": 909,
+        "ix_name": "BBIX Singapore",
+        "connected_operators": 3,
+        "total_capacity_gbps": 310.0
+      },
+      {
+        "ix_id": 210,
+        "ix_name": "IIX-Jakarta",
+        "connected_operators": 2,
+        "total_capacity_gbps": 70.0
+      },
+      {
+        "ix_id": 7,
+        "ix_name": "Equinix Palo Alto",
+        "connected_operators": 2,
+        "total_capacity_gbps": 40.0
+      },
+      {
+        "ix_id": 26,
+        "ix_name": "AMS-IX",
+        "connected_operators": 2,
+        "total_capacity_gbps": 40.0
+      },
+      {
+        "ix_id": 126,
+        "ix_name": "BBIX Tokyo",
+        "connected_operators": 2,
+        "total_capacity_gbps": 20.0
+      },
+      {
+        "ix_id": 429,
+        "ix_name": "SGIX: Peering LAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 400.0
+      },
+      {
+        "ix_id": 4,
+        "ix_name": "Equinix Los Angeles",
+        "connected_operators": 1,
+        "total_capacity_gbps": 300.0
+      },
+      {
+        "ix_id": 31,
+        "ix_name": "DE-CIX Frankfurt: DE-CIX Frankfurt Peering LAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 200.0
+      },
+      {
+        "ix_id": 142,
+        "ix_name": "Any2West",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 42,
+        "ix_name": "HKIX: HKIX Peering LAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 125,
+        "ix_name": "Equinix Hong Kong",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 375,
+        "ix_name": "OpenIXP / NiCE",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 3185,
+        "ix_name": "BBIX US-West",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 3671,
+        "ix_name": "NCIX - neuCentrIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 1449,
+        "ix_name": "BBIX Hong Kong",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 64,
+        "ix_name": "NL-ix: Main",
+        "connected_operators": 1,
+        "total_capacity_gbps": 100.0
+      },
+      {
+        "ix_id": 699,
+        "ix_name": "NetIX: NetIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 50.0
+      },
+      {
+        "ix_id": 3170,
+        "ix_name": "DCI Indonesia DCI-IX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 40.0
+      },
+      {
+        "ix_id": 1228,
+        "ix_name": "CDIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 40.0
+      },
+      {
+        "ix_id": 359,
+        "ix_name": "France-IX Paris",
+        "connected_operators": 1,
+        "total_capacity_gbps": 30.0
+      },
+      {
+        "ix_id": 1,
+        "ix_name": "Equinix Ashburn",
+        "connected_operators": 1,
+        "total_capacity_gbps": 20.0
+      },
+      {
+        "ix_id": 24,
+        "ix_name": "TorIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 63,
+        "ix_name": "ESpanix Madrid Lower LAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 1277,
+        "ix_name": "DE-CIX Madrid: DE-CIX Madrid Peering LAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 13,
+        "ix_name": "SIX Seattle: MTU 1500",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 95,
+        "ix_name": "JPNAP Tokyo: Peering",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 481,
+        "ix_name": "THINX Warsaw",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 250,
+        "ix_name": "MyIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 14,
+        "ix_name": "NYIIX New York",
+        "connected_operators": 1,
+        "total_capacity_gbps": 10.0
+      },
+      {
+        "ix_id": 577,
+        "ix_name": "AMS-IX Hong Kong",
+        "connected_operators": 1,
+        "total_capacity_gbps": 5.0
+      },
+      {
+        "ix_id": 255,
+        "ix_name": "Equinix Paris: Equinix IX - PA Metro",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 22,
+        "ix_name": "Digital Realty Atlanta",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 583,
+        "ix_name": "LINX Manchester",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 270,
+        "ix_name": "InterLAN-IX: InterLAN Peering Network",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 70,
+        "ix_name": "Netnod Stockholm GREEN -- MTU1500: STH-A -- MTU1500",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 100,
+        "ix_name": "MSK-IX Moscow: MSK-IX peering network",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 3017,
+        "ix_name": "PITER-IX Moscow: MSK_PEERING_VLAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 4163,
+        "ix_name": "EdgeNXT",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 50,
+        "ix_name": "VIX",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 71,
+        "ix_name": "NIX.CZ: Public peering VLAN",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      },
+      {
+        "ix_id": 823,
+        "ix_name": "TPIX-TW",
+        "connected_operators": 1,
+        "total_capacity_gbps": 1.0
+      }
+    ],
+    "facilities": [
+      {
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 4
+      },
+      {
+        "fac_id": 12592,
+        "fac_name": "BDx CGK3 - Jakarta TBS",
+        "city": "Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 3
+      },
+      {
+        "fac_id": 5865,
+        "fac_name": "NTT Jakarta 2 Data Center (JKT2)",
+        "city": "Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 3
+      },
+      {
+        "fac_id": 5657,
+        "fac_name": "IDC 3D",
+        "city": "Jakarta Selatan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 3
+      },
+      {
+        "fac_id": 282,
+        "fac_name": "Equinix SG1 - Singapore",
+        "city": "Singapore",
+        "country": "SG",
+        "is_indonesia": false,
+        "connected_operators": 3
+      },
+      {
+        "fac_id": 388,
+        "fac_name": "Global Switch Singapore",
+        "city": "Singapore",
+        "country": "SG",
+        "is_indonesia": false,
+        "connected_operators": 3
+      },
+      {
+        "fac_id": 225,
+        "fac_name": "MEGA-i (iAdvantage Hong Kong)",
+        "city": "Hong Kong",
+        "country": "HK",
+        "is_indonesia": false,
+        "connected_operators": 2
+      },
+      {
+        "fac_id": 12590,
+        "fac_name": "BDx CGK1 - Jakarta City Center",
+        "city": "Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 2
+      },
+      {
+        "fac_id": 58,
+        "fac_name": "Digital Realty Frankfurt FRA1-27",
+        "city": "Frankfurt",
+        "country": "DE",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 226,
+        "fac_name": "Digital Realty Marseille MRS1/2/3/4",
+        "city": "Marseille",
+        "country": "FR",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 4974,
+        "fac_name": "Epsilon Global Hubs London",
+        "city": "London",
+        "country": "GB",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 8582,
+        "fac_name": "iTech Towers 2",
+        "city": "New Territories",
+        "country": "HK",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15413,
+        "fac_name": "neuCentrIX - Sepaku",
+        "city": "Balikpapan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14936,
+        "fac_name": "neuCentrIX - Balikpapan Batu Ampar",
+        "city": "Balikpapan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 9018,
+        "fac_name": "BD1",
+        "city": "Bandung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 12164,
+        "fac_name": "neuCentrIX - Batam",
+        "city": "Batam",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11141,
+        "fac_name": "XLSmart Cibitung (JNB2)",
+        "city": "Bekasi",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 9017,
+        "fac_name": "JB1",
+        "city": "Bintaro",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14937,
+        "fac_name": "neuCentrIX - Denpasar Kaliasem",
+        "city": "Denpasar",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14912,
+        "fac_name": "Digital Realty Bersama - CGK11",
+        "city": "East Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 8167,
+        "fac_name": "DCI Indonesia (JK1)",
+        "city": "Greater Jakarta, Bekasi, Cibitung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 8168,
+        "fac_name": "DCI Indonesia (JK2)",
+        "city": "Greater Jakarta, Bekasi, Cibitung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 12591,
+        "fac_name": "BDx CGK2 - TechnoPark",
+        "city": "Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14931,
+        "fac_name": "neuCentrIX - Meruya",
+        "city": "Jakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11144,
+        "fac_name": "neuCentrIX - Karet Tengsin",
+        "city": "Jakarta Pusat",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11837,
+        "fac_name": "EDGE1 (EG1) - Digital Edge JKT1 - Jakarta",
+        "city": "Jakarta Selatan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 2368,
+        "fac_name": "Cyber Data Center International Jakarta",
+        "city": "Jakarta Selatan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15408,
+        "fac_name": "neuCentriX - Jatinegara",
+        "city": "Jakarta Timur",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 9016,
+        "fac_name": "JC1",
+        "city": "Jakarta, Cibitung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 12593,
+        "fac_name": "BDx CGK4 - Jawa Barat JAH",
+        "city": "Jawa Barat",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14972,
+        "fac_name": "Hyperscale Data Center (HDC)",
+        "city": "Kabupaten Bekasi",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15405,
+        "fac_name": "neuCentrIX - Aceh",
+        "city": "Kota Banda Aceh",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 12641,
+        "fac_name": "XLSmart Bandung (BNB)",
+        "city": "Kota Bandung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11377,
+        "fac_name": "neuCentrIX - Bandung",
+        "city": "Kota Bandung",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 12634,
+        "fac_name": "XLSmart Bintaro (JNB1)",
+        "city": "Kota Tangerang Selatan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15415,
+        "fac_name": "neuCentrIX - Makassar Mattoangin",
+        "city": "Makassar",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15409,
+        "fac_name": "neuCentrIX - Malang",
+        "city": "Malang",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15414,
+        "fac_name": "neuCentrIX - Manado",
+        "city": "Manado",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14934,
+        "fac_name": "neuCentrIX - Medan",
+        "city": "Medan",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11910,
+        "fac_name": "XLSmart Pekanbaru (PNB)",
+        "city": "Pekanbaru",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11842,
+        "fac_name": "neuCentrIX - Pekanbaru",
+        "city": "Pekanbaru",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15412,
+        "fac_name": "neuCentrIX - Pontianak",
+        "city": "Pontianak",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 14876,
+        "fac_name": "neuCentrIX - Semarang",
+        "city": "Semarang",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 11145,
+        "fac_name": "neuCentrIX - Surabaya Gubeng",
+        "city": "Surabaya",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 7232,
+        "fac_name": "XLSmart Surabaya (SNB)",
+        "city": "Surabaya",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 15411,
+        "fac_name": "neuCentrIX - Surabaya Kebalen",
+        "city": "Surabaya",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 9019,
+        "fac_name": "SB1",
+        "city": "Surabaya",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 13422,
+        "fac_name": "neuCentrIX - Yogyakarta Kota Baru",
+        "city": "Yogyakarta",
+        "country": "ID",
+        "is_indonesia": true,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 1893,
+        "fac_name": "Equinix TY4 - Tokyo",
+        "city": "Tokyo",
+        "country": "JP",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 375,
+        "fac_name": "Equinix AM1/AM2 - Amsterdam, Luttenbergweg",
+        "city": "Amsterdam",
+        "country": "NL",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 10725,
+        "fac_name": "Equinix SG5 - Singapore",
+        "city": "Singapore",
+        "country": "SG",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 2260,
+        "fac_name": "Equinix SG3 - Singapore",
+        "city": "Singapore",
+        "country": "SG",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 4788,
+        "fac_name": "NeutraDC SNG-3",
+        "city": "Singapore",
+        "country": "SG",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 1,
+        "fac_name": "Equinix DC1-DC15,DC21-DC22 - Ashburn",
+        "city": "Ashburn",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 8,
+        "fac_name": "Equinix LA1 - Los Angeles",
+        "city": "Los Angeles",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 19,
+        "fac_name": "CoreSite - Los Angeles (LA1) One Wilshire",
+        "city": "Los Angeles",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 38,
+        "fac_name": "Equinix NY9 - New York, 111 8th Avenue",
+        "city": "New York",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 5,
+        "fac_name": "Equinix SV8 - Silicon Valley, Palo Alto",
+        "city": "Palo Alto",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      },
+      {
+        "fac_id": 436,
+        "fac_name": "Equinix SV3 - Silicon Valley, San Jose",
+        "city": "San Jose",
+        "country": "US",
+        "is_indonesia": false,
+        "connected_operators": 1
+      }
+    ],
+    "edges_operator_ixp": [
+      {
+        "asn": 7713,
+        "ix_id": 158,
+        "port_count": 2,
+        "total_speed_gbps": 600.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 24203,
+        "ix_id": 158,
+        "port_count": 1,
+        "total_speed_gbps": 400.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 429,
+        "port_count": 2,
+        "total_speed_gbps": 400.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 4,
+        "port_count": 1,
+        "total_speed_gbps": 300.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 31,
+        "port_count": 1,
+        "total_speed_gbps": 200.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 4761,
+        "ix_id": 909,
+        "port_count": 2,
+        "total_speed_gbps": 200.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 2476,
+        "port_count": 2,
+        "total_speed_gbps": 200.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 23693,
+        "ix_id": 2476,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 18004,
+        "ix_id": 2476,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 4761,
+        "ix_id": 158,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 23693,
+        "ix_id": 375,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 24203,
+        "ix_id": 909,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 3671,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 1449,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 64,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 125,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 142,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 42,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 3185,
+        "port_count": 1,
+        "total_speed_gbps": 100.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 18004,
+        "ix_id": 210,
+        "port_count": 1,
+        "total_speed_gbps": 50.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 699,
+        "port_count": 1,
+        "total_speed_gbps": 50.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 23693,
+        "ix_id": 1228,
+        "port_count": 1,
+        "total_speed_gbps": 40.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 23693,
+        "ix_id": 3170,
+        "port_count": 1,
+        "total_speed_gbps": 40.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 359,
+        "port_count": 1,
+        "total_speed_gbps": 30.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 7,
+        "port_count": 1,
+        "total_speed_gbps": 30.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 26,
+        "port_count": 1,
+        "total_speed_gbps": 30.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 210,
+        "port_count": 2,
+        "total_speed_gbps": 20.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 1,
+        "port_count": 1,
+        "total_speed_gbps": 20.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 4761,
+        "ix_id": 126,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 4761,
+        "ix_id": 7,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 13,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 95,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 909,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 63,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 14,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 250,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 24,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 1277,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 4761,
+        "ix_id": 26,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 126,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 481,
+        "port_count": 1,
+        "total_speed_gbps": 10.0,
+        "any_rs_peer": false
+      },
+      {
+        "asn": 7713,
+        "ix_id": 577,
+        "port_count": 1,
+        "total_speed_gbps": 5.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 255,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 50,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 18004,
+        "ix_id": 4163,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 100,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 3017,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 823,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 22,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 71,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 270,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 583,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      },
+      {
+        "asn": 7713,
+        "ix_id": 70,
+        "port_count": 1,
+        "total_speed_gbps": 1.0,
+        "any_rs_peer": true
+      }
+    ],
+    "edges_operator_facility": [
+      {
+        "asn": 4761,
+        "fac_id": 225,
+        "city": "Hong Kong",
+        "country": "HK"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 282,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 388,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 12590,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 12591,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 12592,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 4761,
+        "fac_id": 12593,
+        "city": "Jawa Barat",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 1,
+        "city": "Ashburn",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 5,
+        "city": "Palo Alto",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 8,
+        "city": "Los Angeles",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 19,
+        "city": "Los Angeles",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 38,
+        "city": "New York",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 58,
+        "city": "Frankfurt",
+        "country": "DE"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 225,
+        "city": "Hong Kong",
+        "country": "HK"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 226,
+        "city": "Marseille",
+        "country": "FR"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 282,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 375,
+        "city": "Amsterdam",
+        "country": "NL"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 388,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 436,
+        "city": "San Jose",
+        "country": "US"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 1893,
+        "city": "Tokyo",
+        "country": "JP"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 4024,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 4788,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 4974,
+        "city": "London",
+        "country": "GB"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 5657,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 5865,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 8167,
+        "city": "Greater Jakarta, Bekasi, Cibitung",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 8582,
+        "city": "New Territories",
+        "country": "HK"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 10725,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 11144,
+        "city": "Jakarta Pusat",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 11145,
+        "city": "Surabaya",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 11377,
+        "city": "Kota Bandung",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 11837,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 11842,
+        "city": "Pekanbaru",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 12164,
+        "city": "Batam",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 12590,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 12592,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 13422,
+        "city": "Yogyakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14876,
+        "city": "Semarang",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14912,
+        "city": "East Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14931,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14934,
+        "city": "Medan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14936,
+        "city": "Balikpapan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14937,
+        "city": "Denpasar",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 14972,
+        "city": "Kabupaten Bekasi",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15405,
+        "city": "Kota Banda Aceh",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15408,
+        "city": "Jakarta Timur",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15409,
+        "city": "Malang",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15411,
+        "city": "Surabaya",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15412,
+        "city": "Pontianak",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15413,
+        "city": "Balikpapan",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15414,
+        "city": "Manado",
+        "country": "ID"
+      },
+      {
+        "asn": 7713,
+        "fac_id": 15415,
+        "city": "Makassar",
+        "country": "ID"
+      },
+      {
+        "asn": 18004,
+        "fac_id": 4024,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 18004,
+        "fac_id": 5865,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 18004,
+        "fac_id": 12592,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 23693,
+        "fac_id": 2368,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 23693,
+        "fac_id": 4024,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 23693,
+        "fac_id": 5657,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 23693,
+        "fac_id": 5865,
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn": 23693,
+        "fac_id": 8168,
+        "city": "Greater Jakarta, Bekasi, Cibitung",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 282,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 388,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 2260,
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 4024,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 5657,
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 7232,
+        "city": "Surabaya",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 9016,
+        "city": "Jakarta, Cibitung",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 9017,
+        "city": "Bintaro",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 9018,
+        "city": "Bandung",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 9019,
+        "city": "Surabaya",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 11141,
+        "city": "Bekasi",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 11910,
+        "city": "Pekanbaru",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 12634,
+        "city": "Kota Tangerang Selatan",
+        "country": "ID"
+      },
+      {
+        "asn": 24203,
+        "fac_id": 12641,
+        "city": "Kota Bandung",
+        "country": "ID"
+      }
+    ],
+    "co_peering_paths": [
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "ix_id": 158,
+        "ix_name": "Equinix Singapore",
+        "capacity_a_gbps": 600.0,
+        "capacity_b_gbps": 400.0,
+        "combined_capacity_gbps": 1000.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "ix_id": 158,
+        "ix_name": "Equinix Singapore",
+        "capacity_a_gbps": 100.0,
+        "capacity_b_gbps": 600.0,
+        "combined_capacity_gbps": 700.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": true,
+        "ix_id": 158,
+        "ix_name": "Equinix Singapore",
+        "capacity_a_gbps": 100.0,
+        "capacity_b_gbps": 400.0,
+        "combined_capacity_gbps": 500.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": true,
+        "ix_id": 909,
+        "ix_name": "BBIX Singapore",
+        "capacity_a_gbps": 200.0,
+        "capacity_b_gbps": 100.0,
+        "combined_capacity_gbps": 300.0
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "ix_id": 2476,
+        "ix_name": "JKT-IX: Main",
+        "capacity_a_gbps": 200.0,
+        "capacity_b_gbps": 100.0,
+        "combined_capacity_gbps": 300.0
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": false,
+        "ix_id": 2476,
+        "ix_name": "JKT-IX: Main",
+        "capacity_a_gbps": 200.0,
+        "capacity_b_gbps": 100.0,
+        "combined_capacity_gbps": 300.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "ix_id": 909,
+        "ix_name": "BBIX Singapore",
+        "capacity_a_gbps": 200.0,
+        "capacity_b_gbps": 10.0,
+        "combined_capacity_gbps": 210.0
+      },
+      {
+        "asn_a": 18004,
+        "operator_a": "Smartfren",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "ix_id": 2476,
+        "ix_name": "JKT-IX: Main",
+        "capacity_a_gbps": 100.0,
+        "capacity_b_gbps": 100.0,
+        "combined_capacity_gbps": 200.0
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "ix_id": 909,
+        "ix_name": "BBIX Singapore",
+        "capacity_a_gbps": 10.0,
+        "capacity_b_gbps": 100.0,
+        "combined_capacity_gbps": 110.0
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": false,
+        "ix_id": 210,
+        "ix_name": "IIX-Jakarta",
+        "capacity_a_gbps": 20.0,
+        "capacity_b_gbps": 50.0,
+        "combined_capacity_gbps": 70.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "ix_id": 26,
+        "ix_name": "AMS-IX",
+        "capacity_a_gbps": 10.0,
+        "capacity_b_gbps": 30.0,
+        "combined_capacity_gbps": 40.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "ix_id": 7,
+        "ix_name": "Equinix Palo Alto",
+        "capacity_a_gbps": 10.0,
+        "capacity_b_gbps": 30.0,
+        "combined_capacity_gbps": 40.0
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "ix_id": 126,
+        "ix_name": "BBIX Tokyo",
+        "capacity_a_gbps": 10.0,
+        "capacity_b_gbps": 10.0,
+        "combined_capacity_gbps": 20.0
+      }
+    ],
+    "colocation_paths": [
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "fac_id": 225,
+        "fac_name": "MEGA-i (iAdvantage Hong Kong)",
+        "city": "Hong Kong",
+        "country": "HK"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "fac_id": 12590,
+        "fac_name": "BDx CGK1 - Jakarta City Center",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "fac_id": 12592,
+        "fac_name": "BDx CGK3 - Jakarta TBS",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": true,
+        "fac_id": 12592,
+        "fac_name": "BDx CGK3 - Jakarta TBS",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": false,
+        "fac_id": 12592,
+        "fac_name": "BDx CGK3 - Jakarta TBS",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 18004,
+        "operator_a": "Smartfren",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "fac_id": 5865,
+        "fac_name": "NTT Jakarta 2 Data Center (JKT2)",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "fac_id": 5865,
+        "fac_name": "NTT Jakarta 2 Data Center (JKT2)",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": false,
+        "fac_id": 5865,
+        "fac_name": "NTT Jakarta 2 Data Center (JKT2)",
+        "city": "Jakarta",
+        "country": "ID"
+      },
+      {
+        "asn_a": 18004,
+        "operator_a": "Smartfren",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 18004,
+        "operator_a": "Smartfren",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 18004,
+        "operator_b": "Smartfren",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 23693,
+        "operator_a": "Telkomsel",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 4024,
+        "fac_name": "Datacenter APJII-Cyber",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 23693,
+        "operator_b": "Telkomsel",
+        "is_ioh_involved": false,
+        "fac_id": 5657,
+        "fac_name": "IDC 3D",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 5657,
+        "fac_name": "IDC 3D",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 23693,
+        "operator_a": "Telkomsel",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 5657,
+        "fac_name": "IDC 3D",
+        "city": "Jakarta Selatan",
+        "country": "ID"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "fac_id": 282,
+        "fac_name": "Equinix SG1 - Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": true,
+        "fac_id": 282,
+        "fac_name": "Equinix SG1 - Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 282,
+        "fac_name": "Equinix SG1 - Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 7713,
+        "operator_b": "Telkom / IndiHome (TELIN)",
+        "is_ioh_involved": true,
+        "fac_id": 388,
+        "fac_name": "Global Switch Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn_a": 4761,
+        "operator_a": "Indosat",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": true,
+        "fac_id": 388,
+        "fac_name": "Global Switch Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      },
+      {
+        "asn_a": 7713,
+        "operator_a": "Telkom / IndiHome (TELIN)",
+        "asn_b": 24203,
+        "operator_b": "XLSmart (XL Axiata)",
+        "is_ioh_involved": false,
+        "fac_id": 388,
+        "fac_name": "Global Switch Singapore",
+        "city": "Singapore",
+        "country": "SG"
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "operator_type": "mobile_and_isp",
+      "info_traffic": "1-5Tbps",
+      "peeringdb_ix_count": 2,
+      "peeringdb_fac_count": 14,
+      "total_ix_capacity_gbps": 500.0,
+      "observed_v4_prefixes": 342,
+      "observed_v4_ips": 231424,
+      "observed_v6_prefixes": 293,
+      "v4_ris_visibility_pct": null,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 236.37,
+      "avg_7d_p90_latency_ms": 258.51,
+      "avg_7d_loss_pct": 4.18,
+      "avg_7d_latency_vs_id_ms": -0.36,
+      "avg_7d_bgp_prefixes": 572.94,
+      "latency_rank": 1,
+      "loss_rank": 1
+    },
+    {
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "operator_type": "mobile",
+      "info_traffic": null,
+      "peeringdb_ix_count": 0,
+      "peeringdb_fac_count": 0,
+      "total_ix_capacity_gbps": 0.0,
+      "observed_v4_prefixes": 11,
+      "observed_v4_ips": 2816,
+      "observed_v6_prefixes": 5,
+      "v4_ris_visibility_pct": 100.0,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 238.48,
+      "avg_7d_p90_latency_ms": 249.86,
+      "avg_7d_loss_pct": 37.98,
+      "avg_7d_latency_vs_id_ms": 1.73,
+      "avg_7d_bgp_prefixes": 10.01,
+      "latency_rank": 2,
+      "loss_rank": 5
+    },
+    {
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "operator_type": "mobile",
+      "info_traffic": "1-5Tbps",
+      "peeringdb_ix_count": 3,
+      "peeringdb_fac_count": 3,
+      "total_ix_capacity_gbps": 151.0,
+      "observed_v4_prefixes": 164,
+      "observed_v4_ips": 43520,
+      "observed_v6_prefixes": 35,
+      "v4_ris_visibility_pct": null,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 239.63,
+      "avg_7d_p90_latency_ms": 254.66,
+      "avg_7d_loss_pct": 8.51,
+      "avg_7d_latency_vs_id_ms": 2.89,
+      "avg_7d_bgp_prefixes": 146.61,
+      "latency_rank": 3,
+      "loss_rank": 2
+    },
+    {
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "operator_type": "fixed_and_transit",
+      "info_traffic": "10-20Tbps",
+      "peeringdb_ix_count": 39,
+      "peeringdb_fac_count": 45,
+      "total_ix_capacity_gbps": 2695.0,
+      "observed_v4_prefixes": 3573,
+      "observed_v4_ips": 7965696,
+      "observed_v6_prefixes": 407,
+      "v4_ris_visibility_pct": null,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 241.39,
+      "avg_7d_p90_latency_ms": 263.55,
+      "avg_7d_loss_pct": 36.4,
+      "avg_7d_latency_vs_id_ms": 4.65,
+      "avg_7d_bgp_prefixes": 16696.97,
+      "latency_rank": 4,
+      "loss_rank": 4
+    },
+    {
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "operator_type": "mobile",
+      "info_traffic": "10-20Tbps",
+      "peeringdb_ix_count": 4,
+      "peeringdb_fac_count": 5,
+      "total_ix_capacity_gbps": 280.0,
+      "observed_v4_prefixes": 489,
+      "observed_v4_ips": 2526976,
+      "observed_v6_prefixes": 239,
+      "v4_ris_visibility_pct": null,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 242.97,
+      "avg_7d_p90_latency_ms": 275.09,
+      "avg_7d_loss_pct": 86.71,
+      "avg_7d_latency_vs_id_ms": 6.23,
+      "avg_7d_bgp_prefixes": 6207.0,
+      "latency_rank": 5,
+      "loss_rank": 6
+    },
+    {
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "operator_type": "mobile_and_isp",
+      "info_traffic": "300-500Gbps",
+      "peeringdb_ix_count": 5,
+      "peeringdb_fac_count": 7,
+      "total_ix_capacity_gbps": 330.0,
+      "observed_v4_prefixes": 890,
+      "observed_v4_ips": 543744,
+      "observed_v6_prefixes": 162,
+      "v4_ris_visibility_pct": null,
+      "days_observed": 6,
+      "avg_7d_median_latency_ms": 243.01,
+      "avg_7d_p90_latency_ms": 265.04,
+      "avg_7d_loss_pct": 16.82,
+      "avg_7d_latency_vs_id_ms": 6.26,
+      "avg_7d_bgp_prefixes": 1386.66,
+      "latency_rank": 6,
+      "loss_rank": 3
+    }
+  ],
+  "daily_kpi": [
+    {
+      "signal_date": "2026-11-23",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.9,
+      "avg_p90_latency_ms": 262.57,
+      "avg_loss_pct": 16.25,
+      "max_loss_pct": 18.76,
+      "avg_latency_vs_id_ms": 2.07,
+      "avg_bgp_prefixes": 1386.0,
+      "min_bgp_prefixes": 1386.0,
+      "avg_active_slash24s": 271.07,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-11-23",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 239.85,
+      "avg_p90_latency_ms": 262.0,
+      "avg_loss_pct": 36.42,
+      "max_loss_pct": 37.09,
+      "avg_latency_vs_id_ms": 1.02,
+      "avg_bgp_prefixes": 16696.83,
+      "min_bgp_prefixes": 16689.0,
+      "avg_active_slash24s": 8280.76,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-11-23",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 278.87,
+      "avg_p90_latency_ms": 294.19,
+      "avg_loss_pct": 8.35,
+      "max_loss_pct": 13.88,
+      "avg_latency_vs_id_ms": 40.04,
+      "avg_bgp_prefixes": 140.54,
+      "min_bgp_prefixes": 138.0,
+      "avg_active_slash24s": 33.68,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-11-23",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.35,
+      "avg_p90_latency_ms": 272.53,
+      "avg_loss_pct": 86.7,
+      "max_loss_pct": 87.54,
+      "avg_latency_vs_id_ms": 1.52,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 134.32,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-11-23",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 235.99,
+      "avg_p90_latency_ms": 256.56,
+      "avg_loss_pct": 3.59,
+      "max_loss_pct": 8.69,
+      "avg_latency_vs_id_ms": -2.83,
+      "avg_bgp_prefixes": 573.05,
+      "min_bgp_prefixes": 572.0,
+      "avg_active_slash24s": 45.69,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-11-23",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 236.66,
+      "avg_p90_latency_ms": 246.44,
+      "avg_loss_pct": 37.68,
+      "max_loss_pct": 55.55,
+      "avg_latency_vs_id_ms": -2.17,
+      "avg_bgp_prefixes": 10.09,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.92,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 5
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.88,
+      "avg_p90_latency_ms": 263.84,
+      "avg_loss_pct": 16.24,
+      "max_loss_pct": 18.46,
+      "avg_latency_vs_id_ms": 5.51,
+      "avg_bgp_prefixes": 1386.0,
+      "min_bgp_prefixes": 1386.0,
+      "avg_active_slash24s": 271.08,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 239.96,
+      "avg_p90_latency_ms": 261.97,
+      "avg_loss_pct": 36.39,
+      "max_loss_pct": 36.91,
+      "avg_latency_vs_id_ms": 4.59,
+      "avg_bgp_prefixes": 16697.0,
+      "min_bgp_prefixes": 16697.0,
+      "avg_active_slash24s": 8285.2,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 232.29,
+      "avg_p90_latency_ms": 248.85,
+      "avg_loss_pct": 8.12,
+      "max_loss_pct": 16.21,
+      "avg_latency_vs_id_ms": -3.08,
+      "avg_bgp_prefixes": 142.45,
+      "min_bgp_prefixes": 142.0,
+      "avg_active_slash24s": 33.96,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.3,
+      "avg_p90_latency_ms": 272.42,
+      "avg_loss_pct": 86.68,
+      "max_loss_pct": 87.63,
+      "avg_latency_vs_id_ms": 4.93,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 134.22,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 235.52,
+      "avg_p90_latency_ms": 256.85,
+      "avg_loss_pct": 3.88,
+      "max_loss_pct": 8.88,
+      "avg_latency_vs_id_ms": 0.15,
+      "avg_bgp_prefixes": 573.0,
+      "min_bgp_prefixes": 573.0,
+      "avg_active_slash24s": 45.56,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-11-24",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 236.8,
+      "avg_p90_latency_ms": 247.22,
+      "avg_loss_pct": 37.34,
+      "max_loss_pct": 55.55,
+      "avg_latency_vs_id_ms": 1.43,
+      "avg_bgp_prefixes": 10.0,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.94,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 5
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 245.08,
+      "avg_p90_latency_ms": 266.31,
+      "avg_loss_pct": 16.29,
+      "max_loss_pct": 18.49,
+      "avg_latency_vs_id_ms": 9.69,
+      "avg_bgp_prefixes": 1386.0,
+      "min_bgp_prefixes": 1386.0,
+      "avg_active_slash24s": 270.02,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 239.97,
+      "avg_p90_latency_ms": 261.97,
+      "avg_loss_pct": 36.52,
+      "max_loss_pct": 37.3,
+      "avg_latency_vs_id_ms": 4.58,
+      "avg_bgp_prefixes": 16697.0,
+      "min_bgp_prefixes": 16697.0,
+      "avg_active_slash24s": 8269.22,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 231.49,
+      "avg_p90_latency_ms": 245.69,
+      "avg_loss_pct": 7.99,
+      "max_loss_pct": 13.51,
+      "avg_latency_vs_id_ms": -3.9,
+      "avg_bgp_prefixes": 146.59,
+      "min_bgp_prefixes": 143.0,
+      "avg_active_slash24s": 34.01,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.44,
+      "avg_p90_latency_ms": 273.04,
+      "avg_loss_pct": 86.68,
+      "max_loss_pct": 87.64,
+      "avg_latency_vs_id_ms": 5.05,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 134.28,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 236.2,
+      "avg_p90_latency_ms": 257.05,
+      "avg_loss_pct": 3.53,
+      "max_loss_pct": 8.69,
+      "avg_latency_vs_id_ms": 0.81,
+      "avg_bgp_prefixes": 572.99,
+      "min_bgp_prefixes": 572.0,
+      "avg_active_slash24s": 45.71,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-11-25",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.78,
+      "avg_p90_latency_ms": 248.63,
+      "avg_loss_pct": 37.3,
+      "max_loss_pct": 55.55,
+      "avg_latency_vs_id_ms": 5.39,
+      "avg_bgp_prefixes": 10.0,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.92,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 5
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 243.97,
+      "avg_p90_latency_ms": 264.86,
+      "avg_loss_pct": 16.72,
+      "max_loss_pct": 18.82,
+      "avg_latency_vs_id_ms": 8.92,
+      "avg_bgp_prefixes": 1386.0,
+      "min_bgp_prefixes": 1386.0,
+      "avg_active_slash24s": 269.04,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 239.85,
+      "avg_p90_latency_ms": 262.04,
+      "avg_loss_pct": 36.63,
+      "max_loss_pct": 37.1,
+      "avg_latency_vs_id_ms": 4.79,
+      "avg_bgp_prefixes": 16697.0,
+      "min_bgp_prefixes": 16697.0,
+      "avg_active_slash24s": 8257.44,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 231.5,
+      "avg_p90_latency_ms": 245.24,
+      "avg_loss_pct": 7.8,
+      "max_loss_pct": 13.51,
+      "avg_latency_vs_id_ms": -3.56,
+      "avg_bgp_prefixes": 149.0,
+      "min_bgp_prefixes": 149.0,
+      "avg_active_slash24s": 34.1,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 240.51,
+      "avg_p90_latency_ms": 275.18,
+      "avg_loss_pct": 86.71,
+      "max_loss_pct": 87.62,
+      "avg_latency_vs_id_ms": 5.46,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 134.11,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 235.78,
+      "avg_p90_latency_ms": 257.35,
+      "avg_loss_pct": 3.77,
+      "max_loss_pct": 8.69,
+      "avg_latency_vs_id_ms": 0.72,
+      "avg_bgp_prefixes": 573.0,
+      "min_bgp_prefixes": 573.0,
+      "avg_active_slash24s": 45.61,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-11-26",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 239.29,
+      "avg_p90_latency_ms": 251.47,
+      "avg_loss_pct": 37.8,
+      "max_loss_pct": 55.55,
+      "avg_latency_vs_id_ms": 4.24,
+      "avg_bgp_prefixes": 10.0,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.9,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 5
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 243.18,
+      "avg_p90_latency_ms": 265.81,
+      "avg_loss_pct": 17.63,
+      "max_loss_pct": 23.0,
+      "avg_latency_vs_id_ms": 5.88,
+      "avg_bgp_prefixes": 1387.97,
+      "min_bgp_prefixes": 1386.0,
+      "avg_active_slash24s": 264.92,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 243.78,
+      "avg_p90_latency_ms": 266.87,
+      "avg_loss_pct": 36.18,
+      "max_loss_pct": 36.95,
+      "avg_latency_vs_id_ms": 6.48,
+      "avg_bgp_prefixes": 16697.0,
+      "min_bgp_prefixes": 16697.0,
+      "avg_active_slash24s": 8309.23,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 231.59,
+      "avg_p90_latency_ms": 245.51,
+      "avg_loss_pct": 8.86,
+      "max_loss_pct": 18.91,
+      "avg_latency_vs_id_ms": -5.71,
+      "avg_bgp_prefixes": 151.33,
+      "min_bgp_prefixes": 149.0,
+      "avg_active_slash24s": 34.08,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 247.89,
+      "avg_p90_latency_ms": 279.02,
+      "avg_loss_pct": 86.69,
+      "max_loss_pct": 88.52,
+      "avg_latency_vs_id_ms": 10.59,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 133.97,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 237.43,
+      "avg_p90_latency_ms": 259.87,
+      "avg_loss_pct": 3.91,
+      "max_loss_pct": 8.69,
+      "avg_latency_vs_id_ms": 0.13,
+      "avg_bgp_prefixes": 572.98,
+      "min_bgp_prefixes": 572.0,
+      "avg_active_slash24s": 45.55,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-11-30",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 238.4,
+      "avg_p90_latency_ms": 248.45,
+      "avg_loss_pct": 38.39,
+      "max_loss_pct": 55.55,
+      "avg_latency_vs_id_ms": 1.1,
+      "avg_bgp_prefixes": 10.0,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.84,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 5
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 4761,
+      "operator_name": "Indosat",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 244.03,
+      "avg_p90_latency_ms": 266.83,
+      "avg_loss_pct": 17.79,
+      "max_loss_pct": 35.76,
+      "avg_latency_vs_id_ms": 5.5,
+      "avg_bgp_prefixes": 1388.0,
+      "min_bgp_prefixes": 1388.0,
+      "avg_active_slash24s": 264.68,
+      "latency_rank_daily": 4,
+      "loss_rank_daily": 3
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 7713,
+      "operator_name": "Telkom / IndiHome (TELIN)",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 244.94,
+      "avg_p90_latency_ms": 266.43,
+      "avg_loss_pct": 36.24,
+      "max_loss_pct": 45.69,
+      "avg_latency_vs_id_ms": 6.41,
+      "avg_bgp_prefixes": 16697.0,
+      "min_bgp_prefixes": 16697.0,
+      "avg_active_slash24s": 8315.44,
+      "latency_rank_daily": 5,
+      "loss_rank_daily": 4
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 18004,
+      "operator_name": "Smartfren",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 232.07,
+      "avg_p90_latency_ms": 248.47,
+      "avg_loss_pct": 9.94,
+      "max_loss_pct": 39.39,
+      "avg_latency_vs_id_ms": -6.46,
+      "avg_bgp_prefixes": 149.75,
+      "min_bgp_prefixes": 149.0,
+      "avg_active_slash24s": 33.81,
+      "latency_rank_daily": 1,
+      "loss_rank_daily": 2
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 23693,
+      "operator_name": "Telkomsel",
+      "operator_group": "Telkom Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 248.35,
+      "avg_p90_latency_ms": 278.33,
+      "avg_loss_pct": 86.78,
+      "max_loss_pct": 88.95,
+      "avg_latency_vs_id_ms": 9.82,
+      "avg_bgp_prefixes": 6207.0,
+      "min_bgp_prefixes": 6207.0,
+      "avg_active_slash24s": 133.24,
+      "latency_rank_daily": 6,
+      "loss_rank_daily": 6
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 24203,
+      "operator_name": "XLSmart (XL Axiata)",
+      "operator_group": "XLSmart Group",
+      "is_ioh_group": false,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 237.31,
+      "avg_p90_latency_ms": 263.37,
+      "avg_loss_pct": 6.4,
+      "max_loss_pct": 100.0,
+      "avg_latency_vs_id_ms": -1.16,
+      "avg_bgp_prefixes": 572.63,
+      "min_bgp_prefixes": 572.0,
+      "avg_active_slash24s": 44.69,
+      "latency_rank_daily": 2,
+      "loss_rank_daily": 1
+    },
+    {
+      "signal_date": "2026-12-01",
+      "asn": 45727,
+      "operator_name": "Tri (Hutchison 3)",
+      "operator_group": "Indosat Ooredoo Hutchison",
+      "is_ioh_group": true,
+      "probe_intervals": 144,
+      "avg_median_latency_ms": 238.93,
+      "avg_p90_latency_ms": 256.96,
+      "avg_loss_pct": 39.37,
+      "max_loss_pct": 77.77,
+      "avg_latency_vs_id_ms": 0.4,
+      "avg_bgp_prefixes": 10.0,
+      "min_bgp_prefixes": 10.0,
+      "avg_active_slash24s": 9.7,
+      "latency_rank_daily": 3,
+      "loss_rank_daily": 5
+    }
+  ],
+  "ookla_regional": [
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Java",
+      "network_type": "fixed",
+      "tile_count": 139488,
+      "total_tests": 4463747,
+      "total_devices": 1226550,
+      "weighted_download_mbps": 80.76,
+      "weighted_upload_mbps": 65.3,
+      "weighted_latency_ms": 10.84,
+      "p50_download_mbps": 33.76,
+      "p90_download_mbps": 116.11
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Sumatra",
+      "network_type": "fixed",
+      "tile_count": 56360,
+      "total_tests": 905908,
+      "total_devices": 244010,
+      "weighted_download_mbps": 77.92,
+      "weighted_upload_mbps": 62.76,
+      "weighted_latency_ms": 19.02,
+      "p50_download_mbps": 27.09,
+      "p90_download_mbps": 126.13
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Kalimantan",
+      "network_type": "fixed",
+      "tile_count": 25918,
+      "total_tests": 419394,
+      "total_devices": 99919,
+      "weighted_download_mbps": 80.19,
+      "weighted_upload_mbps": 53.66,
+      "weighted_latency_ms": 25.0,
+      "p50_download_mbps": 36.44,
+      "p90_download_mbps": 143.37
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Bali & Nusa Tenggara",
+      "network_type": "fixed",
+      "tile_count": 12547,
+      "total_tests": 366220,
+      "total_devices": 102626,
+      "weighted_download_mbps": 102.8,
+      "weighted_upload_mbps": 83.26,
+      "weighted_latency_ms": 18.92,
+      "p50_download_mbps": 48.71,
+      "p90_download_mbps": 151.33
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Sulawesi",
+      "network_type": "fixed",
+      "tile_count": 18720,
+      "total_tests": 318839,
+      "total_devices": 74058,
+      "weighted_download_mbps": 85.74,
+      "weighted_upload_mbps": 57.19,
+      "weighted_latency_ms": 26.9,
+      "p50_download_mbps": 35.62,
+      "p90_download_mbps": 153.2
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Maluku & Papua",
+      "network_type": "fixed",
+      "tile_count": 5644,
+      "total_tests": 87126,
+      "total_devices": 14937,
+      "weighted_download_mbps": 61.57,
+      "weighted_upload_mbps": 22.32,
+      "weighted_latency_ms": 46.1,
+      "p50_download_mbps": 41.48,
+      "p90_download_mbps": 132.79
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Java",
+      "network_type": "mobile",
+      "tile_count": 90471,
+      "total_tests": 1477700,
+      "total_devices": 547697,
+      "weighted_download_mbps": 87.8,
+      "weighted_upload_mbps": 27.1,
+      "weighted_latency_ms": 21.47,
+      "p50_download_mbps": 58.09,
+      "p90_download_mbps": 142.75
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Sumatra",
+      "network_type": "mobile",
+      "tile_count": 43329,
+      "total_tests": 350877,
+      "total_devices": 123402,
+      "weighted_download_mbps": 62.58,
+      "weighted_upload_mbps": 21.73,
+      "weighted_latency_ms": 25.39,
+      "p50_download_mbps": 40.16,
+      "p90_download_mbps": 105.98
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Sulawesi",
+      "network_type": "mobile",
+      "tile_count": 15418,
+      "total_tests": 202248,
+      "total_devices": 48279,
+      "weighted_download_mbps": 63.46,
+      "weighted_upload_mbps": 23.53,
+      "weighted_latency_ms": 30.79,
+      "p50_download_mbps": 44.97,
+      "p90_download_mbps": 118.31
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Kalimantan",
+      "network_type": "mobile",
+      "tile_count": 19206,
+      "total_tests": 164651,
+      "total_devices": 57723,
+      "weighted_download_mbps": 64.41,
+      "weighted_upload_mbps": 21.66,
+      "weighted_latency_ms": 33.1,
+      "p50_download_mbps": 38.21,
+      "p90_download_mbps": 108.73
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Bali & Nusa Tenggara",
+      "network_type": "mobile",
+      "tile_count": 10185,
+      "total_tests": 120919,
+      "total_devices": 39370,
+      "weighted_download_mbps": 86.6,
+      "weighted_upload_mbps": 28.16,
+      "weighted_latency_ms": 32.26,
+      "p50_download_mbps": 47.4,
+      "p90_download_mbps": 128.67
+    },
+    {
+      "quarter_date": "2026-07-01",
+      "region_group": "Maluku & Papua",
+      "network_type": "mobile",
+      "tile_count": 6215,
+      "total_tests": 54128,
+      "total_devices": 14369,
+      "weighted_download_mbps": 48.45,
+      "weighted_upload_mbps": 20.55,
+      "weighted_latency_ms": 91.52,
+      "p50_download_mbps": 28.13,
+      "p90_download_mbps": 99.34
+    }
+  ]
+}

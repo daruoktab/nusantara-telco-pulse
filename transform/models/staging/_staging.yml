@@ -21,6 +21,14 @@ models:
       - name: speed_gbps
         tests: [not_null]
 
+  - name: stg_facilities
+    description: "Latest PeeringDB physical data center facility presence for Indonesian telco ASNs."
+    columns:
+      - name: asn
+        tests: [not_null]
+      - name: fac_id
+        tests: [not_null]
+
   - name: stg_ioda_signals
     description: "Deduplicated IODA scalar time-series signals (BGP prefixes, active /24s, Merit-NT)."
     columns:

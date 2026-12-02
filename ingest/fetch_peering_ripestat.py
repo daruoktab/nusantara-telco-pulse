@@ -69,6 +69,12 @@ def fetch_peering_ripestat(snapshot_date: date, out_root: Path) -> dict:
     with httpx.Client(timeout=20.0, headers={"User-Agent": USER_AGENT}) as client:
         net_payload = _get_json(client, f"{PEERINGDB_BASE}/net?asn__in={asn_csv}")
         ix_payload = _get_json(client, f"{PEERINGDB_BASE}/netixlan?asn__in={asn_csv}")
+        net_ids = ",".join(str(item["id"]) for item in net_payload.get("data", []))
+        fac_payload = (
+            _get_json(client, f"{PEERINGDB_BASE}/netfac?net_id__in={net_ids}")
+            if net_ids
+            else {"data": []}
+        )
 
         network_rows = [
             {
@@ -100,6 +106,22 @@ def fetch_peering_ripestat(snapshot_date: date, out_root: Path) -> dict:
                 "snapshot_date": snap_str,
             }
             for item in ix_payload.get("data", [])
+        ]
+
+        allowed_asns = set(OPERATOR_ASNS)
+        facility_rows = [
+            {
+                "asn": int(item["local_asn"]),
+                "fac_id": int(item["fac_id"]),
+                "fac_name": item.get("name"),
+                "city": item.get("city") or None,
+                "country": item.get("country") or None,
+                "snapshot_date": snap_str,
+            }
+            for item in fac_payload.get("data", [])
+            if item.get("local_asn") is not None
+            and item.get("fac_id") is not None
+            and int(item["local_asn"]) in allowed_asns
         ]
 
         ripestat_rows: list[dict] = []
@@ -163,6 +185,7 @@ def fetch_peering_ripestat(snapshot_date: date, out_root: Path) -> dict:
     day_dir = out_root / snapshot_date.strftime("%Y/%m/%d")
     _write_jsonl(day_dir / "networks.jsonl", network_rows)
     _write_jsonl(day_dir / "ix_links.jsonl", ix_rows)
+    _write_jsonl(day_dir / "facilities.jsonl", facility_rows)
     _write_jsonl(day_dir / "ripestat_routing.jsonl", ripestat_rows)
 
     metadata = {
@@ -170,6 +193,7 @@ def fetch_peering_ripestat(snapshot_date: date, out_root: Path) -> dict:
         "snapshot_date": snap_str,
         "networks_rows": len(network_rows),
         "ix_links_rows": len(ix_rows),
+        "facilities_rows": len(facility_rows),
         "ripestat_rows": len(ripestat_rows),
         "fetched_at_utc": datetime.now(tz=timezone.utc).isoformat(),
     }
@@ -196,7 +220,8 @@ def main(argv: list[str] | None = None) -> int:
     meta = fetch_peering_ripestat(args.date, args.out)
     print(
         f"[PEERING/RIPESTAT] {meta['snapshot_date']}: {meta['networks_rows']} networks, "
-        f"{meta['ix_links_rows']} IX links, {meta['ripestat_rows']} RIPEstat rows"
+        f"{meta['ix_links_rows']} IX links, {meta['facilities_rows']} facilities, "
+        f"{meta['ripestat_rows']} RIPEstat rows"
     )
     return 0
 

@@ -61,6 +61,12 @@ def publish_run_log(
     ookla_tiles, b6 = _scalar_count(
         client, f"SELECT COUNT(*) FROM `{project}.telco_pulse_marts.fct_ookla_indonesia`"
     )
+    co_peering_rows, b7 = _scalar_count(
+        client, f"SELECT COUNT(*) FROM `{project}.telco_pulse_marts.mart_graph_co_peering`"
+    )
+    colocation_rows, b8 = _scalar_count(
+        client, f"SELECT COUNT(*) FROM `{project}.telco_pulse_marts.mart_graph_colocation`"
+    )
 
     payload = {
         "pipeline": "nusantara-telco-pulse",
@@ -76,9 +82,11 @@ def publish_run_log(
             "agg_operator_daily_kpi_for_date": daily_kpis,
             "mart_ioh_competitive_benchmark": benchmark_rows,
             "fct_ookla_indonesia": ookla_tiles,
+            "mart_graph_co_peering": co_peering_rows,
+            "mart_graph_colocation": colocation_rows,
         },
         "finops": {
-            "audit_query_bytes_processed": b1 + b2 + b3 + b4 + b5 + b6,
+            "audit_query_bytes_processed": b1 + b2 + b3 + b4 + b5 + b6 + b7 + b8,
         },
     }
 
