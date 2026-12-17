@@ -1147,6 +1147,22 @@
         <a class="btn" href="https://github.com/daruoktab/nusantara-telco-pulse" target="_blank" rel="noopener" data-i18n="cta_github">View GitHub Repository</a>
       </div>
       <div class="insights-grid" id="insights-grid"></div>
+
+      <details class="deep-dive" id="glossary-box" style="margin-top:18px">
+        <summary class="deep-dive-summary">
+          <div class="deep-dive-title-wrap">
+            <span class="deep-dive-title" data-i18n="glossary_title">Quick Guide: Data Sources &amp; Terms Explained</span>
+            <span class="deep-dive-sub" data-i18n="glossary_sub">Plain-language definitions of ASN, IXP, Co-Peering, RTT, BGP, and the 4 public data sources.</span>
+          </div>
+          <span class="deep-dive-chevron">
+            <span data-i18n="glossary_toggle">Read Guide</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="deep-dive-body" style="padding:18px 20px; background:var(--bg-card)">
+          <div class="method-grid" id="glossary-grid" style="margin-top:0"></div>
+        </div>
+      </details>
     </header>
 
     <!-- Section 1: Regional Broadband -->
@@ -1377,6 +1393,23 @@
         hero_subtitle: 'An independent public data observatory tracking Indonesia\'s fixed and mobile broadband speeds, network interconnection hubs, and international routing reliability across six major telecom operators.',
         cta_dbt: 'Explore Interactive dbt Lineage Docs',
         cta_github: 'View GitHub Repository',
+        glossary_title: 'Quick Guide: Data Sources & Terms Explained',
+        glossary_sub: 'Plain-language definitions of ASN, IXP, Co-Peering, RTT, BGP, and the 4 public data sources.',
+        glossary_toggle: 'Read Guide',
+        glossary_items: [
+          {
+            title: '4 Free Public Data Sources (Zero Synthetic Data)',
+            desc: 'Ookla Open Data (AWS S3 speedtests), PeeringDB (IXP & data center directory), CAIDA IODA (global internet ping & outage monitor), and RIPEstat (global IP address & routing registry).'
+          },
+          {
+            title: 'Telco Terms: ASN, IXP, RTT, Probe Loss & BGP',
+            desc: 'ASN = network ID per operator (e.g., Indosat AS4761). IXP = traffic exchange point (Co-Peering = 2 operators at the same IXP; Co-Location = same data center). RTT/Latency = response time (domestic Ookla ~11–92 ms vs overseas IODA ~236–243 ms). Probe Loss = unanswered ICMP pings (often firewalls, not call drops). BGP Prefixes = IP blocks announced globally.'
+          },
+          {
+            title: 'Data Eng Terms: DuckDB Pushdown, Partitioning & ISO GQL',
+            desc: 'DuckDB Pushdown = filtering only Indonesia tiles directly from global AWS S3 Parquet files. Partitioning ($YYYYMMDD) = overwriting only 1 day at a time in BigQuery so reruns never duplicate data. ISO GQL = BigQuery\'s built-in graph query language (no separate Neo4j needed).'
+          }
+        ],
         insight1_kicker: 'Regional Broadband Divide',
         insight2_kicker: 'Shared Interconnection Hubs',
         insight3_kicker: 'Global Reachability & Peering',
@@ -1520,152 +1553,169 @@
         no: 'No'
       },
       id: {
-        nav_broadband: 'Broadband',
-        nav_interconnection: 'Interkoneksi',
-        nav_operators: 'Operator',
-        nav_architecture: 'Arsitektur',
+        nav_broadband: 'Kecepatan',
+        nav_interconnection: 'Peta Koneksi',
+        nav_operators: '6 Operator',
+        nav_architecture: 'Cara Kerja',
         nav_dbt: 'Dokumentasi dbt',
         hero_eyebrow: 'Observatorium Internet & Telekomunikasi Indonesia',
-        hero_subtitle: 'Observatorium data publik independen yang memantau kecepatan broadband tetap dan seluler di Indonesia, titik interkoneksi jaringan, serta keandalan perutean internasional pada enam operator telekomunikasi utama.',
-        cta_dbt: 'Buka Lineage & Dokumentasi dbt',
-        cta_github: 'Lihat Repositori GitHub',
-        insight1_kicker: 'Kesenjangan Broadband Regional',
-        insight2_kicker: 'Titik Interkoneksi Bersama',
-        insight3_kicker: 'Jangkauan & Peering Global',
-        s1_kicker: 'Bagian 01 · Kinerja Regional',
-        s1_title: 'Kecepatan Broadband Regional Indonesia',
-        s1_desc: 'Seberapa cepat internet sehari-hari di berbagai kepulauan Indonesia? Diagregasi dari 443.501 tile Ookla Open Data Q3 2026 (2026-07-01), dibobot berdasarkan jumlah pengujian jaringan tetap (fixed) dan seluler (mobile).',
-        s1_stat_tiles: 'Tile Peta Ookla',
-        s1_stat_tests: 'Pengujian Speedtest',
-        s1_stat_fastest: 'Wilayah Fixed Tercepat',
-        s1_stat_gap: 'Selisih Latensi Barat–Timur',
-        s1_chart1_title: 'Kecepatan Unduh Tertimbang per Wilayah (Mbps)',
-        s1_chart1_sub: 'Semakin tinggi semakin cepat. Membandingkan jaringan broadband tetap vs. seluler.',
-        s1_chart2_title: 'Latensi Jaringan Tertimbang per Wilayah (ms)',
-        s1_chart2_sub: 'Semakin rendah semakin responsif. Server Speedtest domestik mengukur jeda jalur lokal.',
-        s1_th_type: 'Jaringan',
+        hero_subtitle: 'Dashboard data publik asli (bukan data buatan) yang memantau kecepatan internet WiFi & HP di Indonesia, peta koneksi antar operator, dan kestabilan jaringan 6 operator besar termasuk Indosat dan Tri.',
+        cta_dbt: 'Buka Alur Tabel (dbt Docs)',
+        cta_github: 'Lihat Kode di GitHub',
+        glossary_title: 'Panduan Singkat: Sumber Data & Arti Istilah Teknis',
+        glossary_sub: 'Penjelasan simpel untuk 4 sumber data publik, ASN, IXP, Co-Peering, RTT/Ping, BGP, dan cara kerja pipeline.',
+        glossary_toggle: 'Buka Kamus',
+        glossary_items: [
+          {
+            title: '4 Sumber Data Publik Asli (Gratis)',
+            desc: 'Ookla Open Data (file Speedtest di AWS S3), PeeringDB (daftar titik tukar jaringan & data center), CAIDA IODA (pemantau ping & gangguan dari luar negeri), dan RIPEstat (catatan blok alamat IP global).'
+          },
+          {
+            title: 'Istilah Jaringan: ASN, IXP, Ping/RTT, Probe Loss & BGP',
+            desc: 'ASN = nomor identitas jaringan operator (misal Indosat AS4761). IXP = titik tukar trafik (Co-Peering = 2 operator ketemu di IXP sama; Ko-Lokasi = gedung data center sama). RTT/Ping = waktu respons (lokal Ookla ~11–92 ms vs luar negeri IODA ~236–243 ms). Probe Loss = ping teknis tak dibalas (sering karena firewall, bukan telepon putus). Blok BGP = alamat IP global.'
+          },
+          {
+            title: 'Istilah Data Eng: DuckDB Pushdown, Partisi & ISO GQL',
+            desc: 'DuckDB Pushdown = menyaring data Indonesia langsung dari file Parquet dunia di AWS S3 tanpa download semuanya. Partisi ($YYYYMMDD) = menimpa data per 1 tanggal di BigQuery agar aman dijalankan ulang (tidak dobel). Property Graph (ISO GQL) = bikin graf koneksi langsung di BigQuery tanpa Neo4j.'
+          }
+        ],
+        insight1_kicker: 'Kesenjangan Kecepatan Barat–Timur',
+        insight2_kicker: 'Titik Kumpul Jaringan Utama',
+        insight3_kicker: 'Jangkauan Global & Skala IP',
+        s1_kicker: 'Bagian 01 · Kecepatan Internet per Pulau',
+        s1_title: 'Kecepatan Internet Regional Indonesia',
+        s1_desc: 'Sumber: Ookla Open Data di AWS S3 (Q3 2026 — 443.501 kotak peta ~610m). Kecepatan dihitung rata-rata berbobot sesuai jumlah tes agar daerah sepi tidak menggeser angka, membandingkan WiFi rumah (Fixed) vs HP (Mobile).',
+        s1_stat_tiles: 'Kotak Peta Ookla',
+        s1_stat_tests: 'Total Tes Speedtest',
+        s1_stat_fastest: 'WiFi (Fixed) Tercepat',
+        s1_stat_gap: 'Beda Ping Barat–Timur',
+        s1_chart1_title: 'Rata-rata Kecepatan Download per Pulau (Mbps)',
+        s1_chart1_sub: 'Makin tinggi makin cepat. Membandingkan WiFi rumah (Fixed) vs jaringan HP (Mobile).',
+        s1_chart2_title: 'Rata-rata Ping / Latensi per Pulau (ms)',
+        s1_chart2_sub: 'Makin kecil makin responsif. Diukur ke server Speedtest di dalam Indonesia.',
+        s1_th_type: 'Tipe',
         s1_th_region: 'Wilayah',
-        s1_th_tiles: 'Tile',
-        s1_th_tests: 'Pengujian',
+        s1_th_tiles: 'Kotak Peta',
+        s1_th_tests: 'Jumlah Tes',
         s1_th_devices: 'Perangkat',
-        s1_th_dl: 'Unduh Tertimbang (Mbps)',
-        s1_th_ul: 'Unggah Tertimbang (Mbps)',
-        s1_th_lat: 'Latensi (ms)',
-        s1_th_p90: 'p90 Unduh (Mbps)',
-        type_fixed: 'Tetap (Fixed)',
-        type_mobile: 'Seluler (Mobile)',
-        s2_kicker: 'Bagian 02 · Topologi Fisik & Peering',
-        s2_title: 'Bagaimana Jaringan Telekomunikasi Indonesia Saling Terhubung',
-        s2_desc: 'Jelajahi titik pertukaran trafik antar enam operator telekomunikasi utama di Internet Exchange Point (IXP) dan fasilitas pusat data bersama. Tampilan awal difilter ke hub bersama (2+ operator) agar mudah dibaca.',
-        filter_shared: 'Hub Bersama',
-        filter_id_fac: 'Pusat Data Indonesia',
-        filter_all: 'Semua 108 Node',
-        fit_view: 'Reset / Paskan Tampilan',
+        s1_th_dl: 'Download (Mbps)',
+        s1_th_ul: 'Upload (Mbps)',
+        s1_th_lat: 'Ping (ms)',
+        s1_th_p90: 'p90 Download (Mbps)',
+        type_fixed: 'WiFi / Fixed',
+        type_mobile: 'HP / Mobile',
+        s2_kicker: 'Bagian 02 · Peta Koneksi Antar Operator',
+        s2_title: 'Di Mana Operator Indonesia Saling Terhubung',
+        s2_desc: 'Sumber: PeeringDB API. Peta ini menunjukkan di mana 6 operator saling bertukar trafik (IXP / titik tukar jaringan) dan menaruh server di gedung data center yang sama. Awalnya ditampilkan titik bersama (2+ operator) agar rapi.',
+        filter_shared: 'Titik Bersama',
+        filter_id_fac: 'Data Center Indonesia',
+        filter_all: 'Semua 108 Titik',
+        fit_view: 'Reset Tampilan',
         legend_op: 'Operator (ASN)',
-        legend_ixp: 'Internet Exchange (IXP)',
-        legend_fac: 'Fasilitas Pusat Data',
-        insp_title: 'Inspektur Node',
-        insp_hint: 'Klik node Operator, IXP, atau Pusat Data pada grafik untuk melihat atribut lengkap dan koneksi langsungnya.',
-        insp_showing: 'Tampilan aktif',
-        insp_nodes: 'node',
+        legend_ixp: 'Titik Tukar (IXP)',
+        legend_fac: 'Gedung Data Center',
+        insp_title: 'Detail Titik (Klik di Peta)',
+        insp_hint: 'Klik salah satu titik Operator, IXP, atau Data Center di peta untuk melihat detail dan daftar koneksinya.',
+        insp_showing: 'Sedang tampil',
+        insp_nodes: 'titik',
         insp_edges: 'koneksi',
-        insp_neighbors: 'Koneksi Langsung',
-        insp_none: 'Tidak ada tautan langsung pada tampilan ini.',
+        insp_neighbors: 'Terhubung Langsung ke',
+        insp_none: 'Tidak ada koneksi langsung pada filter ini.',
         kind_operator: 'Operator Telekomunikasi',
-        kind_ixp: 'Internet Exchange (IXP)',
-        kind_facility: 'Fasilitas Pusat Data',
-        s2_table1_title: 'Jalur Co-Peering IXP Bersama',
-        s2_table2_title: 'Jalur Ko-Lokasi Pusat Data Bersama',
-        show_all_coloc: 'Tampilkan semua 23 jalur',
-        show_top_coloc: 'Tampilkan 10 teratas',
+        kind_ixp: 'Titik Tukar Jaringan (IXP)',
+        kind_facility: 'Gedung Data Center',
+        s2_table1_title: 'Operator yang Ketemu di IXP yang Sama (Co-Peering)',
+        s2_table2_title: 'Operator di Gedung Data Center yang Sama (Ko-Lokasi)',
+        show_all_coloc: 'Lihat semua 23 jalur',
+        show_top_coloc: 'Lihat 10 teratas',
         th_op_a: 'Operator A',
         th_op_b: 'Operator B',
-        th_shared_ixp: 'IXP Bersama',
-        th_combined_cap: 'Kapasitas Gabungan (Gbps)',
-        th_facility: 'Fasilitas Pusat Data',
+        th_shared_ixp: 'Nama IXP Bersama',
+        th_combined_cap: 'Total Kapasitas (Gbps)',
+        th_facility: 'Gedung Data Center',
         th_location: 'Kota / Negara',
-        s3_kicker: 'Bagian 03 · Kartu Skor Operator',
-        s3_title: 'Jangkauan Operator Nasional & Jejak Peering',
-        s3_desc: 'Tolok ukur objektif enam jaringan telekomunikasi Indonesia dikelompokkan berdasarkan grup korporasi, memadukan probe aktif /24 IODA (6 hari UTC: 2026-11-23 hingga 2026-12-01), data PeeringDB, dan visibilitas BGP RIPEstat.',
-        s3_callout_title: 'Cara membaca metrik ini',
-        s3_callout_body: 'Probe aktif global mencatat round-trip time (RTT) ~236–243 ms karena IODA mengirim ping ke jaringan /24 Indonesia dari titik pantau internasional melintasi kabel laut, sedangkan Speedtest Ookla domestik mengukur ~11–92 ms ke server di dalam Indonesia. Persentase probe loss mencerminkan responsivitas ICMP aktif (termasuk penyaringan firewall atau pembatasan CGNAT), bukan tingkat putusnya panggilan pengguna.',
-        s3_chart1_title: 'Latensi Probe Global (ms) & Probe Loss (%)',
-        s3_chart1_sub: 'Rata-rata median RTT 6 hari dari titik global (kiri) vs. kehilangan paket probe ICMP (kanan).',
-        s3_chart2_title: 'Tren Harian Median RTT Global (UTC)',
-        s3_chart2_sub: 'Rata-rata latensi median probe harian selama enam hari UTC teramati.',
+        s3_kicker: 'Bagian 03 · Perbandingan 6 Operator',
+        s3_title: 'Kestabilan Jaringan & Skala Koneksi 6 Operator',
+        s3_desc: 'Sumber: CAIDA IODA (pantauan ping dari luar negeri selama 6 hari: 23 Nov–1 Des 2026) + PeeringDB + RIPEstat (jumlah blok alamat IP global tiap operator).',
+        s3_callout_title: 'Penting — cara membaca angka di bawah ini',
+        s3_callout_body: 'Angka ping ~236–243 ms di sini wajar dan sama untuk semua operator Indonesia karena diukur dari server pemantau IODA di luar negeri lewat kabel laut (bukan ping lokal di HP yang ~11–92 ms). Angka Probe Loss adalah ping teknis (ICMP) yang tidak dibalas (sering karena firewall operator), bukan tingkat telepon putus.',
+        s3_chart1_title: 'Ping Global dari Luar Negeri (ms) & Probe Loss (%)',
+        s3_chart1_sub: 'Rata-rata ping 6 hari dari luar negeri (kiri) vs persentase ping teknis tidak dibalas (kanan).',
+        s3_chart2_title: 'Tren Harian Ping Global (UTC)',
+        s3_chart2_sub: 'Perubahan rata-rata ping harian tiap operator selama 6 hari pantauan.',
         s3_th_op: 'Operator',
-        s3_th_group: 'Grup Korporasi',
+        s3_th_group: 'Grup',
         s3_th_policy: 'Kebijakan Peering',
-        s3_th_ixps: 'IXP',
+        s3_th_ixps: 'Jml IXP',
         s3_th_cap: 'Kapasitas IX (Gbps)',
-        s3_th_v4_pfx: 'Prefiks IPv4',
-        s3_th_v4_ips: 'Alamat IPv4',
-        s3_th_rtt: 'RTT 6h (ms)',
+        s3_th_v4_pfx: 'Blok IPv4',
+        s3_th_v4_ips: 'Total Alamat IPv4',
+        s3_th_rtt: 'Ping Global 6h (ms)',
         s3_th_loss: 'Probe Loss 6h',
-        s3_th_bgp: 'Rata-rata Prefiks BGP',
-        s4_kicker: 'Bagian 04 · Rekayasa & Metodologi',
+        s3_th_bgp: 'Rata-rata Blok BGP',
+        s4_kicker: 'Bagian 04 · Cara Kerja Pipeline Data',
         s4_title: 'Di Balik Layar Arsitektur Data',
-        s4_desc: 'Dibangun dengan arsitektur aman BigQuery Sandbox tanpa DML, memadukan ekstraktor Python, pushdown spasial DuckDB, transformasi dbt Core, BigQuery Property Graph (ISO GQL), dan orkestrasi Apache Airflow.',
-        s4_deep_dive_title: 'Lihat Kode Pipeline — Untuk Reviewer Teknikal',
-        s4_deep_dive_sub: 'Kueri BigQuery Property Graph (ISO GQL) dan orkestrasi DAG Apache Airflow.',
+        s4_desc: 'Alur data dari 4 sumber publik → disaring pakai DuckDB → masuk BigQuery Sandbox (dipartisi per tanggal tanpa DML) → dibersihkan pakai dbt Core → dibuat graf langsung di BigQuery, dan dijadwalkan pakai Apache Airflow di Docker.',
+        s4_deep_dive_title: 'Lihat Kode Pipeline — Query Graf & Airflow DAG',
+        s4_deep_dive_sub: 'Klik untuk melihat kode query BigQuery Property Graph (ISO GQL) dan jadwal DAG Airflow.',
         s4_deep_dive_toggle: 'Lihat Kode',
-        code_gql_desc: 'Kueri ISO GQL 2-hop untuk memetakan kapasitas co-peering IXP bersama (2.635 byte dipindai).',
-        code_airflow_desc: 'DAG harian Apache Airflow 2.10.5 untuk ingesti, transformasi dbt, dan pembaruan Property Graph.',
+        code_gql_desc: 'Query graf 2 langkah di BigQuery untuk mencari operator yang bertemu di IXP yang sama (cuma baca 2.635 byte).',
+        code_airflow_desc: 'Jadwal harian (DAG) Apache Airflow 2.10.5 untuk tarik data, jalanin dbt, tes kualitas, dan update graf.',
         open_github: 'Buka di GitHub',
         copy_code: 'Salin',
         copied_code: 'Tersalin',
-        tab_gql: 'BigQuery ISO GQL',
+        tab_gql: 'Query Graf BigQuery',
         tab_airflow: 'Airflow DAG',
-        s4_dbt_note: 'Telusuri lineage tingkat kolom, pengujian skema, dan SQL model pada seluruh 17 model dbt.',
-        s4_spec_1_kicker: 'Partisi Tanpa DML',
-        s4_spec_1_val: 'Overwrite $YYYYMMDD',
-        s4_spec_1_desc: 'Muat partisi WRITE_TRUNCATE idempoten yang dirancang untuk BigQuery Sandbox (tanpa MERGE/UPDATE).',
-        s4_spec_2_kicker: 'Pipeline dbt Core',
-        s4_spec_2_val: '17 Model · 69 Tes',
-        s4_spec_2_desc: 'View staging, dimensi terpadu, serta mart regional & operator dengan uji skema dan kesegaran.',
-        s4_spec_3_kicker: 'BigQuery Property Graph',
-        s4_spec_3_val: 'ISO GQL · 108 Node',
-        s4_spec_3_desc: '127 edge PEERS_AT & CO_LOCATED_AT untuk jalur co-peering (13) dan ko-lokasi (23).',
-        s4_spec_4_kicker: 'FinOps Byte Dipindai',
-        s4_spec_4_desc_tpl: '{bench} B skor · {ookla} B Ookla · {copeer} B / {coloc} B GQL',
-        chart_fixed_dl: 'Unduh Tetap (Mbps)',
-        chart_mobile_dl: 'Unduh Seluler (Mbps)',
-        chart_fixed_lat: 'Latensi Tetap (ms)',
-        chart_mobile_lat: 'Latensi Seluler (ms)',
-        chart_probe_rtt: 'Median RTT 6h (ms)',
+        s4_dbt_note: 'Lihat diagram aliran tabel (lineage), tes otomatis, dan SQL untuk seluruh 17 model dbt.',
+        s4_spec_1_kicker: 'Aman Dijalankan Ulang',
+        s4_spec_1_val: 'Timpa per Tanggal ($YYYYMMDD)',
+        s4_spec_1_desc: 'Load BigQuery per partisi tanggal (WRITE_TRUNCATE) agar tidak bikin data dobel meski Sandbox melarang MERGE/UPDATE.',
+        s4_spec_2_kicker: 'Transformasi dbt Core',
+        s4_spec_2_val: '17 Model · 69 Tes Otomatis',
+        s4_spec_2_desc: 'Dibagi 3 lapis: raw → staging (bersih & tanpa duplikat) → marts (siap dashboard), dijaga 69 tes kualitas data.',
+        s4_spec_3_kicker: 'Graf Langsung di BigQuery',
+        s4_spec_3_val: 'ISO GQL · 108 Titik',
+        s4_spec_3_desc: '127 koneksi untuk cari jalur Co-Peering (13) dan Ko-Lokasi (23) tanpa perlu pasang database graf terpisah.',
+        s4_spec_4_kicker: 'Hemat Biaya (FinOps)',
+        s4_spec_4_desc_tpl: '{bench} B skor · {ookla} B Ookla · {copeer} B / {coloc} B graf',
+        chart_fixed_dl: 'Download WiFi/Fixed (Mbps)',
+        chart_mobile_dl: 'Download HP/Mobile (Mbps)',
+        chart_fixed_lat: 'Ping WiFi/Fixed (ms)',
+        chart_mobile_lat: 'Ping HP/Mobile (ms)',
+        chart_probe_rtt: 'Ping Global 6h (ms)',
         chart_probe_loss: 'Probe Loss 6h (%)',
         pipe_steps: [
-          { num: '01', tag: 'Ekstrak', title: 'Sumber Publik', desc: 'Telemetri aktif IODA, PeeringDB, BGP RIPEstat, dan S3 Ookla.' },
-          { num: '02', tag: 'Pushdown', title: 'Landing & DuckDB', desc: 'Ekstraktor Python uv + HTTPFS menyaring 443.501 tile Indonesia.' },
-          { num: '03', tag: 'Gudang', title: 'BigQuery Raw', desc: 'Overwrite partisi $YYYYMMDD tanpa DML sesuai batas Sandbox.' },
-          { num: '04', tag: 'Transformasi', title: 'dbt Core', desc: '17 model SQL dan 69 pengujian kualitas data otomatis.' },
-          { num: '05', tag: 'Graf & Ops', title: 'ISO GQL & Airflow', desc: 'Property Graph (108 node, 127 edge) & DAG terjadwal.' }
+          { num: '01', tag: 'Ambil Data', title: '4 Sumber Publik', desc: 'Tarik data asli dari IODA, PeeringDB, RIPEstat, dan file Ookla di AWS S3.' },
+          { num: '02', tag: 'Saring', title: 'Landing & DuckDB', desc: 'Script Python + DuckDB menyaring 443.501 kotak peta Indonesia langsung dari S3.' },
+          { num: '03', tag: 'Simpan', title: 'BigQuery Raw', desc: 'Simpan mentah dipartisi per tanggal ($YYYYMMDD) agar aman dijalankan ulang.' },
+          { num: '04', tag: 'Olah', title: 'dbt Core', desc: '17 model SQL (staging → marts) + 69 tes kualitas data otomatis.' },
+          { num: '05', tag: 'Sajikan', title: 'Graf & Airflow', desc: 'Property Graph di BigQuery (108 titik) & jadwal otomatis di Airflow Docker.' }
         ],
         method_cards: [
           {
-            title: 'BigQuery Sandbox Tanpa DML & DuckDB Pushdown',
-            desc: 'Ingesti harian menargetkan partisi $YYYYMMDD dengan WRITE_TRUNCATE idempoten (tanpa MERGE/UPDATE), sementara DuckDB HTTPFS menyaring file Parquet global Ookla sebelum memuat tile Indonesia.'
+            title: 'Aman Dijalankan Ulang (Tanpa DML) & Saring via DuckDB',
+            desc: 'Karena BigQuery Sandbox melarang MERGE/UPDATE, data ditimpa khusus per partisi tanggal (WRITE_TRUNCATE). Untuk Ookla, DuckDB menyaring wilayah Indonesia langsung di S3 tanpa download seluruh dunia.'
           },
           {
-            title: 'Probe Global vs. Speedtest Domestik',
-            desc: 'IODA mengukur RTT ICMP internasional (~236–243 ms selama 6 hari UTC: 2026-11-23 hingga 2026-12-01), sedangkan Speedtest Ookla mengukur kecepatan & latensi TCP domestik (~11–92 ms) ke server lokal.'
+            title: 'Beda Ping Luar Negeri vs Speedtest Lokal',
+            desc: 'IODA mengukur ping dari server pemantau di luar negeri (~236–243 ms, 6 hari pantauan), sedangkan Ookla Speedtest mengukur kecepatan & ping lokal ke server di dalam Indonesia (~11–92 ms).'
           },
           {
-            title: 'Cakupan Swadaya PeeringDB',
-            desc: 'Jalur interkoneksi mencerminkan pelaporan publik PeeringDB. Misalnya, Tri (AS45727) melaporkan 0 IXP dan fasilitas karena merutekan trafik melalui transit induk/hulu.'
+            title: 'Data PeeringDB Bersifat Laporan Mandiri',
+            desc: 'Data IXP dan data center berasal dari laporan sukarela operator di PeeringDB. Misalnya Tri (AS45727) tercatat 0 di PeeringDB meski jaringan BGP-nya tetap aktif terbaca di RIPEstat dan IODA.'
           }
         ],
-        lbl_asn: 'ASN',
-        lbl_group: 'Grup Korporasi',
-        lbl_type: 'Peran Jaringan',
+        lbl_asn: 'Kode Jaringan (ASN)',
+        lbl_group: 'Grup Operator',
+        lbl_type: 'Jenis Jaringan',
         lbl_policy: 'Kebijakan Peering',
         lbl_traffic: 'Trafik Terlapor',
-        lbl_ixps: 'IXP di PeeringDB',
-        lbl_facs: 'Pusat Data',
-        lbl_cap: 'Total Kapasitas IX',
-        lbl_v4: 'Prefiks / IP IPv4 Teramati',
-        lbl_v6: 'Prefiks IPv6 Teramati',
-        lbl_connected_ops: 'Operator Terhubung',
+        lbl_ixps: 'Jumlah IXP (PeeringDB)',
+        lbl_facs: 'Jumlah Data Center',
+        lbl_cap: 'Total Kapasitas IXP',
+        lbl_v4: 'Blok / Total Alamat IPv4',
+        lbl_v6: 'Blok Alamat IPv6',
+        lbl_connected_ops: 'Operator yang Terhubung',
         lbl_city: 'Kota / Negara',
         lbl_in_id: 'Berlokasi di Indonesia',
         yes: 'Ya',
@@ -2553,8 +2603,20 @@
       });
     }
 
+    function renderGlossary() {
+      const el = document.getElementById('glossary-grid');
+      if (!el) return;
+      el.innerHTML = t('glossary_items').map(item => `
+        <div class="method-card">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+        </div>
+      `).join('');
+    }
+
     function renderAll() {
       applyStaticTranslations();
+      renderGlossary();
       renderInsights();
       renderOoklaStats();
       renderTables();
